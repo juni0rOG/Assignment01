@@ -26,6 +26,16 @@ public class ProgramTests
         Assert.Throws<ArgumentException>(() => Program.ResolveDataDirectory(args));
     }
 
+    [Theory]
+    [Trait("TestId", "UT-PRG-04")]
+    [InlineData(new object[] { new[] { "--datadir", "C:\\temp" } })]
+    [InlineData(new object[] { new[] { "--data-dir=C:\\temp" } })]
+    [InlineData(new object[] { new[] { "--data-dir", "C:\\temp", "--extra" } })]
+    public void ResolveDataDirectory_UnknownOption_Throws(string[] args)
+    {
+        Assert.Throws<ArgumentException>(() => Program.ResolveDataDirectory(args));
+    }
+
     [Fact]
     [Trait("TestId", "UT-PRG-03")]
     public void ResolveDataDirectory_NoArguments_ReturnsADataFolder()

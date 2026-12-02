@@ -260,6 +260,29 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
     }
 
     [Fact]
+    [Trait("TestId", "IT-REP-15")]
+    public void SaveAll_RejectedFileReadOnly_StopsBeforeReplacingDevicesFile()
+    {
+        File.WriteAllLines(DevicesPath, new[]
+        {
+            "12345678|Router-01|10.0.0.1|online",
+            "this line is rubbish",
+        });
+        string rejectedPath = _temp.PathOf("devices_rejected.txt");
+        File.WriteAllText(rejectedPath, "older rejected line" + Environment.NewLine);
+        File.SetAttributes(rejectedPath, FileAttributes.ReadOnly);
+        string before = File.ReadAllText(DevicesPath);
+        var repository = new TextFileDeviceRepository(DevicesPath);
+        IReadOnlyList<Device> devices = repository.LoadAll();
+
+        Assert.Throws<DataStoreException>(() => repository.SaveAll(devices));
+
+        // A failed save must leave devices.txt exactly as it was, so the damaged line is not lost.
+        Assert.Equal(before, File.ReadAllText(DevicesPath));
+        Assert.Equal(1, repository.LastSkippedLineCount);
+    }
+
+    [Fact]
     [Trait("TestId", "IT-REP-12")]
     public void LoadAll_BlankLinesAndCommentLines_AreIgnoredNotCountedAsErrors()
     {

@@ -10,7 +10,8 @@
       4. decides PASS or FAIL automatically by checking the expected output (in order), the file
          checks and the exit code.
     The expected results were written and committed before the tests were first run, and the
-    results produced here are never edited by hand.
+    results produced here are never edited by hand. Any later correction to an expected result is
+    made in a separate commit and recorded in the development log (for example TD-01).
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\SystemTests\Run-SystemTests.ps1
@@ -105,7 +106,9 @@ foreach ($case in $cases) {
     # 2. Run the program with the scripted input.
     $inputPath = Join-Path (Join-Path $PSScriptRoot 'inputs') "$id.txt"
     Copy-Item $inputPath (Join-Path $caseDir 'input.txt')
-    $inputText = [IO.File]::ReadAllText($inputPath)
+    # The input file is sent byte for byte (including any byte order mark), exactly as a
+    # redirected file would be, so no encoding is added or removed by this script.
+    $inputBytes = [IO.File]::ReadAllBytes($inputPath)
     $arguments = if ($case.Args -ne '') { $case.Args } else { "--data-dir `"$dataDir`"" }
 
     $startInfo = New-Object System.Diagnostics.ProcessStartInfo
@@ -123,8 +126,11 @@ foreach ($case in $cases) {
     $stdoutTask = $process.StandardOutput.ReadToEndAsync()
     $stderrTask = $process.StandardError.ReadToEndAsync()
     try {
-        $process.StandardInput.Write($inputText)
-        $process.StandardInput.Close()
+        # Write to the underlying stream (not the StreamWriter) so no encoding preamble is added.
+        $stdin = $process.StandardInput.BaseStream
+        $stdin.Write($inputBytes, 0, $inputBytes.Length)
+        $stdin.Flush()
+        $stdin.Close()
     } catch [System.IO.IOException] {
         # The program may exit before reading its input (e.g. a start-up error).
     }
