@@ -134,18 +134,20 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
 
             File.WriteAllLines(tempPath, lines);
 
+            if (File.Exists(_filePath))
+            {
+                CopyToBackup();
+            }
+
+            File.Move(tempPath, _filePath, overwrite: true);
+
+            // Only after devices.txt has been replaced successfully are the unreadable lines moved
+            // to the rejected file; if the save fails they stay in devices.txt and in the pending list.
             if (_skippedLines.Count > 0)
             {
                 File.AppendAllLines(RejectedLinesPath, _skippedLines);
                 _skippedLines.Clear();
             }
-
-            if (File.Exists(_filePath))
-            {
-                File.Copy(_filePath, BackupPath, overwrite: true);
-            }
-
-            File.Move(tempPath, _filePath, overwrite: true);
         }
         catch (IOException ex)
         {
@@ -159,6 +161,22 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
         {
             DeleteQuietly(tempPath);
         }
+    }
+
+    /// <summary>
+    /// Copies the current devices file to devices.bak. File.Copy also copies file attributes, so
+    /// the backup is explicitly made writable before and after copying; otherwise a read-only
+    /// devices.txt would leave a read-only backup that blocks every later save.
+    /// </summary>
+    private void CopyToBackup()
+    {
+        if (File.Exists(BackupPath))
+        {
+            File.SetAttributes(BackupPath, FileAttributes.Normal);
+        }
+
+        File.Copy(_filePath, BackupPath, overwrite: true);
+        File.SetAttributes(BackupPath, FileAttributes.Normal);
     }
 
     private static string DescribeSkippedLine(int index, string line, string reason)
