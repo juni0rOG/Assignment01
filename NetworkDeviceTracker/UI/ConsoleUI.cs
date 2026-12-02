@@ -1,4 +1,6 @@
+using System.Text;
 using NetworkDeviceTracker.Models;
+using NetworkDeviceTracker.Validation;
 
 namespace NetworkDeviceTracker.UI;
 
@@ -11,11 +13,29 @@ namespace NetworkDeviceTracker.UI;
 /// </summary>
 public sealed class ConsoleUI
 {
-    private const int IdWidth = 8;
-    private const int NameWidth = 30;
-    private const int IpWidth = 15;
-    private const int StatusWidth = 11;
-    private const int RuleWidth = 70;
+    // Column widths of the device table.
+    private const int IdWidth = InputValidator.DeviceIdLength;
+    private const int NameWidth = InputValidator.MaxDeviceNameLength;
+    private const int IpWidth = 15;      // the longest IPv4 address, "255.255.255.255"
+    private const int StatusWidth = 11;  // the longest status, "maintenance"
+    private const int ColumnGap = 2;
+    private const int RuleWidth = IdWidth + NameWidth + IpWidth + StatusWidth + (3 * ColumnGap);
+    private const int MinHeadingUnderline = 20;
+
+    /// <summary>
+    /// Prepares the console. When input is redirected from a file (automated tests), it is read as
+    /// UTF-8 with byte-order-mark detection, because .NET does not remove a byte order mark from
+    /// redirected input and it would otherwise corrupt the first answer (see BUG-05).
+    /// </summary>
+    public ConsoleUI()
+    {
+        if (Console.IsInputRedirected)
+        {
+            var reader = new StreamReader(
+                Console.OpenStandardInput(), new UTF8Encoding(false), detectEncodingFromByteOrderMarks: true);
+            Console.SetIn(reader);
+        }
+    }
 
     /// <summary>Writes a line of text (or an empty line).</summary>
     public void WriteLine(string text = "")
@@ -28,10 +48,10 @@ public sealed class ConsoleUI
     {
         Console.WriteLine();
         WriteInColour(title.ToUpperInvariant(), ConsoleColor.Cyan);
-        Console.WriteLine(new string('=', Math.Max(title.Length, 20)));
+        Console.WriteLine(new string('=', Math.Max(title.Length, MinHeadingUnderline)));
     }
 
-    /// <summary>Writes a horizontal rule.</summary>
+    /// <summary>Writes a horizontal rule the width of the device table.</summary>
     public void WriteRule(char character = '-')
     {
         Console.WriteLine(new string(character, RuleWidth));
@@ -84,13 +104,15 @@ public sealed class ConsoleUI
     /// </summary>
     public void WriteDeviceTable(IReadOnlyList<Device> devices)
     {
+        string gap = new string(' ', ColumnGap);
+
         // Negative alignment values pad each column on the right so the columns line up.
-        Console.WriteLine($"{"ID",-IdWidth}  {"Name",-NameWidth}  {"IP Address",-IpWidth}  {"Status",-StatusWidth}");
+        Console.WriteLine($"{"ID",-IdWidth}{gap}{"Name",-NameWidth}{gap}{"IP Address",-IpWidth}{gap}Status");
         WriteRule();
 
         foreach (Device device in devices)
         {
-            Console.Write($"{device.Id,-IdWidth}  {device.Name,-NameWidth}  {device.IpAddress,-IpWidth}  ");
+            Console.Write($"{device.Id,-IdWidth}{gap}{device.Name,-NameWidth}{gap}{device.IpAddress,-IpWidth}{gap}");
             WriteInColour(device.Status.ToDisplayText(), GetStatusColour(device.Status));
         }
 

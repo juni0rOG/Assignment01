@@ -9,7 +9,7 @@ namespace NetworkDeviceTracker.Tests.Unit;
 /// Stage 1 (unit) tests for <see cref="DeviceManager"/>, isolated from the disk by
 /// <see cref="InMemoryDeviceRepository"/>: the add, update, view and search business rules.
 /// </summary>
-public class DeviceManagerTests
+public sealed class DeviceManagerTests
 {
     private readonly ITestOutputHelper _output;
     private readonly InMemoryDeviceRepository _repository = new InMemoryDeviceRepository();
@@ -21,8 +21,7 @@ public class DeviceManagerTests
 
     private static Device MakeDevice(string id, string name, string ip, DeviceStatus status = DeviceStatus.Online)
     {
-        Ipv4Address.TryParse(ip, out Ipv4Address? address, out _);
-        return new Device(id, name, address!, status);
+        return TestData.MakeDevice(id, name, ip, status);
     }
 
     private DeviceManager CreateManager(params int[] randomValues)

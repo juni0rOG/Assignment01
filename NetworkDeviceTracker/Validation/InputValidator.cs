@@ -12,8 +12,14 @@ public static class InputValidator
     /// <summary>Every device ID has exactly this many digits.</summary>
     public const int DeviceIdLength = 8;
 
-    /// <summary>The longest device name allowed (keeps the device table aligned).</summary>
+    /// <summary>The longest device name allowed (also the width of the Name column in the device table).</summary>
     public const int MaxDeviceNameLength = 30;
+
+    /// <summary>The message shown when a device ID is not exactly 8 digits.</summary>
+    public const string DeviceIdFormatMessage = "A device ID must be exactly 8 digits";
+
+    // Menu numbers are short; limiting the length first means a very long number cannot overflow int.Parse.
+    private const int MaxMenuInputLength = 3;
 
     /// <summary>
     /// Checks that an ID is exactly 8 ASCII digits (0-9).
@@ -56,7 +62,8 @@ public static class InputValidator
 
         if (trimmed.Length > MaxDeviceNameLength)
         {
-            error = $"The device name must be {MaxDeviceNameLength} characters or fewer (you entered {trimmed.Length}).";
+            error = $"The device name must be {MaxDeviceNameLength} characters or fewer " +
+                $"(you entered {trimmed.Length}).";
             return false;
         }
 
@@ -92,8 +99,7 @@ public static class InputValidator
         choice = 0;
         string trimmed = input?.Trim() ?? string.Empty;
 
-        // Limiting the length first means very long numbers cannot overflow int.Parse.
-        if (trimmed.Length == 0 || trimmed.Length > 3)
+        if (trimmed.Length == 0 || trimmed.Length > MaxMenuInputLength)
         {
             return false;
         }

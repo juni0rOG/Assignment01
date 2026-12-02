@@ -7,7 +7,7 @@ namespace NetworkDeviceTracker.Commands;
 /// The base class for every main-menu option. Each option is a subclass that provides its own
 /// <see cref="Title"/> and <see cref="Execute"/>. The main menu holds an array of MenuCommand
 /// objects and calls Execute() without needing to know which option it is (polymorphism), so a new
-/// option can be added by writing one new subclass.
+/// option can be added by writing one new subclass and adding it to the commands array in Program.Main.
 /// </summary>
 public abstract class MenuCommand
 {
@@ -35,7 +35,9 @@ public abstract class MenuCommand
     public abstract void Execute();
 
     /// <summary>
-    /// Shared helper: warns the user if the last read of devices.txt had to skip unreadable lines.
+    /// Shared helper: warns the user if the most recent read of devices.txt had to skip unreadable lines
+    /// that have not yet been moved to devices_rejected.txt. Call it straight after the command first
+    /// reads the devices, so the count describes the current file.
     /// </summary>
     protected void WarnAboutSkippedRecords()
     {

@@ -1,12 +1,13 @@
 using NetworkDeviceTracker.Models;
+using NetworkDeviceTracker.Tests.TestDoubles;
 using Xunit.Abstractions;
 
 namespace NetworkDeviceTracker.Tests.Unit;
 
 /// <summary>
-/// Stage 1 (unit) tests for <see cref="StatusSummary"/> and the <see cref="DeviceStatus"/> text mapping.
+/// Stage 1 (unit) tests for <see cref="StatusSummary"/>: counts, percentages and the summary text.
 /// </summary>
-public class StatusSummaryTests
+public sealed class StatusSummaryTests
 {
     private readonly ITestOutputHelper _output;
 
@@ -17,13 +18,12 @@ public class StatusSummaryTests
 
     private static Device MakeDevice(string id, string ip, DeviceStatus status)
     {
-        Ipv4Address.TryParse(ip, out Ipv4Address? address, out _);
-        return new Device(id, "Device-" + id, address!, status);
+        return TestData.MakeDevice(id, "Device-" + id, ip, status);
     }
 
     [Fact]
     [Trait("TestId", "UT-SUM-01")]
-    public void Summary_NoDevices_AllCountsAndPercentagesAreZero()
+    public void Constructor_NoDevices_AllCountsAndPercentagesAreZero()
     {
         var summary = new StatusSummary(new List<Device>());
 
@@ -36,7 +36,7 @@ public class StatusSummaryTests
 
     [Fact]
     [Trait("TestId", "UT-SUM-02")]
-    public void Summary_MixedDevices_CalculatesCountsAndPercentages()
+    public void Constructor_MixedDevices_CalculatesCountsAndPercentages()
     {
         var devices = new List<Device>
         {
@@ -74,30 +74,5 @@ public class StatusSummaryTests
         Assert.Contains("offline: 1 (33.3%)", text);
         Assert.Contains("maintenance: 1 (33.3%)", text);
         Assert.Contains("Total: 3", text);
-    }
-
-    [Theory]
-    [Trait("TestId", "UT-STS-01")]
-    [InlineData(DeviceStatus.Online, "online")]
-    [InlineData(DeviceStatus.Offline, "offline")]
-    [InlineData(DeviceStatus.Maintenance, "maintenance")]
-    public void StatusText_RoundTrips(DeviceStatus status, string text)
-    {
-        Assert.Equal(text, status.ToDisplayText());
-        Assert.True(DeviceStatusExtensions.TryParseStoredText(text, out DeviceStatus parsed));
-        Assert.Equal(status, parsed);
-    }
-
-    [Theory]
-    [Trait("TestId", "UT-STS-02")]
-    [InlineData("1")]
-    [InlineData("7")]
-    [InlineData("online, offline")]
-    [InlineData("")]
-    [InlineData(null)]
-    [InlineData("on line")]
-    public void TryParseStoredText_UnknownText_ReturnsFalse(string? text)
-    {
-        Assert.False(DeviceStatusExtensions.TryParseStoredText(text, out _));
     }
 }

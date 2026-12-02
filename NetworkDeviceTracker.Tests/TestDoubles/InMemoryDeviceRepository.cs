@@ -13,7 +13,9 @@ public sealed class InMemoryDeviceRepository : IDeviceRepository
 {
     private List<string> _records = new List<string>();
 
-    /// <summary>How many times <see cref="SaveAll"/> has been called (lets tests check that nothing was saved).</summary>
+    /// <summary>
+    /// How many times <see cref="SaveAll"/> has been called (lets tests check that nothing was saved).
+    /// </summary>
     public int SaveCount { get; private set; }
 
     /// <inheritdoc />

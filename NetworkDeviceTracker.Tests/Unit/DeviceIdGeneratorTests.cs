@@ -9,7 +9,7 @@ namespace NetworkDeviceTracker.Tests.Unit;
 /// Stage 1 (unit) tests for <see cref="DeviceIdGenerator"/>: ID format, range boundaries,
 /// collision handling and the attempt limit.
 /// </summary>
-public class DeviceIdGeneratorTests
+public sealed class DeviceIdGeneratorTests
 {
     private readonly ITestOutputHelper _output;
 

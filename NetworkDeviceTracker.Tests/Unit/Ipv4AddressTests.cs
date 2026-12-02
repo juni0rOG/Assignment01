@@ -6,7 +6,7 @@ namespace NetworkDeviceTracker.Tests.Unit;
 /// <summary>
 /// Stage 1 (unit) tests for <see cref="Ipv4Address"/>: valid input, boundary values and invalid formats.
 /// </summary>
-public class Ipv4AddressTests
+public sealed class Ipv4AddressTests
 {
     private readonly ITestOutputHelper _output;
 

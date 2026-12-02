@@ -56,7 +56,8 @@ public sealed class Ipv4Address
 
             if (part.Length == 0 || part.Length > MaxOctetDigits || !ContainsOnlyAsciiDigits(part))
             {
-                error = $"Part {position} of the IP address (\"{part}\") must be a whole number from 0 to 255.";
+                error = $"Part {position} of the IP address (\"{part}\") " +
+                    $"must be a whole number from 0 to {MaxOctetValue}.";
                 return false;
             }
 
@@ -69,7 +70,7 @@ public sealed class Ipv4Address
             int value = int.Parse(part, CultureInfo.InvariantCulture);
             if (value > MaxOctetValue)
             {
-                error = $"Part {position} of the IP address ({value}) is larger than 255.";
+                error = $"Part {position} of the IP address ({value}) is larger than {MaxOctetValue}.";
                 return false;
             }
 

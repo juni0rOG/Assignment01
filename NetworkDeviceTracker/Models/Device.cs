@@ -26,7 +26,7 @@ public sealed class Device
     {
         if (!InputValidator.IsValidDeviceId(id))
         {
-            throw new ArgumentException("A device ID must be exactly 8 digits.", nameof(id));
+            throw new ArgumentException(InputValidator.DeviceIdFormatMessage + ".", nameof(id));
         }
 
         if (!InputValidator.IsValidDeviceName(name, out string nameError))
@@ -40,7 +40,10 @@ public sealed class Device
         Status = status;
     }
 
-    /// <summary>The unique 8-digit identifier, stored as text so leading digits are never lost.</summary>
+    /// <summary>
+    /// The unique 8-digit identifier. It is stored as text because it is a label, not a number used
+    /// in calculations, and it is always compared exactly as written.
+    /// </summary>
     public string Id { get; }
 
     /// <summary>The descriptive device name.</summary>

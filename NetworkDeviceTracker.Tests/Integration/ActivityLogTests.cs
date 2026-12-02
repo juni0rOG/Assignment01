@@ -34,7 +34,9 @@ public sealed class ActivityLogTests : IDisposable
         string line = File.ReadAllLines(_temp.PathOf("activity_log.txt")).Single();
         _output.WriteLine(line);
         Assert.True(written);
-        Assert.Matches(new Regex(@"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \| ADD +\| 12345678 \| Router-01 10\.0\.0\.1 online$"), line);
+        var expectedFormat = new Regex(
+            @"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \| ADD +\| 12345678 \| Router-01 10\.0\.0\.1 online$");
+        Assert.Matches(expectedFormat, line);
     }
 
     [Fact]

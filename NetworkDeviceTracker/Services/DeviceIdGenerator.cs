@@ -32,7 +32,9 @@ public sealed class DeviceIdGenerator
     /// Returns a new 8-digit ID that is not in <paramref name="existingIds"/>.
     /// </summary>
     /// <param name="existingIds">The IDs already in use.</param>
-    /// <exception cref="InvalidOperationException">No unused ID was found within <see cref="MaxAttempts"/> tries.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// No unused ID was found within <see cref="MaxAttempts"/> tries.
+    /// </exception>
     public string GenerateUniqueId(ICollection<string> existingIds)
     {
         for (int attempt = 1; attempt <= MaxAttempts; attempt++)

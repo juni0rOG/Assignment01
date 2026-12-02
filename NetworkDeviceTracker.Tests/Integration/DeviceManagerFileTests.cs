@@ -84,7 +84,7 @@ public sealed class DeviceManagerFileTests : IDisposable
 
     [Fact]
     [Trait("TestId", "IT-MGR-03")]
-    public void AddAndUpdate_AreRecordedInActivityLog()
+    public void AddDeviceAndUpdateDeviceStatus_AreRecordedInActivityLog()
     {
         DeviceManager manager = StartApplication();
         string id = manager.GenerateNewDeviceId();
@@ -141,7 +141,7 @@ public sealed class DeviceManagerFileTests : IDisposable
 
     [Fact]
     [Trait("TestId", "IT-PERF-01")]
-    public void Performance_TenThousandDevices_LoadSaveAddAndUpdate()
+    public void LoadSaveAddAndUpdate_TenThousandDevices_CompleteQuickly()
     {
         const int deviceCount = 10_000;
         var devices = new List<Device>();
@@ -149,8 +149,7 @@ public sealed class DeviceManagerFileTests : IDisposable
         {
             // 10.x.y.z addresses built from i so every IP is unique.
             string ip = $"10.{(i / 65536) % 256}.{(i / 256) % 256}.{i % 256}";
-            Ipv4Address.TryParse(ip, out Ipv4Address? address, out _);
-            devices.Add(new Device((20_000_000 + i).ToString(), "Device-" + i, address!));
+            devices.Add(TestData.MakeDevice((20_000_000 + i).ToString(), "Device-" + i, ip));
         }
 
         var repository = new TextFileDeviceRepository(DevicesPath);
@@ -173,7 +172,8 @@ public sealed class DeviceManagerFileTests : IDisposable
 
         long fileBytes = new FileInfo(DevicesPath).Length;
         _output.WriteLine($"Devices: {deviceCount}, file size: {fileBytes} bytes");
-        _output.WriteLine($"SaveAll: {saveMs} ms, LoadAll: {loadMs} ms, AddDevice: {addMs} ms, UpdateDeviceStatus: {updateMs} ms");
+        _output.WriteLine(
+            $"SaveAll: {saveMs} ms, LoadAll: {loadMs} ms, AddDevice: {addMs} ms, UpdateDeviceStatus: {updateMs} ms");
 
         Assert.Equal(deviceCount, loaded.Count);
         Assert.True(added.Success);

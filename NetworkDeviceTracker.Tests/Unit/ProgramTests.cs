@@ -4,7 +4,7 @@ namespace NetworkDeviceTracker.Tests.Unit;
 /// Stage 1 (unit) tests for <see cref="Program.ResolveDataDirectory"/>: choosing where the data
 /// files are kept.
 /// </summary>
-public class ProgramTests
+public sealed class ProgramTests
 {
     [Fact]
     [Trait("TestId", "UT-PRG-01")]
@@ -38,12 +38,12 @@ public class ProgramTests
 
     [Fact]
     [Trait("TestId", "UT-PRG-03")]
-    public void ResolveDataDirectory_NoArguments_ReturnsADataFolder()
+    public void ResolveDataDirectory_NoArgumentsAndNoProjectFile_UsesDataFolderNextToProgram()
     {
         string resolved = Program.ResolveDataDirectory(Array.Empty<string>());
 
         // Run from the test project's bin folder there is no NetworkDeviceTracker.csproj above it,
         // so the fallback (a Data folder next to the program) is used.
-        Assert.Equal("Data", Path.GetFileName(resolved));
+        Assert.Equal(Path.Combine(AppContext.BaseDirectory, Program.DataFolderName), resolved);
     }
 }

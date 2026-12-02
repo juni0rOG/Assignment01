@@ -8,6 +8,17 @@ namespace NetworkDeviceTracker.Persistence;
 /// </summary>
 public sealed class ActivityLog
 {
+    /// <summary>The date and time format used in every log entry (and in devices_rejected.txt).</summary>
+    public const string TimestampFormat = "yyyy-MM-dd HH:mm:ss";
+
+    /// <summary>The action name recorded when a device is added.</summary>
+    public const string AddAction = "ADD";
+
+    /// <summary>The action name recorded when a device's status is changed.</summary>
+    public const string UpdateAction = "UPDATE";
+
+    // Width of the action column: the length of the longest action name ("UPDATE"), so the
+    // columns of the log line up.
     private const int ActionColumnWidth = 6;
 
     private readonly string _filePath;
@@ -23,21 +34,18 @@ public sealed class ActivityLog
         _filePath = Path.GetFullPath(filePath);
     }
 
-    /// <summary>The full path of the log file.</summary>
-    public string FilePath => _filePath;
-
     /// <summary>
     /// Appends one entry such as "2026-12-02 14:05:33 | UPDATE | 12345678 | online -> maintenance".
     /// A logging failure must never stop the main operation, so errors are reported through the
     /// return value instead of an exception.
     /// </summary>
-    /// <param name="action">A short action name, e.g. ADD or UPDATE.</param>
+    /// <param name="action">A short action name, e.g. <see cref="AddAction"/> or <see cref="UpdateAction"/>.</param>
     /// <param name="deviceId">The device the action applies to.</param>
     /// <param name="details">A description of what changed.</param>
     /// <returns>True if the entry was written.</returns>
     public bool Record(string action, string deviceId, string details)
     {
-        string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+        string timestamp = DateTime.Now.ToString(TimestampFormat, CultureInfo.InvariantCulture);
         string entry = $"{timestamp} | {action.PadRight(ActionColumnWidth)} | {deviceId} | {details}";
 
         try

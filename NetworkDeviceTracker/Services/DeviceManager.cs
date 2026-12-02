@@ -29,9 +29,19 @@ public sealed class DeviceManager
     }
 
     /// <summary>
-    /// The number of stored records that could not be read the last time the devices were loaded.
+    /// The number of unreadable stored records found by the most recent load that have not yet been
+    /// moved out by a successful save.
     /// </summary>
     public int LastSkippedRecordCount => _repository.LastSkippedLineCount;
+
+    /// <summary>
+    /// Builds the message used whenever an IP address is already taken, so the wording is the same
+    /// everywhere it is shown.
+    /// </summary>
+    public static string DescribeIpConflict(Ipv4Address address, Device owner)
+    {
+        return $"The IP address {address} is already used by device {owner.Id} ({owner.Name}).";
+    }
 
     /// <summary>Generates a new 8-digit ID that no stored device is using.</summary>
     public string GenerateNewDeviceId()
@@ -70,7 +80,7 @@ public sealed class DeviceManager
     {
         if (!InputValidator.IsValidDeviceId(id))
         {
-            return OperationResult.Fail("A device ID must be exactly 8 digits.");
+            return OperationResult.Fail(InputValidator.DeviceIdFormatMessage + ".");
         }
 
         if (!InputValidator.IsValidDeviceName(name, out string nameError))
@@ -93,23 +103,23 @@ public sealed class DeviceManager
         Device? owner = FindByIpAddress(devices, address);
         if (owner is not null)
         {
-            return OperationResult.Fail(
-                $"The IP address {address} is already used by device {owner.Id} ({owner.Name}).");
+            return OperationResult.Fail(DescribeIpConflict(address, owner));
         }
 
         var device = new Device(id, name, address, DeviceStatus.Online);
         devices.Add(device);
         _repository.SaveAll(devices);
 
+        string logWarning = LogChange(
+            ActivityLog.AddAction, device.Id, $"{device.Name} {device.IpAddress} {device.Status.ToDisplayText()}");
         string message = $"Device {device.Id} '{device.Name}' ({device.IpAddress}) was added with status online.";
-        return OperationResult.Ok(
-            message + LogChange("ADD", device.Id, $"{device.Name} {device.IpAddress} {device.Status.ToDisplayText()}"),
-            device);
+        return OperationResult.Ok(message + logWarning, device);
     }
 
     /// <summary>
-    /// Changes the status of an existing device and writes the change back to the existing record.
-    /// The devices are saved in their original order, so only the one record changes in the file.
+    /// Changes the status of an existing device and writes the change back to devices.txt.
+    /// The devices are saved in their original order, so the updated record stays on the same line;
+    /// the file as a whole is rewritten in the standard format (header line, one record per line).
     /// </summary>
     /// <param name="id">The 8-digit ID of the device.</param>
     /// <param name="newStatus">The status to change to.</param>
@@ -119,7 +129,7 @@ public sealed class DeviceManager
     {
         if (!InputValidator.IsValidDeviceId(id))
         {
-            return OperationResult.Fail("A device ID must be exactly 8 digits.");
+            return OperationResult.Fail(InputValidator.DeviceIdFormatMessage + ".");
         }
 
         List<Device> devices = _repository.LoadAll().ToList();
@@ -139,8 +149,9 @@ public sealed class DeviceManager
         _repository.SaveAll(devices);
 
         string change = $"{oldStatus.ToDisplayText()} -> {newStatus.ToDisplayText()}";
+        string logWarning = LogChange(ActivityLog.UpdateAction, device.Id, change);
         string message = $"Device {device.Id} ({device.Name}) status changed: {change}.";
-        return OperationResult.Ok(message + LogChange("UPDATE", device.Id, change), device);
+        return OperationResult.Ok(message + logWarning, device);
     }
 
     /// <summary>Finds a stored device by its ID, or returns null if there is none.</summary>

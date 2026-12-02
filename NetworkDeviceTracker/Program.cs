@@ -26,7 +26,9 @@ public static class Program
     /// <summary>
     /// Starts the application.
     /// </summary>
-    /// <param name="args">Optional: --data-dir &lt;folder&gt; to use a different data folder (used by the automated tests).</param>
+    /// <param name="args">
+    /// Optional: --data-dir &lt;folder&gt; to use a different data folder (used by the automated tests).
+    /// </param>
     /// <returns>0 when the application closes normally, 1 if it could not start.</returns>
     public static int Main(string[] args)
     {
@@ -69,20 +71,33 @@ public static class Program
     ///    folder for NetworkDeviceTracker.csproj), so the files are visible in Visual Studio;
     /// 3. otherwise a Data folder next to the program.
     /// </summary>
-    /// <exception cref="ArgumentException">--data-dir is given without a folder.</exception>
+    /// <exception cref="ArgumentException">
+    /// An unknown option is given, or --data-dir is given without a folder.
+    /// </exception>
     public static string ResolveDataDirectory(string[] args)
     {
-        for (int i = 0; i < args.Length; i++)
+        string? requestedFolder = null;
+        int index = 0;
+        while (index < args.Length)
         {
-            if (args[i] == DataDirectoryOption)
+            if (args[index] != DataDirectoryOption)
             {
-                if (i + 1 >= args.Length || string.IsNullOrWhiteSpace(args[i + 1]))
-                {
-                    throw new ArgumentException($"{DataDirectoryOption} must be followed by a folder path.");
-                }
-
-                return Path.GetFullPath(args[i + 1]);
+                throw new ArgumentException(
+                    $"Unknown option '{args[index]}'. The only option is {DataDirectoryOption} <folder>.");
             }
+
+            if (index + 1 >= args.Length || string.IsNullOrWhiteSpace(args[index + 1]))
+            {
+                throw new ArgumentException($"{DataDirectoryOption} must be followed by a folder path.");
+            }
+
+            requestedFolder = args[index + 1];
+            index += 2; // skip the option and its folder value
+        }
+
+        if (requestedFolder is not null)
+        {
+            return Path.GetFullPath(requestedFolder);
         }
 
         DirectoryInfo? folder = new DirectoryInfo(AppContext.BaseDirectory);

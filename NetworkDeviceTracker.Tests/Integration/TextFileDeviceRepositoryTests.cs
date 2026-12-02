@@ -30,8 +30,7 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
 
     private static Device MakeDevice(string id, string name, string ip, DeviceStatus status = DeviceStatus.Online)
     {
-        Ipv4Address.TryParse(ip, out Ipv4Address? address, out _);
-        return new Device(id, name, address!, status);
+        return TestData.MakeDevice(id, name, ip, status);
     }
 
     [Fact]
@@ -219,6 +218,26 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
     }
 
     [Fact]
+    [Trait("TestId", "IT-REP-12")]
+    public void LoadAll_BlankLinesAndCommentLines_AreIgnoredNotCountedAsErrors()
+    {
+        File.WriteAllLines(DevicesPath, new[]
+        {
+            "# ID|Name|IPAddress|Status",
+            "",
+            "12345678|Router-01|10.0.0.1|online",
+            "   ",
+            "# another comment",
+        });
+        var repository = new TextFileDeviceRepository(DevicesPath);
+
+        IReadOnlyList<Device> devices = repository.LoadAll();
+
+        Assert.Single(devices);
+        Assert.Equal(0, repository.LastSkippedLineCount);
+    }
+
+    [Fact]
     [Trait("TestId", "IT-REP-13")]
     public void SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain()
     {
@@ -254,8 +273,11 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
         Assert.Throws<DataStoreException>(() => repository.SaveAll(devices));
 
         // The save failed, so devices.txt still contains the bad line; it must not also have been
-        // copied to the rejected file (otherwise it would be copied again on every retry).
-        Assert.False(File.Exists(_temp.PathOf("devices_rejected.txt")));
+        // copied to the rejected file (otherwise it would be copied again on every retry). Since the
+        // BUG-04 fix the rejected file is opened before devices.txt is replaced, so it may exist but
+        // must not contain the line.
+        string rejectedPath = _temp.PathOf("devices_rejected.txt");
+        Assert.True(!File.Exists(rejectedPath) || !File.ReadAllText(rejectedPath).Contains("rubbish"));
         Assert.Equal(1, repository.LastSkippedLineCount);
     }
 
@@ -280,25 +302,5 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
         // A failed save must leave devices.txt exactly as it was, so the damaged line is not lost.
         Assert.Equal(before, File.ReadAllText(DevicesPath));
         Assert.Equal(1, repository.LastSkippedLineCount);
-    }
-
-    [Fact]
-    [Trait("TestId", "IT-REP-12")]
-    public void LoadAll_BlankLinesAndCommentLines_AreIgnoredNotCountedAsErrors()
-    {
-        File.WriteAllLines(DevicesPath, new[]
-        {
-            "# ID|Name|IPAddress|Status",
-            "",
-            "12345678|Router-01|10.0.0.1|online",
-            "   ",
-            "# another comment",
-        });
-        var repository = new TextFileDeviceRepository(DevicesPath);
-
-        IReadOnlyList<Device> devices = repository.LoadAll();
-
-        Assert.Single(devices);
-        Assert.Equal(0, repository.LastSkippedLineCount);
     }
 }

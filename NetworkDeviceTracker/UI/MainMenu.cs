@@ -38,7 +38,8 @@ public sealed class MainMenu
 
                 if (!InputValidator.TryParseMenuChoice(input, QuitOption, _commands.Length, out int choice))
                 {
-                    _ui.WriteError($"'{input}' is not a valid option. Please enter a number from {QuitOption} to {_commands.Length}.");
+                    _ui.WriteError($"'{input}' is not a valid option. " +
+                        $"Please enter a number from {QuitOption} to {_commands.Length}.");
                     continue;
                 }
 

@@ -8,7 +8,7 @@ namespace NetworkDeviceTracker.Tests.Unit;
 /// Stage 1 (unit) tests for <see cref="InputValidator"/>: device IDs, device names, menu choices
 /// and status choices, with boundary values on every length limit.
 /// </summary>
-public class InputValidatorTests
+public sealed class InputValidatorTests
 {
     private readonly ITestOutputHelper _output;
 

@@ -1,4 +1,5 @@
 using NetworkDeviceTracker.Models;
+using NetworkDeviceTracker.Tests.TestDoubles;
 using Xunit.Abstractions;
 
 namespace NetworkDeviceTracker.Tests.Unit;
@@ -7,7 +8,7 @@ namespace NetworkDeviceTracker.Tests.Unit;
 /// Stage 1 (unit) tests for <see cref="Device"/>: construction rules, status changes and the
 /// text-file record format.
 /// </summary>
-public class DeviceTests
+public sealed class DeviceTests
 {
     private readonly ITestOutputHelper _output;
 
@@ -18,8 +19,7 @@ public class DeviceTests
 
     private static Ipv4Address Ip(string text)
     {
-        Ipv4Address.TryParse(text, out Ipv4Address? address, out _);
-        return address!;
+        return TestData.Ip(text);
     }
 
     [Fact]

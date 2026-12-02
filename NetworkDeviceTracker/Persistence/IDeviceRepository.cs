@@ -10,8 +10,8 @@ namespace NetworkDeviceTracker.Persistence;
 public interface IDeviceRepository
 {
     /// <summary>
-    /// The number of stored records that could not be read during the most recent
-    /// <see cref="LoadAll"/> (for example a corrupted line).
+    /// The number of unreadable records (for example a damaged line) found by the most recent
+    /// <see cref="LoadAll"/> that have not yet been moved out by a successful <see cref="SaveAll"/>.
     /// </summary>
     int LastSkippedLineCount { get; }
 
