@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # Temporary files written by the safe-save routine
 *.tmp
+
+# Local system-test output (official evidence is stored outside the solution)
+SystemTests/results/
