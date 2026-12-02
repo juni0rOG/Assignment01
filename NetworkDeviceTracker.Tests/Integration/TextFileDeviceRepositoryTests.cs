@@ -219,6 +219,47 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
     }
 
     [Fact]
+    [Trait("TestId", "IT-REP-13")]
+    public void SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain()
+    {
+        var repository = new TextFileDeviceRepository(DevicesPath);
+        repository.SaveAll(new[] { MakeDevice("12345678", "Router-01", "10.0.0.1") });
+        File.SetAttributes(DevicesPath, FileAttributes.ReadOnly);
+        Assert.Throws<DataStoreException>(() =>
+            repository.SaveAll(new[] { MakeDevice("12345678", "Router-01", "10.0.0.1", DeviceStatus.Offline) }));
+
+        // The user fixes the problem by making devices.txt writable again, then retries.
+        File.SetAttributes(DevicesPath, FileAttributes.Normal);
+        Exception? retryError = Record.Exception(() =>
+            repository.SaveAll(new[] { MakeDevice("12345678", "Router-01", "10.0.0.1", DeviceStatus.Offline) }));
+
+        _output.WriteLine($"Retry error: {retryError?.Message ?? "<none>"}");
+        Assert.Null(retryError);
+        Assert.Contains("|offline", File.ReadAllText(DevicesPath));
+    }
+
+    [Fact]
+    [Trait("TestId", "IT-REP-14")]
+    public void SaveAll_FailsWhileBadLinesPending_DoesNotWriteRejectedFile()
+    {
+        File.WriteAllLines(DevicesPath, new[]
+        {
+            "12345678|Router-01|10.0.0.1|online",
+            "this line is rubbish",
+        });
+        var repository = new TextFileDeviceRepository(DevicesPath);
+        IReadOnlyList<Device> devices = repository.LoadAll();
+        File.SetAttributes(DevicesPath, FileAttributes.ReadOnly);
+
+        Assert.Throws<DataStoreException>(() => repository.SaveAll(devices));
+
+        // The save failed, so devices.txt still contains the bad line; it must not also have been
+        // copied to the rejected file (otherwise it would be copied again on every retry).
+        Assert.False(File.Exists(_temp.PathOf("devices_rejected.txt")));
+        Assert.Equal(1, repository.LastSkippedLineCount);
+    }
+
+    [Fact]
     [Trait("TestId", "IT-REP-12")]
     public void LoadAll_BlankLinesAndCommentLines_AreIgnoredNotCountedAsErrors()
     {
