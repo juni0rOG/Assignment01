@@ -1,0 +1,6 @@
+# ID|Name|IPAddress|Status  (one device per line)
+48213907|Router-01|192.168.1.1|online
+73950264|Core-Switch-01|192.168.1.2|online
+30487615|File-Server-01|192.168.1.10|maintenance
+62091758|Printer-Floor2|192.168.1.50|offline
+15862043|Firewall-01|192.168.1.254|online
