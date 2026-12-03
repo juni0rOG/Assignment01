@@ -1,6 +1,6 @@
 ﻿Test cycle : 4
 Timestamp  : 2026-12-02 16:40:00
-Commit     : 2e233f7+uncommitted
+Commit     : ebc6dcf+uncommitted
 SDK        : 8.0.428
 Note       : Cycle: regression after fixing BUG-01 (read-only backup) and BUG-02 (rejected-lines ordering)
 Exit code  : 0

@@ -1,6 +1,6 @@
 ﻿Test cycle : 3
 Timestamp  : 2026-12-02 16:39:22
-Commit     : 2e233f7
+Commit     : ebc6dcf
 SDK        : 8.0.428
 Note       : Cycle: new repository error-recovery tests IT-REP-13/14 against unchanged SaveAll
 Exit code  : 1

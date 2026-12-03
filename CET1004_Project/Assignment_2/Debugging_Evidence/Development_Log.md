@@ -11,8 +11,8 @@ Process used:
 ---
 
 ## Test cycles 1-2: no defects found
-- **Cycle 1** (commit `1ecacad`): the first run of the 105 Models/Validation unit tests passed. No defects in that layer.
-- **Cycle 2** (commit `b818a74`): the first run of the Persistence integration tests passed, 122 tests in total.
+- **Cycle 1** (commit `ce2d7ce`): the first run of the 105 Models/Validation unit tests passed. No defects in that layer.
+- **Cycle 2** (commit `c4210be`): the first run of the Persistence integration tests passed, 122 tests in total.
 - **Tooling note (not an application bug):** the helper script `_tools/run-tests.ps1` recorded cycle 1 as "BUILD FAILED". Its pattern expected the minimal-verbosity summary ("Passed! - Failed: 0 …"), but `dotnet test` at normal verbosity prints "Total tests / Passed / Failed". The parser was fixed and the cycle 1 row was corrected from the saved output in `runs/run_001.txt`.
 - **Second tooling issue (cycle 3):** Windows PowerShell 5.1 turns native stderr lines into error records, and the script ran with `$ErrorActionPreference = 'Stop'`. So the first failing test (xUnit writes `[FAIL]` to stderr) aborted the script before it logged anything. Fixed by relaxing the error preference while `dotnet test` runs; cycle 3 was then re-run against the same commit.
 
@@ -20,7 +20,7 @@ Process used:
 
 ## BUG-01: Read-only flag copied into devices.bak blocks every later save
 - **Feature:** Persistence (save / update status), `TextFileDeviceRepository.SaveAll`
-- **Found:** 2026-12-02, test cycle 3, commit `2e233f7` (code from `b818a74`)
+- **Found:** 2026-12-02, test cycle 3, commit `ebc6dcf` (code from `c4210be`)
 - **How it was found:** While re-reading `SaveAll` after cycle 2, I noticed that `File.Copy` copies file attributes as well as content. I then wrote integration test **IT-REP-13**:
   1. save once;
   2. make devices.txt read-only and check that the save fails;
@@ -33,7 +33,7 @@ Process used:
   Actual:   NetworkDeviceTracker.Persistence.DataStoreException: Could not save the devices file '...\devices.txt' - it may be read-only or in use.
   ```
 - **Cause:** During the failed save, `File.Copy(devices.txt, devices.bak, overwrite: true)` ran before the failing `File.Move`, and it copied the read-only attribute onto devices.bak. On the retry, `File.Copy` tried to overwrite that read-only devices.bak and threw `UnauthorizedAccessException`. So the save still failed after the user had fixed devices.txt, and the error message pointed at the wrong file.
-- **Before (commit `b818a74`):**
+- **Before (commit `c4210be`):**
   ```csharp
   if (File.Exists(_filePath))
   {
@@ -43,7 +43,7 @@ Process used:
 
 ## BUG-02: Unreadable lines written to devices_rejected.txt even when the save fails
 - **Feature:** Persistence (corrupt-line recovery), `TextFileDeviceRepository.SaveAll`
-- **Found:** 2026-12-02, test cycle 3, commit `2e233f7`
+- **Found:** 2026-12-02, test cycle 3, commit `ebc6dcf`
 - **How it was found:** Integration test **IT-REP-14** loads a file that contains one bad line, makes devices.txt read-only, and saves.
 - **Symptom (verbatim, `runs/run_003.txt`):**
   ```
@@ -53,7 +53,7 @@ Process used:
   Actual:   True
   ```
 - **Cause:** The bad lines were appended to devices_rejected.txt (and the pending list cleared) *before* the step that could fail (replacing devices.txt). When the save failed, devices.txt still held the bad line, but it had already been "moved" to the rejected file. Every retry would copy it again, and the count of skipped lines was wrong.
-- **Before (commit `b818a74`):**
+- **Before (commit `c4210be`):**
   ```csharp
   File.WriteAllLines(tempPath, lines);
 
@@ -71,7 +71,7 @@ Process used:
   File.Move(tempPath, _filePath, overwrite: true);
   ```
 
-### Fix for BUG-01 and BUG-02 (commit `e13b1cc`, test cycle 4: 124/124 passed)
+### Fix for BUG-01 and BUG-02 (commit `e0a80b3`, test cycle 4: 124/124 passed)
 - **BUG-01 fix:** a new private method `CopyToBackup()` sets devices.bak back to normal (writable) attributes before and after `File.Copy`. A read-only devices.txt can therefore never leave a read-only backup behind.
 - **BUG-02 fix:** the rejected lines are now appended only *after* `File.Move` has replaced devices.txt. If the save fails, the bad lines stay in devices.txt and in the pending list, and the rejected file is untouched.
 - **After:**
@@ -113,14 +113,14 @@ Process used:
 ---
 
 ## Test cycles 5-6: no defects found
-- **Cycle 5** (commit `89b9c62`): the first run of the Services tests passed, 161 tests in total. DeviceIdGenerator, DeviceManager (against `InMemoryDeviceRepository`) and the DeviceManager file-integration tests all passed.
+- **Cycle 5** (commit `71637fd`): the first run of the Services tests passed, 161 tests in total. DeviceIdGenerator, DeviceManager (against `InMemoryDeviceRepository`) and the DeviceManager file-integration tests all passed.
 - **Performance** (IT-PERF-01, taken from the TRX file): 10,000 devices, a 402,108-byte file. SaveAll 16 ms, LoadAll 110 ms, AddDevice 115 ms, UpdateDeviceStatus 108 ms.
-- **Cycle 6** (commit `258e108`): the UI layer and the Program unit tests passed, 165 tests in total.
+- **Cycle 6** (commit `bb0711f`): the UI layer and the Program unit tests passed, 165 tests in total.
 - **Smoke run** of the built program with scripted input: view → add (duplicate IP rejected, then accepted) → update → view → invalid option → quit. Everything behaved as expected.
 
 ## TD-01: Error in a system test case's expected output (test-specification defect, not a program bug)
 - **Feature:** System testing, ST-02 (data persists after a restart)
-- **Found:** 2026-12-02, first system-test run `run_20261202_164800`, commit `d57c41d`. Result: 21 of 22 passed.
+- **Found:** 2026-12-02, first system-test run `run_20261202_164800`, commit `688364d`. Result: 21 of 22 passed.
 - **Symptom:** `ST-02 FAIL output missing (in order): 'Total: 4'`
 - **Investigation:** I read `ST-02/transcript.txt`. The program was correct: all 4 devices, including Router-99 added by ST-01, were listed after the restart, and the summary read `Total: 4 | online: 1 (25.0%) | offline: 1 (25.0%) | maintenance: 2 (50.0%)`.
 - **Cause:** The harness checks expected text *in order*. My expected list was `Router-99 ;; 10.0.0.99 ;; maintenance ;; Total: 4`. But the table is sorted by IP address, so Router-99 (10.0.0.99) is the **last** row and the "maintenance" rows come before it. After matching "Router-99", the next "maintenance" in the transcript was the one in the summary line, which comes *after* "Total: 4", so "Total: 4" could not be found.
@@ -142,7 +142,7 @@ After 165 unit/integration tests and 22 system tests had passed, I ran an indepe
   - Comment lines (`#`) being dropped on save is documented behaviour. It is recorded as a known limitation; the previous version stays in devices.bak.
 - **Refuted findings:** 4, e.g. "Models and Validation depend on each other". The verifier showed the dependency runs one way only.
 
-Before changing any code, I wrote tests for every confirmed item (commit `7d39e0a`) and ran them against the unchanged code:
+Before changing any code, I wrote tests for every confirmed item (commit `4e0d51f`) and ran them against the unchanged code:
 - **Test cycle 7:** 4 of 169 tests failed (IT-REP-15 and three UT-PRG-04 cases).
 - **System test run `run_20261202_170754`:** 22 of 25 passed. ST-23, ST-24 and ST-25 failed.
 
@@ -151,7 +151,7 @@ Before changing any code, I wrote tests for every confirmed item (commit `7d39e0
 - **Found by:** code review (all four lenses), reproduced by system test **ST-23** (corrupt fixture, then add PC-05)
 - **Symptom (run_20261202_170754/ST-23/transcript.txt):** no `[!] 1 line(s) in devices.txt could not be read` warning appeared. The transcript went straight from `New device ID: 66524286` to `[OK] Device 66524286 'PC-05' (10.0.0.60) was added with status online.` Afterwards, `this line was damaged` had been moved to devices_rejected.txt without the user being told.
 - **Cause:** `WarnAboutSkippedRecords()` was called *before* `Manager.GenerateNewDeviceId()`, which is the command's first read of devices.txt. The skipped-line count therefore came from the previous command (0 at start-up), not from the current file. The other three commands warn *after* loading, so only Add had this ordering. The duplicate-IP check also cannot see a device on a damaged line, so the user should at least be told such lines exist.
-- **Before (commit `7d39e0a`):**
+- **Before (commit `4e0d51f`):**
   ```csharp
   Ui.WriteHeading(Title);
   WarnAboutSkippedRecords();
@@ -176,7 +176,7 @@ Before changing any code, I wrote tests for every confirmed item (commit `7d39e0
   - the user was told the save failed;
   - DeviceManager skipped the activity-log entry;
   - the damaged line survived only in devices.bak, which the next save overwrites.
-- **Before (commit `7d39e0a`):**
+- **Before (commit `4e0d51f`):**
   ```csharp
   File.Move(tempPath, _filePath, overwrite: true);
 
@@ -214,7 +214,7 @@ Before changing any code, I wrote tests for every confirmed item (commit `7d39e0
   - UT-PRG-03 now checks the exact fallback path.
 - **REV-08:** long lines wrapped at about 120 characters, and the empty `catch` blocks given explanatory comments.
 
-### Fixes for BUG-03, BUG-04, BUG-05 and REV-01 to REV-08 (commit `00af193`)
+### Fixes for BUG-03, BUG-04, BUG-05 and REV-01 to REV-08 (commit `aea56b1`)
 **Regression results:**
 - test cycle 8: **169/169 passed**;
 - system test run `run_20261202_171242`: **25/25 passed** (ST-23, ST-24 and ST-25 now pass);
@@ -274,8 +274,8 @@ public ConsoleUI()
 3. BUG-05 showed that a test harness can hide a problem as well as find one. Making the harness send the exact bytes was what exposed it.
 
 ### Additions to earlier entries
-- **TD-01:** the fix is commit `649f86d` (expected output corrected). It was followed by system test run `run_20261202_164831` (22/22 passed).
-- **BUG-05 before:** commit `7d39e0a`, where ConsoleUI had no constructor and `ReadLine` read redirected input unchanged.
+- **TD-01:** the fix is commit `71ee61d` (expected output corrected). It was followed by system test run `run_20261202_164831` (22/22 passed).
+- **BUG-05 before:** commit `4e0d51f`, where ConsoleUI had no constructor and `ReadLine` read redirected input unchanged.
 - **Outcome of the five 'uncertain' review findings:**
   - CR-3 (`#` comment lines dropped on save): accepted as a documented limitation.
   - CR-5 (unknown command-line options): implemented as REV-02.
@@ -284,7 +284,7 @@ public ConsoleUI()
   - CS-13 (harness header did not mention TD-01): implemented, and the header now says corrections are separate logged commits.
 
 ## Code freeze (2026-12-02)
-- Tag `v1.0-freeze` on commit `00af193`.
+- Tag `v1.0-freeze` on commit `aea56b1`.
 - Final evidence at that point: test cycle 9 (169/169) and system run `run_20261202_171328` (25/25).
 
 ---
@@ -307,19 +307,19 @@ An AI-assisted QA review (five checkers: requirements, UML, pseudocode, evidence
 - **Feature:** System testing, ST-02 (persistence after a restart)
 - **Found by:** the QA review.
 - **Problem:** after TD-01, ST-02 checked `maintenance ;; Router-99 ;; 10.0.0.99 ;; Total: 4`. The standard fixture already contains Printer-03 in maintenance, so the 'maintenance' check would pass even if Gateway-01's update from ST-01 had not been saved.
-- **Fix (commit `37f761f`):** ST-02 now requires `Gateway-01 ;; maintenance ;; Router-99 ;; 10.0.0.99 ;; Total: 4 | online: 1 (25.0%) | offline: 1 (25.0%) | maintenance: 2 (50.0%)` and checks that line 2 of devices.txt reads `11111111|Gateway-01|10.0.0.1|maintenance`.
+- **Fix (commit `e7c48b8`):** ST-02 now requires `Gateway-01 ;; maintenance ;; Router-99 ;; 10.0.0.99 ;; Total: 4 | online: 1 (25.0%) | offline: 1 (25.0%) | maintenance: 2 (50.0%)` and checks that line 2 of devices.txt reads `11111111|Gateway-01|10.0.0.1|maintenance`.
 - **Result:** passed in the final run.
 
-## QA test additions (commits `37f761f` and `578dc9e`; application code unchanged)
-- **Commit `37f761f`, committed before execution:**
+## QA test additions (commits `e7c48b8` and `5accc12`; application code unchanged)
+- **Commit `e7c48b8`, committed before execution:**
   - New: IT-MGR-07, ST-26 (Add with read-only devices.txt), ST-27 (Add with read-only activity_log.txt) and ST-28 (17 log entries, only the newest 15 shown).
   - Stronger assertions in UT-SUM-01 and IT-REP-02.
   - Logged output added to UT-PRG-04 and IT-REP-15.
   - Harness: a `readonly-log` setup and `NOT <text>` output checks.
-- **Commit `578dc9e`:** a line-ending fix for system_test_cases.csv (python had doubled the carriage returns on the four new lines). Whitespace only, also made before execution.
+- **Commit `5accc12`:** a line-ending fix for system_test_cases.csv (python had doubled the carriage returns on the four new lines). Whitespace only, also made before execution.
 - **Test cycle 10:** 170/170 passed.
 - **System run `run_20261203_091709`:** 28/28 passed.
 - **New defects:** none. The paths that had never run before (the failed log write and the Add save failure) behaved exactly as designed.
 - **App code unchanged:** `git diff v1.0-freeze v1.0-submission -- NetworkDeviceTracker/` is empty.
-- **Tags:** `v1.0-submission` on `578dc9e` marks the final test suite; the application code is still the code tagged `v1.0-freeze`.
+- **Tags:** `v1.0-submission` on `5accc12` marks the final test suite; the application code is still the code tagged `v1.0-freeze`.
 - **Coverage on the final commit:** 555/920 lines (60.3%), 221/316 branches (69.9%). The log-warning line in DeviceManager is now covered.

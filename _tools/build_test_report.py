@@ -215,14 +215,14 @@ def build(page_numbers=None) -> ReportBuilder:
     r.para("This report tests, debugs and evaluates the Network Device Tracker built for Assignment 1: a C# (.NET 8) "
            "console application that adds devices with unique 8-digit IDs, rejects duplicate IP addresses, updates "
            "device statuses in devices.txt and lists all devices. The application code tested is the submitted "
-           "code, tagged v1.0-freeze in the project's git history (commit 00af193); the final test suite is tagged "
-           "v1.0-submission (commit 578dc9e), which adds tests but does not change the application. Every result in "
+           "code, tagged v1.0-freeze in the project's git history (commit aea56b1); the final test suite is tagged "
+           "v1.0-submission (commit 5accc12), which adds tests but does not change the application. Every result in "
            "this report comes from saved evidence: xUnit result files, scripted runs of the real program and the "
            "development log written while the program was built. Every 'Actual output' value in Table 8 was "
            "copied automatically from those files.")
     r.table(["Item", "Value"], [
-        ["Application under test", "NetworkDeviceTracker 1.0.0 (application code: tag v1.0-freeze, commit 00af193; "
-                                   "final tests: tag v1.0-submission, commit 578dc9e)"],
+        ["Application under test", "NetworkDeviceTracker 1.0.0 (application code: tag v1.0-freeze, commit aea56b1; "
+                                   "final tests: tag v1.0-submission, commit 5accc12)"],
         ["Environment", "Windows 11 Pro, .NET SDK 8.0.428, xUnit 2.5.3, Windows PowerShell 5.1 (system tests)"],
         ["Automated tests (stages 1 and 2)", f"{N_AUTO} tests: {N_UNIT} unit, {N_INT} integration; final run "
                                              f"{U.counters['passed']}/{U.counters['total']} passed (run_010.trx)"],
@@ -435,7 +435,7 @@ def build(page_numbers=None) -> ReportBuilder:
         "the program's own [X] message, and the data files saved before and after each system test).",
         "Fix the cause, not the symptom, and add a comment where the reason is not obvious.",
         "Run the whole suite again (regression) and commit the fix (the fixes from the code review were "
-        "committed together in 00af193).",
+        "committed together in aea56b1).",
     ])
     r.para("No step-by-step debugger (breakpoints) was needed: in every case the test output and the saved files "
            "showed where the problem was. Two kinds of problem were deliberately kept apart from program defects: "
@@ -447,10 +447,10 @@ def build(page_numbers=None) -> ReportBuilder:
         ["BUG-01", "File persistence: saving\n(TextFileDeviceRepository.SaveAll)",
          "After one save failed because devices.txt was read-only, every later save also failed, even after the "
          "file was made writable again.\nFound: while re-reading SaveAll after its first passing cycle, I noticed "
-         "that File.Copy also copies file attributes; new test IT-REP-13 confirmed it (cycle 3, commit 2e233f7).\n"
+         "that File.Copy also copies file attributes; new test IT-REP-13 confirmed it (cycle 3, commit ebc6dcf).\n"
          "Cause: the backup devices.bak became read-only and could not be overwritten.",
-         "Before (commit b818a74):\nif (File.Exists(_filePath))\n{\n    File.Copy(_filePath, BackupPath, overwrite: true);\n}"
-         "\n\nAfter (commit e13b1cc):\nif (File.Exists(_filePath))\n{\n    CopyToBackup();\n}\n...\n"
+         "Before (commit c4210be):\nif (File.Exists(_filePath))\n{\n    File.Copy(_filePath, BackupPath, overwrite: true);\n}"
+         "\n\nAfter (commit e0a80b3):\nif (File.Exists(_filePath))\n{\n    CopyToBackup();\n}\n...\n"
          "private void CopyToBackup()\n{\n    if (File.Exists(BackupPath))\n    {\n"
          "        File.SetAttributes(BackupPath, FileAttributes.Normal);\n    }\n\n"
          "    File.Copy(_filePath, BackupPath, overwrite: true);\n"
@@ -461,10 +461,10 @@ def build(page_numbers=None) -> ReportBuilder:
          "Lines that could not be read were copied to devices_rejected.txt before the step that can fail. When the "
          "save failed they were copied anyway (and again on every retry), although devices.txt still held them.\n"
          "Found: test IT-REP-14, written at the same time as IT-REP-13 (cycle 3).",
-         "Before (commit b818a74):\nFile.WriteAllLines(tempPath, lines);\n\nif (_skippedLines.Count > 0)\n{\n"
+         "Before (commit c4210be):\nFile.WriteAllLines(tempPath, lines);\n\nif (_skippedLines.Count > 0)\n{\n"
          "    File.AppendAllLines(RejectedLinesPath, _skippedLines);\n    _skippedLines.Clear();\n}\n\n"
          "if (File.Exists(_filePath))\n{ ... }\n\nFile.Move(tempPath, _filePath, overwrite: true);\n\n"
-         "After (commit e13b1cc):\nFile.Move(tempPath, _filePath, overwrite: true);\n\n"
+         "After (commit e0a80b3):\nFile.Move(tempPath, _filePath, overwrite: true);\n\n"
          "// Only after devices.txt has been replaced successfully are the unreadable lines moved\n"
          "// to the rejected file; if the save fails they stay in devices.txt and in the pending list.\n"
          "if (_skippedLines.Count > 0)\n{\n    File.AppendAllLines(RejectedLinesPath, _skippedLines);\n"
@@ -476,9 +476,9 @@ def build(page_numbers=None) -> ReportBuilder:
          "silently moved out of devices.txt on the next save.\nFound: AI-assisted code review (all four reviewers); "
          "reproduced by system test ST-23.\nCause: the warning was checked before the file had been read in this "
          "command, so it used a count of 0.",
-         "Before (commit 7d39e0a):\nUi.WriteHeading(Title);\nWarnAboutSkippedRecords();\n\n"
+         "Before (commit 4e0d51f):\nUi.WriteHeading(Title);\nWarnAboutSkippedRecords();\n\n"
          "string id = Manager.GenerateNewDeviceId();\nUi.WriteLine($\"New device ID: {id}\");\n\n"
-         "After (commit 00af193):\nUi.WriteHeading(Title);\n\n"
+         "After (commit aea56b1):\nUi.WriteHeading(Title);\n\n"
          "// Generating the ID is the first read of devices.txt, so the warning about unreadable lines\n"
          "// must come after it (see BUG-03 in the development log).\n"
          "string id = Manager.GenerateNewDeviceId();\nWarnAboutSkippedRecords();\n"
@@ -491,7 +491,7 @@ def build(page_numbers=None) -> ReportBuilder:
          "devices.bak (overwritten by the next save), and DeviceManager would skip the activity-log entry.\n"
          "Found: code review; reproduced by IT-REP-15 (cycle 7).\nCause: introduced by the BUG-02 fix (the append "
          "came after the move but inside the same try).",
-         "Before (commit 7d39e0a): the BUG-02 'After' code above.\n\nAfter (commit 00af193):\n"
+         "Before (commit 4e0d51f): the BUG-02 'After' code above.\n\nAfter (commit aea56b1):\n"
          "using (StreamWriter? rejectedWriter =\n    _skippedLines.Count > 0 ? File.AppendText(RejectedLinesPath) : null)\n"
          "{\n    if (File.Exists(_filePath))\n    {\n        CopyToBackup();\n    }\n\n"
          "    File.Move(tempPath, _filePath, overwrite: true);\n\n    if (rejectedWriter is not null)\n    {\n"
@@ -505,10 +505,10 @@ def build(page_numbers=None) -> ReportBuilder:
          "answer was rejected (shown as '[BOM]3' is not a valid option), so the requested device list was never "
          "shown.\nFound: code review; reproduced by ST-24.\nCause: .NET does not remove a BOM from redirected "
          "input, and Trim() does not remove it either.",
-         "Before (commit 7d39e0a): ConsoleUI had no constructor, so redirected input was read as-is by:\n"
+         "Before (commit 4e0d51f): ConsoleUI had no constructor, so redirected input was read as-is by:\n"
          "public string ReadLine(string prompt)\n{\n    Console.Write(prompt);\n"
          "    string? input = Console.ReadLine();\n    ...\n    return input.Trim();\n}\n\n"
-         "After (commit 00af193), new constructor:\npublic ConsoleUI()\n{\n    if (Console.IsInputRedirected)\n    {\n"
+         "After (commit aea56b1), new constructor:\npublic ConsoleUI()\n{\n    if (Console.IsInputRedirected)\n    {\n"
          "        var reader = new StreamReader(\n            Console.OpenStandardInput(), new UTF8Encoding(false), "
          "detectEncodingFromByteOrderMarks: true);\n        Console.SetIn(reader);\n    }\n}",
          "Retested: ST-24 PASS.\nThe test harness was also changed to send the input file's exact bytes; "
@@ -517,13 +517,13 @@ def build(page_numbers=None) -> ReportBuilder:
          "ST-02 failed on its first run: \"output missing (in order): 'Total: 4'\".\nThe transcript showed the "
          "program was correct; the expected output listed 'maintenance' after 'Router-99', but the table is sorted "
          "by IP and Router-99 (10.0.0.99) is the last row.",
-         "Before (expected):\nRouter-99 ;; 10.0.0.99 ;; maintenance ;; Total: 4\n\nAfter (commit 649f86d):\n"
+         "Before (expected):\nRouter-99 ;; 10.0.0.99 ;; maintenance ;; Total: 4\n\nAfter (commit 71ee61d):\n"
          "maintenance ;; Router-99 ;; 10.0.0.99 ;; Total: 4",
          "Re-ran all system tests.\nA failing test is not automatically a program bug; check the expectation too."],
         ["TD-02", "System test ST-02 (test case, not program)",
          "The QA review noticed that ST-02's 'maintenance' check would also pass if the update from ST-01 had been "
          "lost, because the fixture already contains another device in maintenance.",
-         "Before:\nmaintenance ;; Router-99 ;; 10.0.0.99 ;; Total: 4\n\nAfter (commit 37f761f):\n"
+         "Before:\nmaintenance ;; Router-99 ;; 10.0.0.99 ;; Total: 4\n\nAfter (commit e7c48b8):\n"
          "Gateway-01 ;; maintenance ;; Router-99 ;; 10.0.0.99 ;;\nTotal: 4 | ... | maintenance: 2 (50.0%)\n"
          "+ file check: devices.txt line 2 = 11111111|Gateway-01|10.0.0.1|maintenance",
          "Passed in the final run.\nA test can pass for the wrong reason; expectations must be specific enough to "
@@ -549,10 +549,10 @@ def build(page_numbers=None) -> ReportBuilder:
                                                                                        "and exit code 1; UT-PRG-04."],
         ["REV-03 to REV-08", "Code quality", "Comments that contradicted the code, repeated magic numbers and strings, "
                                              "a hidden side effect, dead properties, inconsistent test names, long "
-                                             "lines.", "Fixed in commit 00af193; dotnet format reports no issues."],
+                                             "lines.", "Fixed in commit aea56b1; dotnet format reports no issues."],
         ["QA-01", "Test coverage", "The final QA review found paths with no test: an Add whose save fails, a "
                                    "failed activity-log write after a successful save, and the 15-entry log limit.",
-         "Tests ST-26, ST-27, ST-28 and IT-MGR-07 added (commit 37f761f) and run in cycle 10: all passed first "
+         "Tests ST-26, ST-27, ST-28 and IT-MGR-07 added (commit e7c48b8) and run in cycle 10: all passed first "
          "time, so no new defects."],
         ["QA-02", "Test quality", "Some expected results claimed more than the tests checked (UT-SUM-01, IT-REP-02) "
                                   "and two tests logged nothing to quote (UT-PRG-04, IT-REP-15).",

@@ -1,6 +1,6 @@
 ﻿Test cycle : 10
 Timestamp  : 2026-12-03 09:16:57
-Commit     : 578dc9e
+Commit     : 5accc12
 SDK        : 8.0.428
 Note       : Cycle: QA test additions (IT-MGR-07, stronger UT-SUM-01/IT-REP-02, logging in UT-PRG-04/IT-REP-15); app code unchanged since v1.0-freeze
 Exit code  : 0
