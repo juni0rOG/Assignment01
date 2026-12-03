@@ -1,0 +1,18 @@
+GUI check run: 2026-12-03 12:10:51  (drives the real MainForm on a temporary copy of the demo data)
+Program: NetworkDeviceTracker.Gui (uncommitted working copy on top of 0d0f3ef)
+----------------------------------------------------------------------
+PASS  Load: 5 devices shown  ->  5 rows
+PASS  Load: 8-digit ID generated  ->  13758393
+PASS  Add: invalid name rejected  ->  [X] The device name contains '|'. Use only letters, digits, spaces, '-', '_' or '.'.
+PASS  Add: invalid IP rejected  ->  [X] Part 4 of the IP address (300) is larger than 255.
+PASS  Add: duplicate IP rejected  ->  [X] The IP address 192.168.1.1 is already used by device 48213907 (Router-01). Please enter a different address.
+PASS  Add: valid device saved as online  ->  [OK] Device 13758393 'Lab-PC-01' (192.168.1.60) was added with status online.
+PASS  Add: table refreshed, new ID generated  ->  6 rows, next ID 72686473
+PASS  Add: new device is selected in the table  ->  13758393
+PASS  Update: status written back in place (line 3)  ->  [OK] Device 73950264 (Core-Switch-01) status changed: online -> maintenance.
+PASS  Update: same status reports no change  ->  [!] Device 73950264 is already maintenance. No change was made.
+PASS  Activity log: ADD and UPDATE shown  ->  2 entries
+PASS  Summary updated  ->  Total: 6 | online: 3 (50.0%) | offline: 1 (16.7%) | maintenance: 2 (33.3%)
+PASS  Search: filters the table  ->  Showing 1 of 6 devices.   Total: 6 | online: 3 (50.0%) | offline: 1 (16.7%) | maintenance: 2 (33.3%)
+PASS  Data shared with console program  ->  re-read from devices.txt
+ALL GUI CHECKS PASSED

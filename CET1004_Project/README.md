@@ -18,13 +18,15 @@ CET1004_Project/
       NetworkDeviceTracker/         the console application (Data/devices.txt, Data/activity_log.txt)
       NetworkDeviceTracker.Tests/   xUnit unit and integration tests
       SystemTests/                  scripted system tests (Run-SystemTests.ps1)
+      NetworkDeviceTracker.Gui/     optional graphical window (Windows Forms) using the same classes and data
       README.md                     how to run and test the solution (also inside the zip)
     UML/                            class diagrams (.png, .svg, Graphviz .dot)
     Flowcharts/                     architecture and flowcharts (.png, .svg, .dot)
   Assignment_2/
     Testing_Evaluation_Report.docx / .pdf / .md
     Run_Charts/                     per-feature path charts and the regression run chart
-    Test_Evidence/                  every test cycle (runs/), system-test transcripts (system/), coverage
+    Test_Evidence/                  every test cycle (runs/), system-test transcripts (system/), coverage,
+                                    gui_check/ (automated check of the graphical window + screenshots)
     Debugging_Evidence/             Development_Log.md (written as bugs were found) and before/after diffs
   Final_Submission/
     Complete_Visual_Studio_Project.zip
@@ -41,7 +43,8 @@ Requirements: the .NET 8 SDK. Visual Studio 2022 (17.8 or later) or VS Code is o
 ```
 cd Assignment_1/Source_Code/NetworkDeviceTracker
 dotnet build                                   # or open NetworkDeviceTracker.sln and press Ctrl+F5
-dotnet run --project NetworkDeviceTracker      # uses NetworkDeviceTracker/Data/devices.txt
+dotnet run --project NetworkDeviceTracker      # console app; uses NetworkDeviceTracker/Data/devices.txt
+dotnet run --project NetworkDeviceTracker.Gui  # optional graphical window; same data file
 dotnet test                                    # 170 unit and integration tests
 powershell -ExecutionPolicy Bypass -File SystemTests/Run-SystemTests.ps1   # 28 system tests
 ```
@@ -53,6 +56,7 @@ The application code is tagged `v1.0-freeze` and the final test suite `v1.0-subm
 | Deliverable | Status |
 |---|---|
 | Working application (all Scenario 3 features plus search, activity log and status summary) | Done: 170/170 automated tests and 28/28 system tests pass |
+| Optional graphical window (NetworkDeviceTracker.Gui) | Done: an extra front end reusing the console classes; 14/14 automated GUI checks pass. Not described in the A1/A2 documents, which cover the assessed console app |
 | A1 Design Document (DOCX + PDF) | Done |
 | A1 Screencast script | Done; the student records the MP4 |
 | A2 Testing & Evaluation Report (DOCX + PDF) | Done; the Learning Reflection is a marked draft for the student to rewrite |

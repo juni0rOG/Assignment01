@@ -17,6 +17,7 @@ This checklist maps every requirement in the two assignment briefs to where it i
 | Data types, sequence, conditionals, loops, calculation, file read/write, data structures/arrays, validation/error handling, classes/methods | Done | Design Document Table 7 maps each concept to the code |
 | OOP: encapsulation, inheritance, polymorphism, interface | Done | Device / Ipv4Address, MenuCommand + 5 subclasses, IDeviceRepository |
 | Above and beyond | Done | Search, activity log, status summary (%), colour output, numeric IP sort, safe save + backup, damaged-line recovery |
+| Extra: graphical window | Done (optional) | `NetworkDeviceTracker.Gui` (Windows Forms) reuses the console classes and data file; 14/14 checks in `Assignment_2/Test_Evidence/gui_check/`. The console app remains the assessed program and the default startup project |
 | Readable, well-commented code | Done | XML comments throughout, 0 build warnings, `dotnet format` clean |
 | Zip of the whole Visual Studio folder (.sln, .cs, .txt) | Done | `Complete_Visual_Studio_Project.zip`: builds, tests and system-tests cleanly from a fresh unzip |
 | **Task 3 (15 marks): screencast** | | |
@@ -50,6 +51,7 @@ This checklist maps every requirement in the two assignment briefs to where it i
 | Build | 0 warnings, 0 errors | Zip verification on a fresh copy |
 | Code coverage (stages 1–2) | 60% of lines, 70% of branches; 86–100% of the non-UI classes | `Assignment_2/Test_Evidence/coverage/` |
 | Known untested path | P-MENU-7 (menu catch-all for unexpected errors) | Stated in Report §1.3 and §3.3 |
+| Graphical window checks | 14 / 14 passed (add, validation messages, duplicate IP, update in place, no-change, search, log, shared data) | `Assignment_2/Test_Evidence/gui_check/gui_check_output.txt` |
 | Git tags | `v1.0-freeze` (application code), `v1.0-submission` (final tests; same app code) | Solution folder git history |
 
 ## Still to do by the student
@@ -72,3 +74,5 @@ This checklist maps every requirement in the two assignment briefs to where it i
 | Development and debugging log | – | – | `Assignment_2/Debugging_Evidence/Development_Log.md` |
 | Project overview | – | – | `README.md` |
 | Solution overview (inside the zip) | – | – | `Assignment_1/Source_Code/NetworkDeviceTracker/README.md` |
+
+**Note on the graphical window:** the design document, UML, test report and screencast script describe the console application, which is what the briefs ask for. The window was added afterwards as an optional extra. You can show it at the end of the screencast if time allows, but the 6:25 plan does not include it.

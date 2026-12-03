@@ -14,6 +14,27 @@ dotnet run --project NetworkDeviceTracker
 
 The program uses the data files in `NetworkDeviceTracker/Data/` and prints the folder it is using at start-up.
 
+## Graphical window (optional extra)
+
+The solution also contains **NetworkDeviceTracker.Gui**, a Windows Forms window for the same tracker. It reuses the console project's classes (`DeviceManager`, `Ipv4Address`, `InputValidator`, `TextFileDeviceRepository`, `ActivityLog`) without changing them. It applies the same rules and reads and writes the same `NetworkDeviceTracker/Data/devices.txt`, so changes made in the window appear in the console program and vice versa.
+
+![Graphical window](NetworkDeviceTracker.Gui/main_window.png)
+
+**Run it:**
+- **Visual Studio:** right-click **NetworkDeviceTracker.Gui** > *Set as Startup Project*, then press Ctrl+F5. The console app remains the default startup project.
+- **Command line:**
+  ```
+  dotnet run --project NetworkDeviceTracker.Gui
+  ```
+
+What the window offers:
+- the device table, sorted by IP, with colour-coded statuses, live search and the status summary;
+- an **Add a new device** panel: the 8-digit ID is generated first, and the name and IP are validated with the same messages as the console;
+- an **Update status** panel for the device selected in the table;
+- the last 15 activity-log entries.
+
+The assessed application is the console program, and the design document and test report describe it. The window is an additional front end, checked separately (see `Assignment_2/Test_Evidence/gui_check/` in the project folder).
+
 ## Menu
 
 | Option | Feature |
@@ -31,8 +52,8 @@ Invalid input is explained and the question asked again; leaving an answer blank
 
 | File | Contents |
 |---|---|
-| `devices.txt` | One device per line: `ID|Name|IPAddress|status` (after a `#` header line) |
-| `activity_log.txt` | Time-stamped history: `yyyy-MM-dd HH:mm:ss | ACTION | ID | details` |
+| `devices.txt` | One device per line: `ID\|Name\|IPAddress\|status` (after a `#` header line) |
+| `activity_log.txt` | Time-stamped history: `yyyy-MM-dd HH:mm:ss \| ACTION \| ID \| details` |
 | `devices.bak` | Previous version of devices.txt, written before each save (created automatically) |
 | `devices_rejected.txt` | Lines of devices.txt that could not be read, moved out on the next save (created only if needed) |
 
@@ -51,6 +72,7 @@ NetworkDeviceTracker/          the application
   Data/                        devices.txt, activity_log.txt
 NetworkDeviceTracker.Tests/    xUnit unit and integration tests (170)
 SystemTests/                   scripted system tests of the real program (28)
+NetworkDeviceTracker.Gui/      optional Windows Forms window (MainForm, DataFolderLocator, GuiProgram)
 ```
 
 Key design points:
