@@ -65,6 +65,9 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
         Assert.Equal("Router-01", loaded[0].Name);
         Assert.Equal("192.168.1.1", loaded[0].IpAddress.ToString());
         Assert.Equal(DeviceStatus.Online, loaded[0].Status);
+        Assert.Equal("87654321", loaded[1].Id);
+        Assert.Equal("Switch-02", loaded[1].Name);
+        Assert.Equal("192.168.1.2", loaded[1].IpAddress.ToString());
         Assert.Equal(DeviceStatus.Maintenance, loaded[1].Status);
     }
 
@@ -297,10 +300,13 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
         var repository = new TextFileDeviceRepository(DevicesPath);
         IReadOnlyList<Device> devices = repository.LoadAll();
 
-        Assert.Throws<DataStoreException>(() => repository.SaveAll(devices));
+        var exception = Assert.Throws<DataStoreException>(() => repository.SaveAll(devices));
 
         // A failed save must leave devices.txt exactly as it was, so the damaged line is not lost.
-        Assert.Equal(before, File.ReadAllText(DevicesPath));
+        bool unchanged = before == File.ReadAllText(DevicesPath);
+        _output.WriteLine($"Exception: {exception.GetType().Name}; devices.txt unchanged: {unchanged}; " +
+            $"lines still waiting to be moved: {repository.LastSkippedLineCount}");
+        Assert.True(unchanged);
         Assert.Equal(1, repository.LastSkippedLineCount);
     }
 }

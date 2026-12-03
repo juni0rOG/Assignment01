@@ -1,3 +1,5 @@
+using Xunit.Abstractions;
+
 namespace NetworkDeviceTracker.Tests.Unit;
 
 /// <summary>
@@ -6,6 +8,13 @@ namespace NetworkDeviceTracker.Tests.Unit;
 /// </summary>
 public sealed class ProgramTests
 {
+    private readonly ITestOutputHelper _output;
+
+    public ProgramTests(ITestOutputHelper output)
+    {
+        _output = output;
+    }
+
     [Fact]
     [Trait("TestId", "UT-PRG-01")]
     public void ResolveDataDirectory_DataDirArgument_IsUsed()
@@ -33,7 +42,9 @@ public sealed class ProgramTests
     [InlineData(new object[] { new[] { "--data-dir", "C:\\temp", "--extra" } })]
     public void ResolveDataDirectory_UnknownOption_Throws(string[] args)
     {
-        Assert.Throws<ArgumentException>(() => Program.ResolveDataDirectory(args));
+        var exception = Assert.Throws<ArgumentException>(() => Program.ResolveDataDirectory(args));
+
+        _output.WriteLine($"Args [{string.Join(" ", args)}] -> {exception.GetType().Name}: {exception.Message}");
     }
 
     [Fact]

@@ -140,6 +140,27 @@ public sealed class DeviceManagerFileTests : IDisposable
     }
 
     [Fact]
+    [Trait("TestId", "IT-MGR-07")]
+    public void AddAndUpdate_ActivityLogReadOnly_ChangesAreSavedWithWarning()
+    {
+        File.WriteAllText(LogPath, string.Empty);
+        File.SetAttributes(LogPath, FileAttributes.ReadOnly);
+        DeviceManager manager = StartApplication();
+
+        OperationResult added = manager.AddDevice("12345678", "Router-01", "10.0.0.1");
+        OperationResult updated = manager.UpdateDeviceStatus("12345678", DeviceStatus.Offline);
+
+        _output.WriteLine(added.Message);
+        _output.WriteLine(updated.Message);
+        Assert.True(added.Success);
+        Assert.True(updated.Success);
+        Assert.Contains("activity log could not be updated", added.Message);
+        Assert.Contains("activity log could not be updated", updated.Message);
+        Assert.Contains("12345678|Router-01|10.0.0.1|offline", File.ReadAllText(DevicesPath));
+        Assert.Equal(string.Empty, File.ReadAllText(LogPath));
+    }
+
+    [Fact]
     [Trait("TestId", "IT-PERF-01")]
     public void LoadSaveAddAndUpdate_TenThousandDevices_CompleteQuickly()
     {

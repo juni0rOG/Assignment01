@@ -32,6 +32,7 @@ public sealed class StatusSummaryTests
         Assert.Equal(0, summary.GetCount(DeviceStatus.Online));
         Assert.Equal(0.0, summary.GetPercentage(DeviceStatus.Online));
         Assert.Equal(0.0, summary.GetPercentage(DeviceStatus.Offline));
+        Assert.Equal(0.0, summary.GetPercentage(DeviceStatus.Maintenance));
     }
 
     [Fact]

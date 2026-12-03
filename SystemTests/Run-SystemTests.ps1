@@ -102,6 +102,11 @@ foreach ($case in $cases) {
     if ($case.Setup -eq 'readonly') {
         Set-ItemProperty -Path (Join-Path $dataDir 'devices.txt') -Name IsReadOnly -Value $true
     }
+    if ($case.Setup -eq 'readonly-log') {
+        $logFile = Join-Path $dataDir 'activity_log.txt'
+        if (-not (Test-Path $logFile)) { New-Item -ItemType File -Path $logFile | Out-Null }
+        Set-ItemProperty -Path $logFile -Name IsReadOnly -Value $true
+    }
 
     # 2. Run the program with the scripted input.
     $inputPath = Join-Path (Join-Path $PSScriptRoot 'inputs') "$id.txt"
@@ -159,6 +164,12 @@ foreach ($case in $cases) {
     foreach ($item in ($case.ExpectedOutput -split [regex]::Escape($separator))) {
         $expected = $item.Trim()
         if ($expected -eq '') { continue }
+        if ($expected.StartsWith('NOT ')) {
+            # "NOT <text>": the text must not appear anywhere in the output.
+            $forbidden = $expected.Substring(4)
+            if ($transcript.Contains($forbidden)) { $failures += "output should not contain: '$forbidden'" }
+            continue
+        }
         $index = $transcript.IndexOf($expected, $position, [StringComparison]::Ordinal)
         if ($index -lt 0) {
             $failures += "output missing (in order): '$expected'"
