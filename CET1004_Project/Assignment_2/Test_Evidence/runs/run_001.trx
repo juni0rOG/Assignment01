@@ -1,0 +1,966 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="91d686d9-2204-4f3e-bb28-b4c95e19a18b" name="junio@PATHWAY 2026-12-02 16:36:12" runUser="PATHWAY\junio" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T16:36:12.5532421+05:45" queuing="2026-12-02T16:36:12.5532423+05:45" start="2026-12-02T16:36:05.7784321+05:45" finish="2026-12-02T16:36:12.6217192+05:45" />
+  <TestSettings name="default" id="e41c2424-f020-4231-806b-2d2c8a6d1b63">
+    <Deployment runDeploymentRoot="junio_PATHWAY_2026-12-02_16_36_12" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="53a67a43-de54-4c58-9e84-5ab08f5c3bf3" testId="7b5b9f9e-0442-eaec-4b0b-ec89f6f5c003" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;1..2.3&quot;)" computerName="PATHWAY" duration="00:00:00.0001981" startTime="2026-12-02T16:36:12.5212247+05:45" endTime="2026-12-02T16:36:12.5212248+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53a67a43-de54-4c58-9e84-5ab08f5c3bf3">
+      <Output>
+        <StdOut>Input '1..2.3' -&gt; ok=False, error='Part 2 of the IP address ("") must be a whole number from 0 to 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="dde1f544-68eb-4e71-a513-24675cef3a93" testId="c634689a-2cbc-c02f-b500-c5a1fe935701" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: &quot;1.2.3.00&quot;)" computerName="PATHWAY" duration="00:00:00.0003257" startTime="2026-12-02T16:36:12.5412560+05:45" endTime="2026-12-02T16:36:12.5412561+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dde1f544-68eb-4e71-a513-24675cef3a93">
+      <Output>
+        <StdOut>Input '1.2.3.00' -&gt; ok=False, error='Part 4 of the IP address ("00") must not start with a zero.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d2e0fe3c-cfe9-489e-8b8a-8fea8ebd68c6" testId="d663509e-d66c-6acb-ab5f-35806997d7b7" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: &quot;10.0.0.1&quot;, expected: &quot;10.0.0.1&quot;)" computerName="PATHWAY" duration="00:00:00.0004168" startTime="2026-12-02T16:36:12.5402395+05:45" endTime="2026-12-02T16:36:12.5402395+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2e0fe3c-cfe9-489e-8b8a-8fea8ebd68c6">
+      <Output>
+        <StdOut>Input '10.0.0.1' -&gt; ok=True, address='10.0.0.1', error=''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6d5ebc2f-3c6c-47e0-b64b-607830172e67" testId="47767719-505b-0c30-80d0-1a7b2ca41c16" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Router-01&quot;, expected: True)" computerName="PATHWAY" duration="00:00:00.0003801" startTime="2026-12-02T16:36:12.5250802+05:45" endTime="2026-12-02T16:36:12.5250803+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d5ebc2f-3c6c-47e0-b64b-607830172e67">
+      <Output>
+        <StdOut>Name 'Router-01' -&gt; True ''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b1f318c6-64e3-4766-b724-663808fa563e" testId="03fde9b7-17c1-ab1a-61df-2fa5c4112687" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;192.168.1.10&quot;, expected: 3232235786)" computerName="PATHWAY" duration="00:00:00.0000135" startTime="2026-12-02T16:36:12.5264852+05:45" endTime="2026-12-02T16:36:12.5264853+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1f318c6-64e3-4766-b724-663808fa563e">
+      <Output>
+        <StdOut>Input '192.168.1.10' -&gt; 3232235786</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e6ecaf44-d76e-4164-8d98-bdea5876d6ab" testId="44a5dd22-1bdf-c33d-2268-cf947ebc9576" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.ChangeStatus_DifferentStatus_UpdatesAndReturnsTrue" computerName="PATHWAY" duration="00:00:00.0001967" startTime="2026-12-02T16:36:12.5297504+05:45" endTime="2026-12-02T16:36:12.5297505+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6ecaf44-d76e-4164-8d98-bdea5876d6ab" />
+    <UnitTestResult executionId="21d185eb-1635-43fd-90d7-23cabf35b8e7" testId="2d208da0-a6b0-418e-8845-701e051bc655" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: &quot;123456789&quot;)" computerName="PATHWAY" duration="00:00:00.0010014" startTime="2026-12-02T16:36:12.5320305+05:45" endTime="2026-12-02T16:36:12.5320306+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21d185eb-1635-43fd-90d7-23cabf35b8e7" />
+    <UnitTestResult executionId="fb0100a4-05b1-456d-b7d0-c0ebedc8fd12" testId="03b93233-7299-4765-b65b-f14850151971" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000083" startTime="2026-12-02T16:36:12.5248195+05:45" endTime="2026-12-02T16:36:12.5248197+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb0100a4-05b1-456d-b7d0-c0ebedc8fd12">
+      <Output>
+        <StdOut>Id '' -&gt; False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a3e4e221-7002-4e73-9087-1a5943a55968" testId="2d830083-2030-5048-87fa-a97936a70f5e" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Online, text: &quot;online&quot;)" computerName="PATHWAY" duration="00:00:00.0000326" startTime="2026-12-02T16:36:12.5252293+05:45" endTime="2026-12-02T16:36:12.5252293+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a3e4e221-7002-4e73-9087-1a5943a55968" />
+    <UnitTestResult executionId="a74a050f-a6e6-4384-a4ff-f42d96dba0ce" testId="a1c0a384-6764-f4d7-adc4-942491337ad2" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Router#1&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000302" startTime="2026-12-02T16:36:12.5279052+05:45" endTime="2026-12-02T16:36:12.5279053+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a74a050f-a6e6-4384-a4ff-f42d96dba0ce">
+      <Output>
+        <StdOut>Name 'Router#1' -&gt; False 'The device name contains '#'. Use only letters, digits, spaces, '-', '_' or '.'.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f22dc6ed-0566-41db-ace3-54bac10a14bf" testId="13b5f22e-a4ed-5fef-1c6f-201da373ce41" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;&quot;, expectedOk: False, expectedStatus: Online)" computerName="PATHWAY" duration="00:00:00.0000041" startTime="2026-12-02T16:36:12.5318878+05:45" endTime="2026-12-02T16:36:12.5318879+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f22dc6ed-0566-41db-ace3-54bac10a14bf" />
+    <UnitTestResult executionId="04e91706-f113-4804-944e-b2baa74af5f3" testId="5288bfe3-7eb8-fb16-682f-f384a9da49ec" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.ToFileRecord_UsesPipeSeparatedFormat" computerName="PATHWAY" duration="00:00:00.0004067" startTime="2026-12-02T16:36:12.5281235+05:45" endTime="2026-12-02T16:36:12.5281236+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04e91706-f113-4804-944e-b2baa74af5f3">
+      <Output>
+        <StdOut>Record: 87654321|Firewall A|172.16.0.1|offline</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b135510c-5c3e-4a2f-a9d9-eddc55d97191" testId="f8344d41-a246-57bc-b048-b59b9108e2e2" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;192.168.1.1.1&quot;)" computerName="PATHWAY" duration="00:00:00.4068471" startTime="2026-12-02T16:36:12.4910539+05:45" endTime="2026-12-02T16:36:12.4910940+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b135510c-5c3e-4a2f-a9d9-eddc55d97191">
+      <Output>
+        <StdOut>Input '192.168.1.1.1' -&gt; ok=False, error='An IP address must have exactly 4 numbers separated by dots, e.g. 192.168.1.10.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="71e27974-e09f-4eb3-b810-949ad7d03a1a" testId="874e21c6-a337-cc40-0518-ecaf5492896e" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678|Router|10.0.0|online&quot;)" computerName="PATHWAY" duration="00:00:00.0008651" startTime="2026-12-02T16:36:12.5190241+05:45" endTime="2026-12-02T16:36:12.5190241+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71e27974-e09f-4eb3-b810-949ad7d03a1a">
+      <Output>
+        <StdOut>Line '12345678|Router|10.0.0|online' -&gt; ok=False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0b335897-f3f0-462d-a901-b537885e4e8e" testId="f7e20725-b1e2-1d4d-6ada-e574d76d3cc1" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;7&quot;)" computerName="PATHWAY" duration="00:00:00.0000100" startTime="2026-12-02T16:36:12.5187001+05:45" endTime="2026-12-02T16:36:12.5187002+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0b335897-f3f0-462d-a901-b537885e4e8e" />
+    <UnitTestResult executionId="b31a92ad-90ad-4764-8a54-a0fe5a893474" testId="efdf6720-32cc-2f94-2b2b-dc5a8c2eba23" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;6&quot;, expectedOk: False, expectedChoice: 0)" computerName="PATHWAY" duration="00:00:00.0000152" startTime="2026-12-02T16:36:12.5389332+05:45" endTime="2026-12-02T16:36:12.5389333+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b31a92ad-90ad-4764-8a54-a0fe5a893474">
+      <Output>
+        <StdOut>Menu input '6' -&gt; ok=False, choice=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c0cab914-1f1f-4b3b-9a45-c2045d01b86d" testId="b65afc58-65f4-ba63-4776-2ecdaf65846c" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;10000000&quot;, expected: True)" computerName="PATHWAY" duration="00:00:00.0000082" startTime="2026-12-02T16:36:12.5249940+05:45" endTime="2026-12-02T16:36:12.5249941+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0cab914-1f1f-4b3b-9a45-c2045d01b86d">
+      <Output>
+        <StdOut>Id '10000000' -&gt; True</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1f750234-c64f-4b6f-8dac-e2e74540c6b1" testId="38cf77c5-66a8-3e84-2993-c44185f090ef" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;online, offline&quot;)" computerName="PATHWAY" duration="00:00:00.0000051" startTime="2026-12-02T16:36:12.5188171+05:45" endTime="2026-12-02T16:36:12.5188171+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1f750234-c64f-4b6f-8dac-e2e74540c6b1" />
+    <UnitTestResult executionId="ec7561c7-a734-43bb-a267-4994b690868d" testId="5f804cf0-bf7b-d39f-8f78-abdeb6bb60d8" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;abc&quot;, expectedOk: False, expectedChoice: 0)" computerName="PATHWAY" duration="00:00:00.0000202" startTime="2026-12-02T16:36:12.5388142+05:45" endTime="2026-12-02T16:36:12.5388143+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec7561c7-a734-43bb-a267-4994b690868d">
+      <Output>
+        <StdOut>Menu input 'abc' -&gt; ok=False, choice=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8c435aee-401e-4408-97b3-9bcacef6b405" testId="27fb9ced-b192-e4d8-2a56-76c06e589137" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_ValidValues_DefaultsStatusToOnline" computerName="PATHWAY" duration="00:00:00.0004964" startTime="2026-12-02T16:36:12.5330656+05:45" endTime="2026-12-02T16:36:12.5330657+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8c435aee-401e-4408-97b3-9bcacef6b405">
+      <Output>
+        <StdOut>Created: 12345678 Router-01 (192.168.1.1) - online</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a3383b35-e8d6-413c-baaa-b5e34989a900" testId="4d016c45-8459-c1c2-3f88-7798043feb3a" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000209" startTime="2026-12-02T16:36:12.5280863+05:45" endTime="2026-12-02T16:36:12.5280864+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a3383b35-e8d6-413c-baaa-b5e34989a900">
+      <Output>
+        <StdOut>Name '' -&gt; False 'The device name cannot be empty.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c6524bd4-5187-4e91-b834-d17ad99fd66b" testId="829bad24-365e-d9f6-5a2b-58f9772716d7" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;0.0.0.0&quot;, expected: 0)" computerName="PATHWAY" duration="00:00:00.0037761" startTime="2026-12-02T16:36:12.5253065+05:45" endTime="2026-12-02T16:36:12.5253066+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6524bd4-5187-4e91-b834-d17ad99fd66b">
+      <Output>
+        <StdOut>Input '0.0.0.0' -&gt; 0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c09d146d-3ec3-4e78-81f2-f1a676932b90" testId="7dced62b-ef4f-f666-9f1c-477c71a79295" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;0&quot;, expectedOk: True, expectedChoice: 0)" computerName="PATHWAY" duration="00:00:00.0000131" startTime="2026-12-02T16:36:12.5401163+05:45" endTime="2026-12-02T16:36:12.5401164+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c09d146d-3ec3-4e78-81f2-f1a676932b90">
+      <Output>
+        <StdOut>Menu input '0' -&gt; ok=True, choice=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0e148d7f-a553-4eb1-b61e-ba748223065f" testId="66110019-f070-595a-bc81-d724232c8da3" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.ChangeStatus_SameStatus_ReturnsFalse" computerName="PATHWAY" duration="00:00:00.0005297" startTime="2026-12-02T16:36:12.5295869+05:45" endTime="2026-12-02T16:36:12.5295870+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e148d7f-a553-4eb1-b61e-ba748223065f" />
+    <UnitTestResult executionId="a0c93443-42c1-42d4-863f-ee991ca76d1d" testId="5587773a-ba87-46c1-0ab3-a57b1d51aed6" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: null)" computerName="PATHWAY" duration="00:00:00.0000053" startTime="2026-12-02T16:36:12.5188859+05:45" endTime="2026-12-02T16:36:12.5188860+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a0c93443-42c1-42d4-863f-ee991ca76d1d" />
+    <UnitTestResult executionId="8669c59e-f83f-42dd-87d7-7bec77c75f25" testId="7350c59b-c6a5-2b41-915a-a1181b083d5c" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidName_Throws(badName: &quot;&quot;)" computerName="PATHWAY" duration="00:00:00.0004607" startTime="2026-12-02T16:36:12.5388279+05:45" endTime="2026-12-02T16:36:12.5388280+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8669c59e-f83f-42dd-87d7-7bec77c75f25" />
+    <UnitTestResult executionId="db3ea31e-6e60-43fc-80b2-806316647f6d" testId="03444389-51a5-8658-94ca-9674db83409e" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.Summary_NoDevices_AllCountsAndPercentagesAreZero" computerName="PATHWAY" duration="00:00:00.0117073" startTime="2026-12-02T16:36:12.5417318+05:45" endTime="2026-12-02T16:36:12.5417319+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db3ea31e-6e60-43fc-80b2-806316647f6d">
+      <Output>
+        <StdOut>Total: 0 | online: 0 (0.0%) | offline: 0 (0.0%) | maintenance: 0 (0.0%)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="80f05b7e-2ae5-4d20-abf9-1fa8185214f2" testId="a2b3a591-01cb-68fe-0e9b-a522232dd083" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Offline, text: &quot;offline&quot;)" computerName="PATHWAY" duration="00:00:00.0046613" startTime="2026-12-02T16:36:12.5247593+05:45" endTime="2026-12-02T16:36:12.5247594+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80f05b7e-2ae5-4d20-abf9-1fa8185214f2" />
+    <UnitTestResult executionId="1e423ded-8911-4782-94c6-c0d52ac7e2e2" testId="52f08bbb-0579-90b3-2e86-73c4c5f28b91" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: &quot;&quot;)" computerName="PATHWAY" duration="00:00:00.0002427" startTime="2026-12-02T16:36:12.5320797+05:45" endTime="2026-12-02T16:36:12.5320797+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e423ded-8911-4782-94c6-c0d52ac7e2e2" />
+    <UnitTestResult executionId="0c97ecda-9c6b-4081-b128-d5b5fa40d59a" testId="123986bc-7134-6762-1d52-f3c86eaf0c70" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: &quot;1234567&quot;)" computerName="PATHWAY" duration="00:00:00.0000218" startTime="2026-12-02T16:36:12.5321564+05:45" endTime="2026-12-02T16:36:12.5321564+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c97ecda-9c6b-4081-b128-d5b5fa40d59a" />
+    <UnitTestResult executionId="c9e9bff3-40f9-4986-afc7-110d7a00af92" testId="cb69bc3a-9d8c-c547-4550-044db89289b0" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot; 3 &quot;, expectedOk: True, expectedChoice: 3)" computerName="PATHWAY" duration="00:00:00.0000142" startTime="2026-12-02T16:36:12.5389761+05:45" endTime="2026-12-02T16:36:12.5389762+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9e9bff3-40f9-4986-afc7-110d7a00af92">
+      <Output>
+        <StdOut>Menu input ' 3 ' -&gt; ok=True, choice=3</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="078a04e7-6701-4bda-993e-ef42ec6b251f" testId="72d3083d-dc53-cb00-0826-4fd59de2cab8" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678|Router|10.0.0.1|online|extra&quot;)" computerName="PATHWAY" duration="00:00:00.4068905" startTime="2026-12-02T16:36:12.4991841+05:45" endTime="2026-12-02T16:36:12.4991844+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="078a04e7-6701-4bda-993e-ef42ec6b251f">
+      <Output>
+        <StdOut>Line '12345678|Router|10.0.0.1|online|extra' -&gt; ok=False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="29a530ad-73a0-472e-8037-2745e73c1600" testId="24213ac6-1849-9637-e941-67b56a3d7949" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;192.168.1&quot;)" computerName="PATHWAY" duration="00:00:00.0000139" startTime="2026-12-02T16:36:12.5189304+05:45" endTime="2026-12-02T16:36:12.5189305+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29a530ad-73a0-472e-8037-2745e73c1600">
+      <Output>
+        <StdOut>Input '192.168.1' -&gt; ok=False, error='An IP address must have exactly 4 numbers separated by dots, e.g. 192.168.1.10.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bd1595e2-37f6-4670-88e9-ba93fb847cb8" testId="2e987de1-7a86-75e8-9f0a-c95dba1f0414" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678||10.0.0.1|online&quot;)" computerName="PATHWAY" duration="00:00:00.0000159" startTime="2026-12-02T16:36:12.5212108+05:45" endTime="2026-12-02T16:36:12.5212109+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd1595e2-37f6-4670-88e9-ba93fb847cb8">
+      <Output>
+        <StdOut>Line '12345678||10.0.0.1|online' -&gt; ok=False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="438ee6c4-9e77-41e2-8800-dc3801c34727" testId="e5294ffb-f0ea-45d9-834c-e225d2d9832b" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: &quot;1234567A&quot;)" computerName="PATHWAY" duration="00:00:00.0000277" startTime="2026-12-02T16:36:12.5321184+05:45" endTime="2026-12-02T16:36:12.5321185+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="438ee6c4-9e77-41e2-8800-dc3801c34727" />
+    <UnitTestResult executionId="f0b06666-b105-4ed0-b7cb-45a8a70e2329" testId="8f3d83d0-7c07-76d5-970b-44fc23b9eb17" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;&quot;)" computerName="PATHWAY" duration="00:00:00.0000172" startTime="2026-12-02T16:36:12.5211486+05:45" endTime="2026-12-02T16:36:12.5211487+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0b06666-b105-4ed0-b7cb-45a8a70e2329">
+      <Output>
+        <StdOut>Line '' -&gt; ok=False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a0266b7a-8f1d-46a3-a8d9-cdbedbb4e6ca" testId="d850b99c-4915-e021-7d84-bdcee64ec0e0" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_AddressAbove128_SortsAfterLowerAddress" computerName="PATHWAY" duration="00:00:00.0004144" startTime="2026-12-02T16:36:12.5214672+05:45" endTime="2026-12-02T16:36:12.5214673+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a0266b7a-8f1d-46a3-a8d9-cdbedbb4e6ca">
+      <Output>
+        <StdOut>128.0.0.0 -&gt; 2147483648, 127.255.255.255 -&gt; 2147483647</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="751dc180-8add-43f6-abab-93bf8349df3b" testId="68542173-32ce-0c27-31ee-4c0f3935cd2e" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;1&quot;, expectedOk: True, expectedStatus: Online)" computerName="PATHWAY" duration="00:00:00.0000137" startTime="2026-12-02T16:36:12.5299026+05:45" endTime="2026-12-02T16:36:12.5299027+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="751dc180-8add-43f6-abab-93bf8349df3b" />
+    <UnitTestResult executionId="e7e6c3d2-5c39-4980-96b6-89386b8f5980" testId="16636ebc-641e-b030-78cb-d25ed339bf63" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: &quot;010.0.0.1&quot;)" computerName="PATHWAY" duration="00:00:00.0002404" startTime="2026-12-02T16:36:12.5413398+05:45" endTime="2026-12-02T16:36:12.5413399+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7e6c3d2-5c39-4980-96b6-89386b8f5980">
+      <Output>
+        <StdOut>Input '010.0.0.1' -&gt; ok=False, error='Part 1 of the IP address ("010") must not start with a zero.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b3f01c60-1fd2-4379-8ff2-5046e1db7a61" testId="b97550a5-ecc9-9034-2d7f-b0fc5069294c" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;123456789&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000101" startTime="2026-12-02T16:36:12.5235908+05:45" endTime="2026-12-02T16:36:12.5235910+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3f01c60-1fd2-4379-8ff2-5046e1db7a61">
+      <Output>
+        <StdOut>Id '123456789' -&gt; False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="95f966c9-3e0d-435b-9c91-bce041d4fa84" testId="92e56fa1-f173-9c4e-5591-68c387fd0958" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: null, expectedOk: False, expectedChoice: 0)" computerName="PATHWAY" duration="00:00:00.0004528" startTime="2026-12-02T16:36:12.5387443+05:45" endTime="2026-12-02T16:36:12.5387444+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95f966c9-3e0d-435b-9c91-bce041d4fa84">
+      <Output>
+        <StdOut>Menu input '&lt;null&gt;' -&gt; ok=False, choice=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bf156467-6757-4436-8654-9f9dd0549510" testId="b18345a1-a04e-0086-0c35-8a04213d1dfb" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;ABCDEFGHIJABCDEFGHIJABCDEFGHIJ&quot;, expected: True)" computerName="PATHWAY" duration="00:00:00.0000293" startTime="2026-12-02T16:36:12.5279637+05:45" endTime="2026-12-02T16:36:12.5279637+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf156467-6757-4436-8654-9f9dd0549510">
+      <Output>
+        <StdOut>Name 'ABCDEFGHIJABCDEFGHIJABCDEFGHIJ' -&gt; True ''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c9ae5bde-99ec-430a-acc7-dbfce7d5d0a5" testId="4a552b93-d53d-d15c-c80e-c9a70573436a" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;1&quot;)" computerName="PATHWAY" duration="00:00:00.0000085" startTime="2026-12-02T16:36:12.5189556+05:45" endTime="2026-12-02T16:36:12.5189557+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9ae5bde-99ec-430a-acc7-dbfce7d5d0a5" />
+    <UnitTestResult executionId="c2eaff52-36bd-428a-91a3-86d146f72dbf" testId="734aabee-07dd-e3ca-7186-cffbeb1a217b" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;on line&quot;)" computerName="PATHWAY" duration="00:00:00.0005344" startTime="2026-12-02T16:36:12.5008695+05:45" endTime="2026-12-02T16:36:12.5008697+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c2eaff52-36bd-428a-91a3-86d146f72dbf" />
+    <UnitTestResult executionId="aa36d4a7-0cfa-41c1-9590-dcd1e4bb8bee" testId="8fdc75fe-029d-d361-c4a7-7e76053c003f" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidName_Throws(badName: &quot;Bad|Name&quot;)" computerName="PATHWAY" duration="00:00:00.0002133" startTime="2026-12-02T16:36:12.5400656+05:45" endTime="2026-12-02T16:36:12.5400657+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa36d4a7-0cfa-41c1-9590-dcd1e4bb8bee" />
+    <UnitTestResult executionId="f56af952-968a-41dc-b3c1-d839de88242f" testId="7b1b695b-e2b7-bb54-f405-173d5da571ec" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.Summary_MixedDevices_CalculatesCountsAndPercentages" computerName="PATHWAY" duration="00:00:00.0003513" startTime="2026-12-02T16:36:12.5418208+05:45" endTime="2026-12-02T16:36:12.5418209+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f56af952-968a-41dc-b3c1-d839de88242f">
+      <Output>
+        <StdOut>Total: 4 | online: 3 (75.0%) | offline: 1 (25.0%) | maintenance: 0 (0.0%)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="82a9665b-d1da-4b81-a3ef-f7ae88e6771e" testId="2fd6ba26-6bb3-1b08-75e1-553b62785b2e" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;1.2.3.4.&quot;)" computerName="PATHWAY" duration="00:00:00.0005713" startTime="2026-12-02T16:36:12.5009599+05:45" endTime="2026-12-02T16:36:12.5009600+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82a9665b-d1da-4b81-a3ef-f7ae88e6771e">
+      <Output>
+        <StdOut>Input '1.2.3.4.' -&gt; ok=False, error='An IP address must have exactly 4 numbers separated by dots, e.g. 192.168.1.10.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a8bdfcd6-3b58-4af0-a015-0fca16f4d800" testId="c741032d-cce2-9b00-3857-c7c16294d6b3" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.Equals_SameAddressDifferentWhitespace_AreEqual" computerName="PATHWAY" duration="00:00:00.0052546" startTime="2026-12-02T16:36:12.5401708+05:45" endTime="2026-12-02T16:36:12.5401709+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8bdfcd6-3b58-4af0-a015-0fca16f4d800" />
+    <UnitTestResult executionId="c25b3e69-35b3-41e4-9ef5-77c0dabc39b2" testId="ebcbbdc5-7670-1ed6-8f89-8e720045b82a" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;5&quot;, expectedOk: True, expectedChoice: 5)" computerName="PATHWAY" duration="00:00:00.0000145" startTime="2026-12-02T16:36:12.5399757+05:45" endTime="2026-12-02T16:36:12.5399758+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c25b3e69-35b3-41e4-9ef5-77c0dabc39b2">
+      <Output>
+        <StdOut>Menu input '5' -&gt; ok=True, choice=5</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4ca5ed4e-9517-4a3b-8412-f7ff9ddf949c" testId="28d0a364-c523-e170-0b7f-76411264a5a5" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;1234 678&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000149" startTime="2026-12-02T16:36:12.5235066+05:45" endTime="2026-12-02T16:36:12.5235067+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4ca5ed4e-9517-4a3b-8412-f7ff9ddf949c">
+      <Output>
+        <StdOut>Id '1234 678' -&gt; False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="28b59b7b-fcc4-44c3-885e-32f3c4148903" testId="bd39f239-1131-90e9-6ee8-7addb5f69230" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;١٢٣٤٥٦٧٨&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0005388" startTime="2026-12-02T16:36:12.5234314+05:45" endTime="2026-12-02T16:36:12.5234314+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28b59b7b-fcc4-44c3-885e-32f3c4148903">
+      <Output>
+        <StdOut>Id '١٢٣٤٥٦٧٨' -&gt; False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="161e5a6b-7ff8-4cb3-95c7-df6c912d978c" testId="92e68f86-07cd-48b3-74c0-3fa30dadd411" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;192.168. 1.1&quot;)" computerName="PATHWAY" duration="00:00:00.0000181" startTime="2026-12-02T16:36:12.5223909+05:45" endTime="2026-12-02T16:36:12.5223910+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="161e5a6b-7ff8-4cb3-95c7-df6c912d978c">
+      <Output>
+        <StdOut>Input '192.168. 1.1' -&gt; ok=False, error='Part 3 of the IP address (" 1") must be a whole number from 0 to 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7831438a-1580-4b6d-a366-52b24463137a" testId="f87beaa3-5fb9-acb3-621e-8a77715d3d3c" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;2&quot;, expectedOk: True, expectedStatus: Offline)" computerName="PATHWAY" duration="00:00:00.0003693" startTime="2026-12-02T16:36:12.5298265+05:45" endTime="2026-12-02T16:36:12.5298266+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7831438a-1580-4b6d-a366-52b24463137a" />
+    <UnitTestResult executionId="3d3c57e4-35ab-4c99-85bd-22ca491b6b3b" testId="6a9e73e8-598b-ab4c-0662-eda94c516966" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: &quot;192.168.1.10&quot;, expected: &quot;192.168.1.10&quot;)" computerName="PATHWAY" duration="00:00:00.0000242" startTime="2026-12-02T16:36:12.5403378+05:45" endTime="2026-12-02T16:36:12.5403379+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d3c57e4-35ab-4c99-85bd-22ca491b6b3b">
+      <Output>
+        <StdOut>Input '192.168.1.10' -&gt; ok=True, address='192.168.1.10', error=''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="edc1dd96-88d1-4a68-97ee-81b98d1aa885" testId="91f18646-b7e0-3c04-60a3-602aa47473ef" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;0.0.0.1&quot;, expected: 1)" computerName="PATHWAY" duration="00:00:00.0000377" startTime="2026-12-02T16:36:12.5264197+05:45" endTime="2026-12-02T16:36:12.5264197+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="edc1dd96-88d1-4a68-97ee-81b98d1aa885">
+      <Output>
+        <StdOut>Input '0.0.0.1' -&gt; 1</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="571cc5de-d742-459e-9f05-9eb55f3e63e9" testId="204df513-708c-266e-2467-21d995d49246" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;0&quot;, expectedOk: False, expectedStatus: Online)" computerName="PATHWAY" duration="00:00:00.0000041" startTime="2026-12-02T16:36:12.5318339+05:45" endTime="2026-12-02T16:36:12.5318340+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="571cc5de-d742-459e-9f05-9eb55f3e63e9" />
+    <UnitTestResult executionId="f488248d-0ec8-4ed9-9fac-027cb354d050" testId="78553fc7-8f8d-f66b-8b93-6fbb834b85b4" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.ToDisplayText_OneOfEach_ShowsOneDecimalPlaceInvariantCulture" computerName="PATHWAY" duration="00:00:00.0009084" startTime="2026-12-02T16:36:12.5417779+05:45" endTime="2026-12-02T16:36:12.5417780+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f488248d-0ec8-4ed9-9fac-027cb354d050">
+      <Output>
+        <StdOut>Total: 3 | online: 1 (33.3%) | offline: 1 (33.3%) | maintenance: 1 (33.3%)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fe83ba8e-9b1f-4bfe-82f0-58af79767710" testId="bf54182f-a44d-1027-72e3-c91d9bf68d62" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Café&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000140" startTime="2026-12-02T16:36:12.5294410+05:45" endTime="2026-12-02T16:36:12.5294413+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe83ba8e-9b1f-4bfe-82f0-58af79767710">
+      <Output>
+        <StdOut>Name 'Café' -&gt; False 'The device name contains 'é'. Use only letters, digits, spaces, '-', '_' or '.'.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="941e3da5-c678-416f-8df4-121d95b29394" testId="52e4b020-2379-4c63-f7e1-9c8b38d4b11a" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;abc&quot;)" computerName="PATHWAY" duration="00:00:00.0003085" startTime="2026-12-02T16:36:12.5215195+05:45" endTime="2026-12-02T16:36:12.5215196+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="941e3da5-c678-416f-8df4-121d95b29394">
+      <Output>
+        <StdOut>Input 'abc' -&gt; ok=False, error='An IP address must have exactly 4 numbers separated by dots, e.g. 192.168.1.10.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ff663ca9-3b6c-4132-8e03-29aa2b9598ae" testId="e9b354c3-fddd-d67f-4fdb-0a72542904cb" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;-1&quot;, expectedOk: False, expectedChoice: 0)" computerName="PATHWAY" duration="00:00:00.0014496" startTime="2026-12-02T16:36:12.5330100+05:45" endTime="2026-12-02T16:36:12.5330101+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff663ca9-3b6c-4132-8e03-29aa2b9598ae">
+      <Output>
+        <StdOut>Menu input '-1' -&gt; ok=False, choice=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="363f3a15-af38-419c-8b30-227e5adaf00c" testId="5b0b83a7-468e-5ad8-ea83-8fb7599a3044" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: null, expected: False)" computerName="PATHWAY" duration="00:00:00.0000085" startTime="2026-12-02T16:36:12.5237040+05:45" endTime="2026-12-02T16:36:12.5237040+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="363f3a15-af38-419c-8b30-227e5adaf00c">
+      <Output>
+        <StdOut>Id '&lt;null&gt;' -&gt; False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8417e330-535b-47df-be0d-da3a4d9975be" testId="67b8cb5d-a530-b54a-87e3-e24b179835b2" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot; 3 &quot;, expectedOk: True, expectedStatus: Maintenance)" computerName="PATHWAY" duration="00:00:00.0000085" startTime="2026-12-02T16:36:12.5319503+05:45" endTime="2026-12-02T16:36:12.5319504+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8417e330-535b-47df-be0d-da3a4d9975be" />
+    <UnitTestResult executionId="0270fb59-c829-43e9-8eb1-ebb752b2248b" testId="089abccf-9d4b-548e-8ee6-5d01ed434455" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;255.255.255.255&quot;, expected: 4294967295)" computerName="PATHWAY" duration="00:00:00.0003423" startTime="2026-12-02T16:36:12.5263339+05:45" endTime="2026-12-02T16:36:12.5263340+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0270fb59-c829-43e9-8eb1-ebb752b2248b">
+      <Output>
+        <StdOut>Input '255.255.255.255' -&gt; 4294967295</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="be9e262a-bd9a-437a-abc6-016673ed6d9a" testId="7cf0b259-c209-15b0-b072-e05e0e230991" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: &quot;0.0.0.0&quot;)" computerName="PATHWAY" duration="00:00:00.0000142" startTime="2026-12-02T16:36:12.5416763+05:45" endTime="2026-12-02T16:36:12.5416763+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be9e262a-bd9a-437a-abc6-016673ed6d9a">
+      <Output>
+        <StdOut>Input '0.0.0.0' -&gt; ok=True, address='0.0.0.0', error=''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1562b4dd-10a9-47d3-9139-bbcb29240c2d" testId="b48abf84-0aee-0263-4874-08900cfdc688" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;1.1.1.256&quot;)" computerName="PATHWAY" duration="00:00:00.0000140" startTime="2026-12-02T16:36:12.5233355+05:45" endTime="2026-12-02T16:36:12.5233355+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1562b4dd-10a9-47d3-9139-bbcb29240c2d">
+      <Output>
+        <StdOut>Input '1.1.1.256' -&gt; ok=False, error='Part 4 of the IP address (256) is larger than 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9ed6ec48-a268-40ad-a0cc-5f0dbf598b7c" testId="0fd1db34-bfc5-9390-3c66-6a92b048d511" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: &quot;   &quot;)" computerName="PATHWAY" duration="00:00:00.0006657" startTime="2026-12-02T16:36:12.5266305+05:45" endTime="2026-12-02T16:36:12.5266306+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ed6ec48-a268-40ad-a0cc-5f0dbf598b7c">
+      <Output>
+        <StdOut>Input '   ' -&gt; ok=False, error='The IP address cannot be empty.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fb06af44-48ff-4524-8eee-aac9260e299e" testId="66750d1c-e0cc-d0cc-ee2d-961641ff8cb7" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_RoundTrip_ReturnsEquivalentDevice" computerName="PATHWAY" duration="00:00:00.0082217" startTime="2026-12-02T16:36:12.5277499+05:45" endTime="2026-12-02T16:36:12.5277500+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb06af44-48ff-4524-8eee-aac9260e299e" />
+    <UnitTestResult executionId="e38819c6-d169-4980-b848-ab6c0ed6172b" testId="7b625b20-a4af-d271-f3a9-5ee507f6def5" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;10&quot;)" computerName="PATHWAY" duration="00:00:00.0000224" startTime="2026-12-02T16:36:12.5187674+05:45" endTime="2026-12-02T16:36:12.5187675+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e38819c6-d169-4980-b848-ab6c0ed6172b">
+      <Output>
+        <StdOut>Input '10' -&gt; ok=False, error='An IP address must have exactly 4 numbers separated by dots, e.g. 192.168.1.10.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2c542bbd-6614-4f70-9287-ca92c16fefc2" testId="863eb14c-8600-d0dd-863f-cb14c4a0e85d" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;99999999999&quot;, expectedOk: False, expectedChoice: 0)" computerName="PATHWAY" duration="00:00:00.0000158" startTime="2026-12-02T16:36:12.5388922+05:45" endTime="2026-12-02T16:36:12.5388923+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2c542bbd-6614-4f70-9287-ca92c16fefc2">
+      <Output>
+        <StdOut>Menu input '99999999999' -&gt; ok=False, choice=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0254b036-8b9e-43b7-948f-6b3b4f511674" testId="9ec66660-9de8-56e1-9551-707609d5c34d" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;&quot;)" computerName="PATHWAY" duration="00:00:00.4068532" startTime="2026-12-02T16:36:12.4956316+05:45" endTime="2026-12-02T16:36:12.4956318+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0254b036-8b9e-43b7-948f-6b3b4f511674" />
+    <UnitTestResult executionId="0d81fa35-5095-40c1-b4c9-68284368c538" testId="2a79266e-fe8f-26e0-044c-3051a380813a" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;1.2.3.٤&quot;)" computerName="PATHWAY" duration="00:00:00.0000418" startTime="2026-12-02T16:36:12.5223459+05:45" endTime="2026-12-02T16:36:12.5223460+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d81fa35-5095-40c1-b4c9-68284368c538">
+      <Output>
+        <StdOut>Input '1.2.3.٤' -&gt; ok=False, error='Part 4 of the IP address ("٤") must be a whole number from 0 to 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="90eb0733-f48f-4b1e-9f04-a6f4bb59a640" testId="c6759de6-f0b9-ab10-e8ba-d405cf0ecac1" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: null, expected: False)" computerName="PATHWAY" duration="00:00:00.0000146" startTime="2026-12-02T16:36:12.5292352+05:45" endTime="2026-12-02T16:36:12.5292353+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="90eb0733-f48f-4b1e-9f04-a6f4bb59a640">
+      <Output>
+        <StdOut>Name '&lt;null&gt;' -&gt; False 'The device name cannot be empty.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9e474dc4-e62d-4d15-8fa3-f60c1cbd4088" testId="4398cb8a-ffa1-deb1-e8e7-7fd97739375f" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;99999999&quot;, expected: True)" computerName="PATHWAY" duration="00:00:00.0000192" startTime="2026-12-02T16:36:12.5234697+05:45" endTime="2026-12-02T16:36:12.5234697+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e474dc4-e62d-4d15-8fa3-f60c1cbd4088">
+      <Output>
+        <StdOut>Id '99999999' -&gt; True</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3ec3ee11-1fcc-4c7c-abf9-4fd4e43ae49f" testId="2d65c38b-ce93-cb82-ffce-558fa5222b70" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Router|01&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000300" startTime="2026-12-02T16:36:12.5281891+05:45" endTime="2026-12-02T16:36:12.5281891+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ec3ee11-1fcc-4c7c-abf9-4fd4e43ae49f">
+      <Output>
+        <StdOut>Name 'Router|01' -&gt; False 'The device name contains '|'. Use only letters, digits, spaces, '-', '_' or '.'.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="03919f4b-d7f3-4434-9acc-40880008d504" testId="e3612df1-4b1f-0b91-db0c-c708f8b8b7f9" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: &quot;0.255.0.255&quot;)" computerName="PATHWAY" duration="00:00:00.0001648" startTime="2026-12-02T16:36:12.5416363+05:45" endTime="2026-12-02T16:36:12.5416364+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03919f4b-d7f3-4434-9acc-40880008d504">
+      <Output>
+        <StdOut>Input '0.255.0.255' -&gt; ok=True, address='0.255.0.255', error=''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5c99069e-96e8-4674-af70-90a519cd6364" testId="01306b57-053d-d230-fe92-eb93a7686f77" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;online&quot;, expectedOk: False, expectedStatus: Online)" computerName="PATHWAY" duration="00:00:00.0000049" startTime="2026-12-02T16:36:12.5317298+05:45" endTime="2026-12-02T16:36:12.5317299+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c99069e-96e8-4674-af70-90a519cd6364" />
+    <UnitTestResult executionId="1e7b0edd-3de5-4e6c-8925-593368ad0f9a" testId="e411978c-a2e6-9c48-7fe9-d78d3950b2fe" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;-1.1.1.1&quot;)" computerName="PATHWAY" duration="00:00:00.0000162" startTime="2026-12-02T16:36:12.5226788+05:45" endTime="2026-12-02T16:36:12.5226789+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e7b0edd-3de5-4e6c-8925-593368ad0f9a">
+      <Output>
+        <StdOut>Input '-1.1.1.1' -&gt; ok=False, error='Part 1 of the IP address ("-1") must be a whole number from 0 to 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="83b5b813-9bad-49d0-88db-5ae75d933823" testId="c47b6c79-4e85-e612-807e-3da84cfbf417" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;192,168,1,1&quot;)" computerName="PATHWAY" duration="00:00:00.0000149" startTime="2026-12-02T16:36:12.5224757+05:45" endTime="2026-12-02T16:36:12.5224758+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="83b5b813-9bad-49d0-88db-5ae75d933823">
+      <Output>
+        <StdOut>Input '192,168,1,1' -&gt; ok=False, error='An IP address must have exactly 4 numbers separated by dots, e.g. 192.168.1.10.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8b3701d6-e6b5-4be4-8861-ec9d22fa41f6" testId="08e54319-9f28-74a0-e65d-7cc6f5df289d" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_SurroundingSpaces_AreIgnoredForLength" computerName="PATHWAY" duration="00:00:00.4069418" startTime="2026-12-02T16:36:12.4992387+05:45" endTime="2026-12-02T16:36:12.4992388+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8b3701d6-e6b5-4be4-8861-ec9d22fa41f6" />
+    <UnitTestResult executionId="dba04a2d-4aba-4780-9072-a56280af082b" testId="2e845e1c-f901-d42a-fea4-2cfce843973d" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;1.1.1.1000&quot;)" computerName="PATHWAY" duration="00:00:00.0000194" startTime="2026-12-02T16:36:12.5226346+05:45" endTime="2026-12-02T16:36:12.5226347+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dba04a2d-4aba-4780-9072-a56280af082b">
+      <Output>
+        <StdOut>Input '1.1.1.1000' -&gt; ok=False, error='Part 4 of the IP address ("1000") must be a whole number from 0 to 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="66b16130-b884-4a9a-b026-9a15db20c7ab" testId="f443e660-1ce2-cab5-ddde-7e8f3ef35e7e" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;1234|Router|10.0.0.1|online&quot;)" computerName="PATHWAY" duration="00:00:00.0000138" startTime="2026-12-02T16:36:12.5213693+05:45" endTime="2026-12-02T16:36:12.5213694+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66b16130-b884-4a9a-b026-9a15db20c7ab">
+      <Output>
+        <StdOut>Line '1234|Router|10.0.0.1|online' -&gt; ok=False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7c291a98-9a67-46b4-90b3-0754c7deb85c" testId="1630501e-a212-8000-0679-83b2eb7d1142" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;4&quot;, expectedOk: False, expectedStatus: Online)" computerName="PATHWAY" duration="00:00:00.0003678" startTime="2026-12-02T16:36:12.5296874+05:45" endTime="2026-12-02T16:36:12.5296874+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c291a98-9a67-46b4-90b3-0754c7deb85c" />
+    <UnitTestResult executionId="193f2032-0bd1-4616-a2c1-0c94e6028ad0" testId="3c092554-7357-738d-6f0e-66c4d1a476a8" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;&quot;, expectedOk: False, expectedChoice: 0)" computerName="PATHWAY" duration="00:00:00.0000121" startTime="2026-12-02T16:36:12.5400413+05:45" endTime="2026-12-02T16:36:12.5400414+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="193f2032-0bd1-4616-a2c1-0c94e6028ad0">
+      <Output>
+        <StdOut>Menu input '' -&gt; ok=False, choice=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b20728ee-3163-4bcf-843e-756e68e87875" testId="ab3d9ca2-835c-a8e9-4b0b-af6881192b1c" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;1234567A&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0044339" startTime="2026-12-02T16:36:12.5233900+05:45" endTime="2026-12-02T16:36:12.5233900+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b20728ee-3163-4bcf-843e-756e68e87875">
+      <Output>
+        <StdOut>Id '1234567A' -&gt; False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7a816d55-f6b0-4db2-927b-a592a10db71e" testId="46a94b25-764c-3fe8-6146-7a2a7fe90b75" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;.1.2.3&quot;)" computerName="PATHWAY" duration="00:00:00.0000187" startTime="2026-12-02T16:36:12.5188504+05:45" endTime="2026-12-02T16:36:12.5188505+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a816d55-f6b0-4db2-927b-a592a10db71e">
+      <Output>
+        <StdOut>Input '.1.2.3' -&gt; ok=False, error='Part 1 of the IP address ("") must be a whole number from 0 to 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a97ca0d2-291c-4358-9ad0-da3459db15d8" testId="c16cf935-d3a1-2b9b-bbac-fe88a1644acf" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;0.0.1.0&quot;, expected: 256)" computerName="PATHWAY" duration="00:00:00.0000111" startTime="2026-12-02T16:36:12.5265502+05:45" endTime="2026-12-02T16:36:12.5265502+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a97ca0d2-291c-4358-9ad0-da3459db15d8">
+      <Output>
+        <StdOut>Input '0.0.1.0' -&gt; 256</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f18496e0-f6f0-444b-af21-06c41a7f620b" testId="13012804-a480-cef4-aff3-05910aa05787" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678|Router|10.0.0.1&quot;)" computerName="PATHWAY" duration="00:00:00.0000122" startTime="2026-12-02T16:36:12.5214160+05:45" endTime="2026-12-02T16:36:12.5214160+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f18496e0-f6f0-444b-af21-06c41a7f620b">
+      <Output>
+        <StdOut>Line '12345678|Router|10.0.0.1' -&gt; ok=False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="08e704ff-5449-4844-a00d-366bb39ed2a3" testId="195c739b-bd3d-b4df-d720-34316460120e" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;ABCDEFGHIJABCDEFGHIJABCDEFGHIJK&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000197" startTime="2026-12-02T16:36:12.5280185+05:45" endTime="2026-12-02T16:36:12.5280186+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08e704ff-5449-4844-a00d-366bb39ed2a3">
+      <Output>
+        <StdOut>Name 'ABCDEFGHIJABCDEFGHIJABCDEFGHIJK' -&gt; False 'The device name must be 30 characters or fewer (you entered 31).'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a5aad2cd-dc04-4dec-9f42-355cf3b41242" testId="f8304d1a-cf94-2a22-1371-dc5d35e6e54f" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: &quot;&quot;)" computerName="PATHWAY" duration="00:00:00.0000259" startTime="2026-12-02T16:36:12.5267854+05:45" endTime="2026-12-02T16:36:12.5267855+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5aad2cd-dc04-4dec-9f42-355cf3b41242">
+      <Output>
+        <StdOut>Input '' -&gt; ok=False, error='The IP address cannot be empty.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="934e16d0-df8a-4e11-bafc-b02aecbe4a52" testId="5cee4d9b-4dcc-2d21-ad69-2db3301a366d" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Core_Switch.2 Floor&quot;, expected: True)" computerName="PATHWAY" duration="00:00:00.0000201" startTime="2026-12-02T16:36:12.5291576+05:45" endTime="2026-12-02T16:36:12.5291578+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="934e16d0-df8a-4e11-bafc-b02aecbe4a52">
+      <Output>
+        <StdOut>Name 'Core_Switch.2 Floor' -&gt; True ''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f8f8e37c-b913-472c-89ae-ca53abe8b097" testId="048b5355-6355-573e-960a-c80c702dc7fb" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;256.1.1.1&quot;)" computerName="PATHWAY" duration="00:00:00.0002628" startTime="2026-12-02T16:36:12.5225279+05:45" endTime="2026-12-02T16:36:12.5225280+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f8f8e37c-b913-472c-89ae-ca53abe8b097">
+      <Output>
+        <StdOut>Input '256.1.1.1' -&gt; ok=False, error='Part 1 of the IP address (256) is larger than 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7daadb16-8e88-48dc-aee3-ef8d591a1167" testId="e5c54f78-76f9-bd9a-6e48-574730b0dd7e" testName="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Maintenance, text: &quot;maintenance&quot;)" computerName="PATHWAY" duration="00:00:00.0005077" startTime="2026-12-02T16:36:12.5251633+05:45" endTime="2026-12-02T16:36:12.5251634+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7daadb16-8e88-48dc-aee3-ef8d591a1167" />
+    <UnitTestResult executionId="97eecdc9-20ac-44d7-93ed-703e1117aff6" testId="14f72b28-fc60-cea5-be81-7a9b9ffda840" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;192.168.+1.1&quot;)" computerName="PATHWAY" duration="00:00:00.0000169" startTime="2026-12-02T16:36:12.5224338+05:45" endTime="2026-12-02T16:36:12.5224339+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="97eecdc9-20ac-44d7-93ed-703e1117aff6">
+      <Output>
+        <StdOut>Input '192.168.+1.1' -&gt; ok=False, error='Part 3 of the IP address ("+1") must be a whole number from 0 to 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5f39be66-5367-492f-99a6-ecd2f9f450f6" testId="3308fc63-74cc-30f4-ad19-685d62717de1" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;1234567&quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0000079" startTime="2026-12-02T16:36:12.5249112+05:45" endTime="2026-12-02T16:36:12.5249112+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f39be66-5367-492f-99a6-ecd2f9f450f6">
+      <Output>
+        <StdOut>Id '1234567' -&gt; False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="721f6aaa-d420-43d1-b14b-4c73cd025195" testId="c3caa152-e28d-6363-4a82-41cb2cf904da" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_StatusInAnyCase_IsAccepted" computerName="PATHWAY" duration="00:00:00.0001765" startTime="2026-12-02T16:36:12.5401507+05:45" endTime="2026-12-02T16:36:12.5401507+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="721f6aaa-d420-43d1-b14b-4c73cd025195" />
+    <UnitTestResult executionId="f65ca7b4-9c29-40c2-9e81-a5090389a2ab" testId="6884d4c0-7b58-5e13-85f1-e61728836e73" testName="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678|Router|10.0.0.1|broken&quot;)" computerName="PATHWAY" duration="00:00:00.0001243" startTime="2026-12-02T16:36:12.5213175+05:45" endTime="2026-12-02T16:36:12.5213176+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f65ca7b4-9c29-40c2-9e81-a5090389a2ab">
+      <Output>
+        <StdOut>Line '12345678|Router|10.0.0.1|broken' -&gt; ok=False</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="da205e0d-98e6-48d6-a795-6307f46c3f43" testId="09eb40e2-f27a-e712-d5de-05ad857ceecb" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: &quot;255.255.255.255&quot;)" computerName="PATHWAY" duration="00:00:00.0003305" startTime="2026-12-02T16:36:12.5415705+05:45" endTime="2026-12-02T16:36:12.5415706+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da205e0d-98e6-48d6-a795-6307f46c3f43">
+      <Output>
+        <StdOut>Input '255.255.255.255' -&gt; ok=True, address='255.255.255.255', error=''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ba6ec99b-02c2-4428-b1d7-f1070a579512" testId="17eb2400-a2ed-26b3-61b3-c8870a00082b" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;   &quot;, expected: False)" computerName="PATHWAY" duration="00:00:00.0034024" startTime="2026-12-02T16:36:12.5268645+05:45" endTime="2026-12-02T16:36:12.5268646+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba6ec99b-02c2-4428-b1d7-f1070a579512">
+      <Output>
+        <StdOut>Name '   ' -&gt; False 'The device name cannot be empty.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ef0f4419-6ca4-4fc9-a801-bbb674857880" testId="f15882cb-bd51-3c85-9c85-c9d7f050fb63" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: &quot;  172.16.5.4  &quot;, expected: &quot;172.16.5.4&quot;)" computerName="PATHWAY" duration="00:00:00.0002957" startTime="2026-12-02T16:36:12.5402789+05:45" endTime="2026-12-02T16:36:12.5402790+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef0f4419-6ca4-4fc9-a801-bbb674857880">
+      <Output>
+        <StdOut>Input '  172.16.5.4  ' -&gt; ok=True, address='172.16.5.4', error=''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2d3a8197-5259-4d62-91a3-81ec4d222d9a" testId="ee9b670c-c3c0-da8e-bc51-06a5c6bd44e2" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: null)" computerName="PATHWAY" duration="00:00:00.0003776" startTime="2026-12-02T16:36:12.5267017+05:45" endTime="2026-12-02T16:36:12.5267017+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d3a8197-5259-4d62-91a3-81ec4d222d9a">
+      <Output>
+        <StdOut>Input '&lt;null&gt;' -&gt; ok=False, error='The IP address cannot be empty.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="005c75c5-b19c-4e97-af7f-1094c45c8c42" testId="b37cc913-9578-2c68-df4b-d38c6660ef44" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;999.1.1.1&quot;)" computerName="PATHWAY" duration="00:00:00.0001941" startTime="2026-12-02T16:36:12.5225914+05:45" endTime="2026-12-02T16:36:12.5225915+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="005c75c5-b19c-4e97-af7f-1094c45c8c42">
+      <Output>
+        <StdOut>Input '999.1.1.1' -&gt; ok=False, error='Part 1 of the IP address (999) is larger than 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="22c42328-c484-4ceb-bcad-b82f62ffa8a3" testId="5f27ddaf-8b7f-80f9-5a78-52c23c70fedc" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;R&quot;, expected: True)" computerName="PATHWAY" duration="00:00:00.0000471" startTime="2026-12-02T16:36:12.5278148+05:45" endTime="2026-12-02T16:36:12.5278149+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22c42328-c484-4ceb-bcad-b82f62ffa8a3">
+      <Output>
+        <StdOut>Name 'R' -&gt; True ''</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ee6151ad-645e-47db-9995-9fd0c469a3f1" testId="e53b4acb-f3a5-2e5d-b15a-150c899b80a2" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;192.168.a.1&quot;)" computerName="PATHWAY" duration="00:00:00.0002498" startTime="2026-12-02T16:36:12.5222948+05:45" endTime="2026-12-02T16:36:12.5222949+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee6151ad-645e-47db-9995-9fd0c469a3f1">
+      <Output>
+        <StdOut>Input '192.168.a.1' -&gt; ok=False, error='Part 3 of the IP address ("a") must be a whole number from 0 to 255.'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8f3e5763-bb6d-41a8-894b-b2a909b654aa" testId="c9448fea-ada2-56e2-e89e-35b686c77092" testName="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;12345678&quot;, expected: True)" computerName="PATHWAY" duration="00:00:00.0000087" startTime="2026-12-02T16:36:12.5236468+05:45" endTime="2026-12-02T16:36:12.5236469+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f3e5763-bb6d-41a8-894b-b2a909b654aa">
+      <Output>
+        <StdOut>Id '12345678' -&gt; True</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="42fb3132-ddcf-4587-9f1c-ec46dbb139d6" testId="9ba37b8e-fc28-7a2c-1725-bf191b181914" testName="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: &quot;192.168.01.1&quot;)" computerName="PATHWAY" duration="00:00:00.0000288" startTime="2026-12-02T16:36:12.5414860+05:45" endTime="2026-12-02T16:36:12.5414861+05:45" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="42fb3132-ddcf-4587-9f1c-ec46dbb139d6">
+      <Output>
+        <StdOut>Input '192.168.01.1' -&gt; ok=False, error='Part 3 of the IP address ("01") must not start with a zero.'</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;ABCDEFGHIJABCDEFGHIJABCDEFGHIJK&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="195c739b-bd3d-b4df-d720-34316460120e">
+      <Execution id="08e704ff-5449-4844-a00d-366bb39ed2a3" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: null, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="5b0b83a7-468e-5ad8-ea83-8fb7599a3044">
+      <Execution id="363f3a15-af38-419c-8b30-227e5adaf00c" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: &quot;0.255.0.255&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="e3612df1-4b1f-0b91-db0c-c708f8b8b7f9">
+      <Execution id="03919f4b-d7f3-4434-9acc-40880008d504" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_OctetBoundaryValues_AreAccepted" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.ChangeStatus_DifferentStatus_UpdatesAndReturnsTrue" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="44a5dd22-1bdf-c33d-2268-cf947ebc9576">
+      <Execution id="e6ecaf44-d76e-4164-8d98-bdea5876d6ab" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="ChangeStatus_DifferentStatus_UpdatesAndReturnsTrue" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;192.168.a.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="e53b4acb-f3a5-2e5d-b15a-150c899b80a2">
+      <Execution id="ee6151ad-645e-47db-9995-9fd0c469a3f1" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_NonDigitCharacters_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Café&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="bf54182f-a44d-1027-72e3-c91d9bf68d62">
+      <Execution id="fe83ba8e-9b1f-4bfe-82f0-58af79767710" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="03b93233-7299-4765-b65b-f14850151971">
+      <Execution id="fb0100a4-05b1-456d-b7d0-c0ebedc8fd12" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;1.2.3.٤&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="2a79266e-fe8f-26e0-044c-3051a380813a">
+      <Execution id="0d81fa35-5095-40c1-b4c9-68284368c538" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_NonDigitCharacters_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;192.168.+1.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="14f72b28-fc60-cea5-be81-7a9b9ffda840">
+      <Execution id="97eecdc9-20ac-44d7-93ed-703e1117aff6" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_NonDigitCharacters_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678|Router|10.0.0.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="13012804-a480-cef4-aff3-05910aa05787">
+      <Execution id="f18496e0-f6f0-444b-af21-06c41a7f620b" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_MalformedLine_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: null)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="ee9b670c-c3c0-da8e-bc51-06a5c6bd44e2">
+      <Execution id="2d3a8197-5259-4d62-91a3-81ec4d222d9a" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_EmptyInput_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;1.1.1.256&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="b48abf84-0aee-0263-4874-08900cfdc688">
+      <Execution id="1562b4dd-10a9-47d3-9139-bbcb29240c2d" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_OctetOutOfRange_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;   &quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="17eb2400-a2ed-26b3-61b3-c8870a00082b">
+      <Execution id="ba6ec99b-02c2-4428-b1d7-f1070a579512" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;192.168.1.1.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="f8344d41-a246-57bc-b048-b59b9108e2e2">
+      <Execution id="b135510c-5c3e-4a2f-a9d9-eddc55d97191" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_WrongNumberOfParts_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: null, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="c6759de6-f0b9-ab10-e8ba-d405cf0ecac1">
+      <Execution id="90eb0733-f48f-4b1e-9f04-a6f4bb59a640" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;6&quot;, expectedOk: False, expectedChoice: 0)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="efdf6720-32cc-2f94-2b2b-dc5a8c2eba23">
+      <Execution id="b31a92ad-90ad-4764-8a54-a0fe5a893474" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;256.1.1.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="048b5355-6355-573e-960a-c80c702dc7fb">
+      <Execution id="f8f8e37c-b913-472c-89ae-ca53abe8b097" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_OctetOutOfRange_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot; 3 &quot;, expectedOk: True, expectedChoice: 3)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="cb69bc3a-9d8c-c547-4550-044db89289b0">
+      <Execution id="c9e9bff3-40f9-4986-afc7-110d7a00af92" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Router#1&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="a1c0a384-6764-f4d7-adc4-942491337ad2">
+      <Execution id="a74a050f-a6e6-4384-a4ff-f42d96dba0ce" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;192.168.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="24213ac6-1849-9637-e941-67b56a3d7949">
+      <Execution id="29a530ad-73a0-472e-8037-2745e73c1600" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_WrongNumberOfParts_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;192,168,1,1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="c47b6c79-4e85-e612-807e-3da84cfbf417">
+      <Execution id="83b5b813-9bad-49d0-88db-5ae75d933823" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_NonDigitCharacters_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_StatusInAnyCase_IsAccepted" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="c3caa152-e28d-6363-4a82-41cb2cf904da">
+      <Execution id="721f6aaa-d420-43d1-b14b-4c73cd025195" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_StatusInAnyCase_IsAccepted" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;1.2.3.4.&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="2fd6ba26-6bb3-1b08-75e1-553b62785b2e">
+      <Execution id="82a9665b-d1da-4b81-a3ef-f7ae88e6771e" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_WrongNumberOfParts_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;1234567A&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="ab3d9ca2-835c-a8e9-4b0b-af6881192b1c">
+      <Execution id="b20728ee-3163-4bcf-843e-756e68e87875" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Router-01&quot;, expected: True)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="47767719-505b-0c30-80d0-1a7b2ca41c16">
+      <Execution id="6d5ebc2f-3c6c-47e0-b64b-607830172e67" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: &quot;1.2.3.00&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="c634689a-2cbc-c02f-b500-c5a1fe935701">
+      <Execution id="dde1f544-68eb-4e71-a513-24675cef3a93" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_LeadingZeros_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;-1.1.1.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="e411978c-a2e6-9c48-7fe9-d78d3950b2fe">
+      <Execution id="1e7b0edd-3de5-4e6c-8925-593368ad0f9a" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_OctetOutOfRange_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_AddressAbove128_SortsAfterLowerAddress" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="d850b99c-4915-e021-7d84-bdcee64ec0e0">
+      <Execution id="a0266b7a-8f1d-46a3-a8d9-cdbedbb4e6ca" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="ToUInt32_AddressAbove128_SortsAfterLowerAddress" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: null, expectedOk: False, expectedChoice: 0)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="92e56fa1-f173-9c4e-5591-68c387fd0958">
+      <Execution id="95f966c9-3e0d-435b-9c91-bce041d4fa84" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;&quot;, expectedOk: False, expectedChoice: 0)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="3c092554-7357-738d-6f0e-66c4d1a476a8">
+      <Execution id="193f2032-0bd1-4616-a2c1-0c94e6028ad0" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.Summary_NoDevices_AllCountsAndPercentagesAreZero" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="03444389-51a5-8658-94ca-9674db83409e">
+      <Execution id="db3ea31e-6e60-43fc-80b2-806316647f6d" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="Summary_NoDevices_AllCountsAndPercentagesAreZero" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: &quot;10.0.0.1&quot;, expected: &quot;10.0.0.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="d663509e-d66c-6acb-ab5f-35806997d7b7">
+      <Execution id="d2e0fe3c-cfe9-489e-8b8a-8fea8ebd68c6" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_ValidAddress_ReturnsTrueAndNormalisedText" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;123456789&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="b97550a5-ecc9-9034-2d7f-b0fc5069294c">
+      <Execution id="b3f01c60-1fd2-4379-8ff2-5046e1db7a61" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot; 3 &quot;, expectedOk: True, expectedStatus: Maintenance)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="67b8cb5d-a530-b54a-87e3-e24b179835b2">
+      <Execution id="8417e330-535b-47df-be0d-da3a4d9975be" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseStatusChoice_AcceptsOneToThree" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.ToDisplayText_OneOfEach_ShowsOneDecimalPlaceInvariantCulture" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="78553fc7-8f8d-f66b-8b93-6fbb834b85b4">
+      <Execution id="f488248d-0ec8-4ed9-9fac-027cb354d050" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="ToDisplayText_OneOfEach_ShowsOneDecimalPlaceInvariantCulture" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: &quot;&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="f8304d1a-cf94-2a22-1371-dc5d35e6e54f">
+      <Execution id="a5aad2cd-dc04-4dec-9f42-355cf3b41242" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_EmptyInput_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;R&quot;, expected: True)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="5f27ddaf-8b7f-80f9-5a78-52c23c70fedc">
+      <Execution id="22c42328-c484-4ceb-bcad-b82f62ffa8a3" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;2&quot;, expectedOk: True, expectedStatus: Offline)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="f87beaa3-5fb9-acb3-621e-8a77715d3d3c">
+      <Execution id="7831438a-1580-4b6d-a366-52b24463137a" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseStatusChoice_AcceptsOneToThree" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;online&quot;, expectedOk: False, expectedStatus: Online)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="01306b57-053d-d230-fe92-eb93a7686f77">
+      <Execution id="5c99069e-96e8-4674-af70-90a519cd6364" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseStatusChoice_AcceptsOneToThree" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.ToFileRecord_UsesPipeSeparatedFormat" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="5288bfe3-7eb8-fb16-682f-f384a9da49ec">
+      <Execution id="04e91706-f113-4804-944e-b2baa74af5f3" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="ToFileRecord_UsesPipeSeparatedFormat" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="4a552b93-d53d-d15c-c80e-c9a70573436a">
+      <Execution id="c9ae5bde-99ec-430a-acc7-dbfce7d5d0a5" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="TryParseStoredText_UnknownText_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: &quot;255.255.255.255&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="09eb40e2-f27a-e712-d5de-05ad857ceecb">
+      <Execution id="da205e0d-98e6-48d6-a795-6307f46c3f43" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_OctetBoundaryValues_AreAccepted" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidName_Throws(badName: &quot;Bad|Name&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="8fdc75fe-029d-d361-c4a7-7e76053c003f">
+      <Execution id="aa36d4a7-0cfa-41c1-9590-dcd1e4bb8bee" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="Constructor_InvalidName_Throws" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Maintenance, text: &quot;maintenance&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="e5c54f78-76f9-bd9a-6e48-574730b0dd7e">
+      <Execution id="7daadb16-8e88-48dc-aee3-ef8d591a1167" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="StatusText_RoundTrips" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;ABCDEFGHIJABCDEFGHIJABCDEFGHIJ&quot;, expected: True)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="b18345a1-a04e-0086-0c35-8a04213d1dfb">
+      <Execution id="bf156467-6757-4436-8654-9f9dd0549510" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;10000000&quot;, expected: True)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="b65afc58-65f4-ba63-4776-2ecdaf65846c">
+      <Execution id="c0cab914-1f1f-4b3b-9a45-c2045d01b86d" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;99999999&quot;, expected: True)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="4398cb8a-ffa1-deb1-e8e7-7fd97739375f">
+      <Execution id="9e474dc4-e62d-4d15-8fa3-f60c1cbd4088" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;5&quot;, expectedOk: True, expectedChoice: 5)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="ebcbbdc5-7670-1ed6-8f89-8e720045b82a">
+      <Execution id="c25b3e69-35b3-41e4-9ef5-77c0dabc39b2" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: &quot;1234567&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="123986bc-7134-6762-1d52-f3c86eaf0c70">
+      <Execution id="0c97ecda-9c6b-4081-b128-d5b5fa40d59a" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="Constructor_InvalidId_Throws" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;online, offline&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="38cf77c5-66a8-3e84-2993-c44185f090ef">
+      <Execution id="1f750234-c64f-4b6f-8dac-e2e74540c6b1" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="TryParseStoredText_UnknownText_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;0&quot;, expectedOk: False, expectedStatus: Online)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="204df513-708c-266e-2467-21d995d49246">
+      <Execution id="571cc5de-d742-459e-9f05-9eb55f3e63e9" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseStatusChoice_AcceptsOneToThree" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Online, text: &quot;online&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="2d830083-2030-5048-87fa-a97936a70f5e">
+      <Execution id="a3e4e221-7002-4e73-9087-1a5943a55968" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="StatusText_RoundTrips" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678|Router|10.0.0|online&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="874e21c6-a337-cc40-0518-ecaf5492896e">
+      <Execution id="71e27974-e09f-4eb3-b810-949ad7d03a1a" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_MalformedLine_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;on line&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="734aabee-07dd-e3ca-7186-cffbeb1a217b">
+      <Execution id="c2eaff52-36bd-428a-91a3-86d146f72dbf" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="TryParseStoredText_UnknownText_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.Equals_SameAddressDifferentWhitespace_AreEqual" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="c741032d-cce2-9b00-3857-c7c16294d6b3">
+      <Execution id="a8bdfcd6-3b58-4af0-a015-0fca16f4d800" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="Equals_SameAddressDifferentWhitespace_AreEqual" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;192.168.1.10&quot;, expected: 3232235786)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="03fde9b7-17c1-ab1a-61df-2fa5c4112687">
+      <Execution id="b1f318c6-64e3-4766-b724-663808fa563e" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="ToUInt32_CalculatesNumericValue" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: &quot;010.0.0.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="16636ebc-641e-b030-78cb-d25ed339bf63">
+      <Execution id="e7e6c3d2-5c39-4980-96b6-89386b8f5980" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_LeadingZeros_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;0.0.0.0&quot;, expected: 0)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="829bad24-365e-d9f6-5a2b-58f9772716d7">
+      <Execution id="c6524bd4-5187-4e91-b834-d17ad99fd66b" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="ToUInt32_CalculatesNumericValue" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;1234567&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="3308fc63-74cc-30f4-ad19-685d62717de1">
+      <Execution id="5f39be66-5367-492f-99a6-ecd2f9f450f6" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_SurroundingSpaces_AreIgnoredForLength" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="08e54319-9f28-74a0-e65d-7cc6f5df289d">
+      <Execution id="8b3701d6-e6b5-4be4-8861-ec9d22fa41f6" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_SurroundingSpaces_AreIgnoredForLength" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;0.0.1.0&quot;, expected: 256)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="c16cf935-d3a1-2b9b-bbac-fe88a1644acf">
+      <Execution id="a97ca0d2-291c-4358-9ad0-da3459db15d8" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="ToUInt32_CalculatesNumericValue" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: &quot;   &quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="0fd1db34-bfc5-9390-3c66-6a92b048d511">
+      <Execution id="9ed6ec48-a268-40ad-a0cc-5f0dbf598b7c" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_EmptyInput_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Offline, text: &quot;offline&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="a2b3a591-01cb-68fe-0e9b-a522232dd083">
+      <Execution id="80f05b7e-2ae5-4d20-abf9-1fa8185214f2" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="StatusText_RoundTrips" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;99999999999&quot;, expectedOk: False, expectedChoice: 0)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="863eb14c-8600-d0dd-863f-cb14c4a0e85d">
+      <Execution id="2c542bbd-6614-4f70-9287-ca92c16fefc2" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.ChangeStatus_SameStatus_ReturnsFalse" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="66110019-f070-595a-bc81-d724232c8da3">
+      <Execution id="0e148d7f-a553-4eb1-b61e-ba748223065f" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="ChangeStatus_SameStatus_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Router|01&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="2d65c38b-ce93-cb82-ffce-558fa5222b70">
+      <Execution id="3ec3ee11-1fcc-4c7c-abf9-4fd4e43ae49f" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidName_Throws(badName: &quot;&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="7350c59b-c6a5-2b41-915a-a1181b083d5c">
+      <Execution id="8669c59e-f83f-42dd-87d7-7bec77c75f25" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="Constructor_InvalidName_Throws" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;192.168. 1.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="92e68f86-07cd-48b3-74c0-3fa30dadd411">
+      <Execution id="161e5a6b-7ff8-4cb3-95c7-df6c912d978c" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_NonDigitCharacters_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;1234|Router|10.0.0.1|online&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="f443e660-1ce2-cab5-ddde-7e8f3ef35e7e">
+      <Execution id="66b16130-b884-4a9a-b026-9a15db20c7ab" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_MalformedLine_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: &quot;abc&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="52e4b020-2379-4c63-f7e1-9c8b38d4b11a">
+      <Execution id="941e3da5-c678-416f-8df4-121d95b29394" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_NonDigitCharacters_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;7&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="f7e20725-b1e2-1d4d-6ada-e574d76d3cc1">
+      <Execution id="0b335897-f3f0-462d-a901-b537885e4e8e" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="TryParseStoredText_UnknownText_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;0&quot;, expectedOk: True, expectedChoice: 0)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="7dced62b-ef4f-f666-9f1c-477c71a79295">
+      <Execution id="c09d146d-3ec3-4e78-81f2-f1a676932b90" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;10&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="7b625b20-a4af-d271-f3a9-5ee507f6def5">
+      <Execution id="e38819c6-d169-4980-b848-ab6c0ed6172b" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_WrongNumberOfParts_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;255.255.255.255&quot;, expected: 4294967295)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="089abccf-9d4b-548e-8ee6-5d01ed434455">
+      <Execution id="0270fb59-c829-43e9-8eb1-ebb752b2248b" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="ToUInt32_CalculatesNumericValue" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678|Router|10.0.0.1|online|extra&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="72d3083d-dc53-cb00-0826-4fd59de2cab8">
+      <Execution id="078a04e7-6701-4bda-993e-ef42ec6b251f" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_MalformedLine_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;-1&quot;, expectedOk: False, expectedChoice: 0)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="e9b354c3-fddd-d67f-4fdb-0a72542904cb">
+      <Execution id="ff663ca9-3b6c-4132-8e03-29aa2b9598ae" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;١٢٣٤٥٦٧٨&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="bd39f239-1131-90e9-6ee8-7addb5f69230">
+      <Execution id="28b59b7b-fcc4-44c3-885e-32f3c4148903" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: &quot;123456789&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="2d208da0-a6b0-418e-8845-701e051bc655">
+      <Execution id="21d185eb-1635-43fd-90d7-23cabf35b8e7" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="Constructor_InvalidId_Throws" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;4&quot;, expectedOk: False, expectedStatus: Online)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="1630501e-a212-8000-0679-83b2eb7d1142">
+      <Execution id="7c291a98-9a67-46b4-90b3-0754c7deb85c" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseStatusChoice_AcceptsOneToThree" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="8f3d83d0-7c07-76d5-970b-44fc23b9eb17">
+      <Execution id="f0b06666-b105-4ed0-b7cb-45a8a70e2329" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_MalformedLine_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;1.1.1.1000&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="2e845e1c-f901-d42a-fea4-2cfce843973d">
+      <Execution id="dba04a2d-4aba-4780-9072-a56280af082b" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_OctetOutOfRange_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;1&quot;, expectedOk: True, expectedStatus: Online)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="68542173-32ce-0c27-31ee-4c0f3935cd2e">
+      <Execution id="751dc180-8add-43f6-abab-93bf8349df3b" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseStatusChoice_AcceptsOneToThree" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;.1.2.3&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="46a94b25-764c-3fe8-6146-7a2a7fe90b75">
+      <Execution id="7a816d55-f6b0-4db2-927b-a592a10db71e" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_WrongNumberOfParts_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.Summary_MixedDevices_CalculatesCountsAndPercentages" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="7b1b695b-e2b7-bb54-f405-173d5da571ec">
+      <Execution id="f56af952-968a-41dc-b3c1-d839de88242f" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="Summary_MixedDevices_CalculatesCountsAndPercentages" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: &quot;192.168.1.10&quot;, expected: &quot;192.168.1.10&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="6a9e73e8-598b-ab4c-0662-eda94c516966">
+      <Execution id="3d3c57e4-35ab-4c99-85bd-22ca491b6b3b" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_ValidAddress_ReturnsTrueAndNormalisedText" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;Core_Switch.2 Floor&quot;, expected: True)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="5cee4d9b-4dcc-2d21-ad69-2db3301a366d">
+      <Execution id="934e16d0-df8a-4e11-bafc-b02aecbe4a52" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: &quot;1234567A&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="e5294ffb-f0ea-45d9-834c-e225d2d9832b">
+      <Execution id="438ee6c4-9e77-41e2-8800-dc3801c34727" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="Constructor_InvalidId_Throws" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: null)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="5587773a-ba87-46c1-0ab3-a57b1d51aed6">
+      <Execution id="a0c93443-42c1-42d4-863f-ee991ca76d1d" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="TryParseStoredText_UnknownText_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;12345678&quot;, expected: True)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="c9448fea-ada2-56e2-e89e-35b686c77092">
+      <Execution id="8f3e5763-bb6d-41a8-894b-b2a909b654aa" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: &quot;0.0.0.0&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="7cf0b259-c209-15b0-b072-e05e0e230991">
+      <Execution id="be9e262a-bd9a-437a-abc6-016673ed6d9a" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_OctetBoundaryValues_AreAccepted" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: &quot;&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="4d016c45-8459-c1c2-3f88-7798043feb3a">
+      <Execution id="a3383b35-e8d6-413c-baaa-b5e34989a900" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceName_EnforcesLengthAndCharacters" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: &quot;&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="9ec66660-9de8-56e1-9551-707609d5c34d">
+      <Execution id="0254b036-8b9e-43b7-948f-6b3b4f511674" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.StatusSummaryTests" name="TryParseStoredText_UnknownText_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: &quot;192.168.01.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="9ba37b8e-fc28-7a2c-1725-bf191b181914">
+      <Execution id="42fb3132-ddcf-4587-9f1c-ec46dbb139d6" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_LeadingZeros_AreRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_ValidValues_DefaultsStatusToOnline" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="27fb9ced-b192-e4d8-2a56-76c06e589137">
+      <Execution id="8c435aee-401e-4408-97b3-9bcacef6b405" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="Constructor_ValidValues_DefaultsStatusToOnline" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: &quot;&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="52f08bbb-0579-90b3-2e86-73c4c5f28b91">
+      <Execution id="1e423ded-8911-4782-94c6-c0d52ac7e2e2" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="Constructor_InvalidId_Throws" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: &quot;999.1.1.1&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="b37cc913-9578-2c68-df4b-d38c6660ef44">
+      <Execution id="005c75c5-b19c-4e97-af7f-1094c45c8c42" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_OctetOutOfRange_IsRejected" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: &quot;abc&quot;, expectedOk: False, expectedChoice: 0)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="5f804cf0-bf7b-d39f-8f78-abdeb6bb60d8">
+      <Execution id="ec7561c7-a734-43bb-a267-4994b690868d" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseMenuChoice_AcceptsOnlyNumbersInRange" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: &quot;0.0.0.1&quot;, expected: 1)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="91f18646-b7e0-3c04-60a3-602aa47473ef">
+      <Execution id="edc1dd96-88d1-4a68-97ee-81b98d1aa885" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="ToUInt32_CalculatesNumericValue" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: &quot;&quot;, expectedOk: False, expectedStatus: Online)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="13b5f22e-a4ed-5fef-1c6f-201da373ce41">
+      <Execution id="f22dc6ed-0566-41db-ace3-54bac10a14bf" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="TryParseStatusChoice_AcceptsOneToThree" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678|Router|10.0.0.1|broken&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="6884d4c0-7b58-5e13-85f1-e61728836e73">
+      <Execution id="f65ca7b4-9c29-40c2-9e81-a5090389a2ab" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_MalformedLine_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: &quot;1234 678&quot;, expected: False)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="28d0a364-c523-e170-0b7f-76411264a5a5">
+      <Execution id="4ca5ed4e-9517-4a3b-8412-f7ff9ddf949c" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.InputValidatorTests" name="IsValidDeviceId_ChecksExactlyEightAsciiDigits" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: &quot;12345678||10.0.0.1|online&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="2e987de1-7a86-75e8-9f0a-c95dba1f0414">
+      <Execution id="bd1595e2-37f6-4670-88e9-ba93fb847cb8" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_MalformedLine_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: &quot;  172.16.5.4  &quot;, expected: &quot;172.16.5.4&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="f15882cb-bd51-3c85-9c85-c9d7f050fb63">
+      <Execution id="ef0f4419-6ca4-4fc9-a801-bbb674857880" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_ValidAddress_ReturnsTrueAndNormalisedText" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_RoundTrip_ReturnsEquivalentDevice" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="66750d1c-e0cc-d0cc-ee2d-961641ff8cb7">
+      <Execution id="fb06af44-48ff-4524-8eee-aac9260e299e" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.DeviceTests" name="TryParseRecord_RoundTrip_ReturnsEquivalentDevice" />
+    </UnitTest>
+    <UnitTest name="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: &quot;1..2.3&quot;)" storage="d:\assignment\shawsat\programing\cet1004_project\assignment_1\source_code\networkdevicetracker\networkdevicetracker.tests\bin\debug\net8.0\networkdevicetracker.tests.dll" id="7b5b9f9e-0442-eaec-4b0b-ec89f6f5c003">
+      <Execution id="53a67a43-de54-4c58-9e84-5ab08f5c3bf3" />
+      <TestMethod codeBase="D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests" name="TryParse_WrongNumberOfParts_IsRejected" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="7b5b9f9e-0442-eaec-4b0b-ec89f6f5c003" executionId="53a67a43-de54-4c58-9e84-5ab08f5c3bf3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c634689a-2cbc-c02f-b500-c5a1fe935701" executionId="dde1f544-68eb-4e71-a513-24675cef3a93" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d663509e-d66c-6acb-ab5f-35806997d7b7" executionId="d2e0fe3c-cfe9-489e-8b8a-8fea8ebd68c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47767719-505b-0c30-80d0-1a7b2ca41c16" executionId="6d5ebc2f-3c6c-47e0-b64b-607830172e67" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03fde9b7-17c1-ab1a-61df-2fa5c4112687" executionId="b1f318c6-64e3-4766-b724-663808fa563e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="44a5dd22-1bdf-c33d-2268-cf947ebc9576" executionId="e6ecaf44-d76e-4164-8d98-bdea5876d6ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d208da0-a6b0-418e-8845-701e051bc655" executionId="21d185eb-1635-43fd-90d7-23cabf35b8e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03b93233-7299-4765-b65b-f14850151971" executionId="fb0100a4-05b1-456d-b7d0-c0ebedc8fd12" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d830083-2030-5048-87fa-a97936a70f5e" executionId="a3e4e221-7002-4e73-9087-1a5943a55968" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a1c0a384-6764-f4d7-adc4-942491337ad2" executionId="a74a050f-a6e6-4384-a4ff-f42d96dba0ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13b5f22e-a4ed-5fef-1c6f-201da373ce41" executionId="f22dc6ed-0566-41db-ace3-54bac10a14bf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5288bfe3-7eb8-fb16-682f-f384a9da49ec" executionId="04e91706-f113-4804-944e-b2baa74af5f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f8344d41-a246-57bc-b048-b59b9108e2e2" executionId="b135510c-5c3e-4a2f-a9d9-eddc55d97191" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="874e21c6-a337-cc40-0518-ecaf5492896e" executionId="71e27974-e09f-4eb3-b810-949ad7d03a1a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f7e20725-b1e2-1d4d-6ada-e574d76d3cc1" executionId="0b335897-f3f0-462d-a901-b537885e4e8e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="efdf6720-32cc-2f94-2b2b-dc5a8c2eba23" executionId="b31a92ad-90ad-4764-8a54-a0fe5a893474" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b65afc58-65f4-ba63-4776-2ecdaf65846c" executionId="c0cab914-1f1f-4b3b-9a45-c2045d01b86d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="38cf77c5-66a8-3e84-2993-c44185f090ef" executionId="1f750234-c64f-4b6f-8dac-e2e74540c6b1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f804cf0-bf7b-d39f-8f78-abdeb6bb60d8" executionId="ec7561c7-a734-43bb-a267-4994b690868d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="27fb9ced-b192-e4d8-2a56-76c06e589137" executionId="8c435aee-401e-4408-97b3-9bcacef6b405" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d016c45-8459-c1c2-3f88-7798043feb3a" executionId="a3383b35-e8d6-413c-baaa-b5e34989a900" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="829bad24-365e-d9f6-5a2b-58f9772716d7" executionId="c6524bd4-5187-4e91-b834-d17ad99fd66b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7dced62b-ef4f-f666-9f1c-477c71a79295" executionId="c09d146d-3ec3-4e78-81f2-f1a676932b90" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="66110019-f070-595a-bc81-d724232c8da3" executionId="0e148d7f-a553-4eb1-b61e-ba748223065f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5587773a-ba87-46c1-0ab3-a57b1d51aed6" executionId="a0c93443-42c1-42d4-863f-ee991ca76d1d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7350c59b-c6a5-2b41-915a-a1181b083d5c" executionId="8669c59e-f83f-42dd-87d7-7bec77c75f25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03444389-51a5-8658-94ca-9674db83409e" executionId="db3ea31e-6e60-43fc-80b2-806316647f6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a2b3a591-01cb-68fe-0e9b-a522232dd083" executionId="80f05b7e-2ae5-4d20-abf9-1fa8185214f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52f08bbb-0579-90b3-2e86-73c4c5f28b91" executionId="1e423ded-8911-4782-94c6-c0d52ac7e2e2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="123986bc-7134-6762-1d52-f3c86eaf0c70" executionId="0c97ecda-9c6b-4081-b128-d5b5fa40d59a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb69bc3a-9d8c-c547-4550-044db89289b0" executionId="c9e9bff3-40f9-4986-afc7-110d7a00af92" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="72d3083d-dc53-cb00-0826-4fd59de2cab8" executionId="078a04e7-6701-4bda-993e-ef42ec6b251f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24213ac6-1849-9637-e941-67b56a3d7949" executionId="29a530ad-73a0-472e-8037-2745e73c1600" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e987de1-7a86-75e8-9f0a-c95dba1f0414" executionId="bd1595e2-37f6-4670-88e9-ba93fb847cb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e5294ffb-f0ea-45d9-834c-e225d2d9832b" executionId="438ee6c4-9e77-41e2-8800-dc3801c34727" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8f3d83d0-7c07-76d5-970b-44fc23b9eb17" executionId="f0b06666-b105-4ed0-b7cb-45a8a70e2329" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d850b99c-4915-e021-7d84-bdcee64ec0e0" executionId="a0266b7a-8f1d-46a3-a8d9-cdbedbb4e6ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="68542173-32ce-0c27-31ee-4c0f3935cd2e" executionId="751dc180-8add-43f6-abab-93bf8349df3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16636ebc-641e-b030-78cb-d25ed339bf63" executionId="e7e6c3d2-5c39-4980-96b6-89386b8f5980" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b97550a5-ecc9-9034-2d7f-b0fc5069294c" executionId="b3f01c60-1fd2-4379-8ff2-5046e1db7a61" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92e56fa1-f173-9c4e-5591-68c387fd0958" executionId="95f966c9-3e0d-435b-9c91-bce041d4fa84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b18345a1-a04e-0086-0c35-8a04213d1dfb" executionId="bf156467-6757-4436-8654-9f9dd0549510" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a552b93-d53d-d15c-c80e-c9a70573436a" executionId="c9ae5bde-99ec-430a-acc7-dbfce7d5d0a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="734aabee-07dd-e3ca-7186-cffbeb1a217b" executionId="c2eaff52-36bd-428a-91a3-86d146f72dbf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8fdc75fe-029d-d361-c4a7-7e76053c003f" executionId="aa36d4a7-0cfa-41c1-9590-dcd1e4bb8bee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b1b695b-e2b7-bb54-f405-173d5da571ec" executionId="f56af952-968a-41dc-b3c1-d839de88242f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2fd6ba26-6bb3-1b08-75e1-553b62785b2e" executionId="82a9665b-d1da-4b81-a3ef-f7ae88e6771e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c741032d-cce2-9b00-3857-c7c16294d6b3" executionId="a8bdfcd6-3b58-4af0-a015-0fca16f4d800" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ebcbbdc5-7670-1ed6-8f89-8e720045b82a" executionId="c25b3e69-35b3-41e4-9ef5-77c0dabc39b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="28d0a364-c523-e170-0b7f-76411264a5a5" executionId="4ca5ed4e-9517-4a3b-8412-f7ff9ddf949c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd39f239-1131-90e9-6ee8-7addb5f69230" executionId="28b59b7b-fcc4-44c3-885e-32f3c4148903" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92e68f86-07cd-48b3-74c0-3fa30dadd411" executionId="161e5a6b-7ff8-4cb3-95c7-df6c912d978c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f87beaa3-5fb9-acb3-621e-8a77715d3d3c" executionId="7831438a-1580-4b6d-a366-52b24463137a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a9e73e8-598b-ab4c-0662-eda94c516966" executionId="3d3c57e4-35ab-4c99-85bd-22ca491b6b3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91f18646-b7e0-3c04-60a3-602aa47473ef" executionId="edc1dd96-88d1-4a68-97ee-81b98d1aa885" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="204df513-708c-266e-2467-21d995d49246" executionId="571cc5de-d742-459e-9f05-9eb55f3e63e9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78553fc7-8f8d-f66b-8b93-6fbb834b85b4" executionId="f488248d-0ec8-4ed9-9fac-027cb354d050" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bf54182f-a44d-1027-72e3-c91d9bf68d62" executionId="fe83ba8e-9b1f-4bfe-82f0-58af79767710" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52e4b020-2379-4c63-f7e1-9c8b38d4b11a" executionId="941e3da5-c678-416f-8df4-121d95b29394" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e9b354c3-fddd-d67f-4fdb-0a72542904cb" executionId="ff663ca9-3b6c-4132-8e03-29aa2b9598ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b0b83a7-468e-5ad8-ea83-8fb7599a3044" executionId="363f3a15-af38-419c-8b30-227e5adaf00c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67b8cb5d-a530-b54a-87e3-e24b179835b2" executionId="8417e330-535b-47df-be0d-da3a4d9975be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="089abccf-9d4b-548e-8ee6-5d01ed434455" executionId="0270fb59-c829-43e9-8eb1-ebb752b2248b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7cf0b259-c209-15b0-b072-e05e0e230991" executionId="be9e262a-bd9a-437a-abc6-016673ed6d9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b48abf84-0aee-0263-4874-08900cfdc688" executionId="1562b4dd-10a9-47d3-9139-bbcb29240c2d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0fd1db34-bfc5-9390-3c66-6a92b048d511" executionId="9ed6ec48-a268-40ad-a0cc-5f0dbf598b7c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="66750d1c-e0cc-d0cc-ee2d-961641ff8cb7" executionId="fb06af44-48ff-4524-8eee-aac9260e299e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b625b20-a4af-d271-f3a9-5ee507f6def5" executionId="e38819c6-d169-4980-b848-ab6c0ed6172b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="863eb14c-8600-d0dd-863f-cb14c4a0e85d" executionId="2c542bbd-6614-4f70-9287-ca92c16fefc2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9ec66660-9de8-56e1-9551-707609d5c34d" executionId="0254b036-8b9e-43b7-948f-6b3b4f511674" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2a79266e-fe8f-26e0-044c-3051a380813a" executionId="0d81fa35-5095-40c1-b4c9-68284368c538" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6759de6-f0b9-ab10-e8ba-d405cf0ecac1" executionId="90eb0733-f48f-4b1e-9f04-a6f4bb59a640" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4398cb8a-ffa1-deb1-e8e7-7fd97739375f" executionId="9e474dc4-e62d-4d15-8fa3-f60c1cbd4088" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d65c38b-ce93-cb82-ffce-558fa5222b70" executionId="3ec3ee11-1fcc-4c7c-abf9-4fd4e43ae49f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e3612df1-4b1f-0b91-db0c-c708f8b8b7f9" executionId="03919f4b-d7f3-4434-9acc-40880008d504" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01306b57-053d-d230-fe92-eb93a7686f77" executionId="5c99069e-96e8-4674-af70-90a519cd6364" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e411978c-a2e6-9c48-7fe9-d78d3950b2fe" executionId="1e7b0edd-3de5-4e6c-8925-593368ad0f9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c47b6c79-4e85-e612-807e-3da84cfbf417" executionId="83b5b813-9bad-49d0-88db-5ae75d933823" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08e54319-9f28-74a0-e65d-7cc6f5df289d" executionId="8b3701d6-e6b5-4be4-8861-ec9d22fa41f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e845e1c-f901-d42a-fea4-2cfce843973d" executionId="dba04a2d-4aba-4780-9072-a56280af082b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f443e660-1ce2-cab5-ddde-7e8f3ef35e7e" executionId="66b16130-b884-4a9a-b026-9a15db20c7ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1630501e-a212-8000-0679-83b2eb7d1142" executionId="7c291a98-9a67-46b4-90b3-0754c7deb85c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c092554-7357-738d-6f0e-66c4d1a476a8" executionId="193f2032-0bd1-4616-a2c1-0c94e6028ad0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab3d9ca2-835c-a8e9-4b0b-af6881192b1c" executionId="b20728ee-3163-4bcf-843e-756e68e87875" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="46a94b25-764c-3fe8-6146-7a2a7fe90b75" executionId="7a816d55-f6b0-4db2-927b-a592a10db71e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c16cf935-d3a1-2b9b-bbac-fe88a1644acf" executionId="a97ca0d2-291c-4358-9ad0-da3459db15d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13012804-a480-cef4-aff3-05910aa05787" executionId="f18496e0-f6f0-444b-af21-06c41a7f620b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="195c739b-bd3d-b4df-d720-34316460120e" executionId="08e704ff-5449-4844-a00d-366bb39ed2a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f8304d1a-cf94-2a22-1371-dc5d35e6e54f" executionId="a5aad2cd-dc04-4dec-9f42-355cf3b41242" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5cee4d9b-4dcc-2d21-ad69-2db3301a366d" executionId="934e16d0-df8a-4e11-bafc-b02aecbe4a52" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="048b5355-6355-573e-960a-c80c702dc7fb" executionId="f8f8e37c-b913-472c-89ae-ca53abe8b097" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e5c54f78-76f9-bd9a-6e48-574730b0dd7e" executionId="7daadb16-8e88-48dc-aee3-ef8d591a1167" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14f72b28-fc60-cea5-be81-7a9b9ffda840" executionId="97eecdc9-20ac-44d7-93ed-703e1117aff6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3308fc63-74cc-30f4-ad19-685d62717de1" executionId="5f39be66-5367-492f-99a6-ecd2f9f450f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c3caa152-e28d-6363-4a82-41cb2cf904da" executionId="721f6aaa-d420-43d1-b14b-4c73cd025195" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6884d4c0-7b58-5e13-85f1-e61728836e73" executionId="f65ca7b4-9c29-40c2-9e81-a5090389a2ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09eb40e2-f27a-e712-d5de-05ad857ceecb" executionId="da205e0d-98e6-48d6-a795-6307f46c3f43" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17eb2400-a2ed-26b3-61b3-c8870a00082b" executionId="ba6ec99b-02c2-4428-b1d7-f1070a579512" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f15882cb-bd51-3c85-9c85-c9d7f050fb63" executionId="ef0f4419-6ca4-4fc9-a801-bbb674857880" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee9b670c-c3c0-da8e-bc51-06a5c6bd44e2" executionId="2d3a8197-5259-4d62-91a3-81ec4d222d9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b37cc913-9578-2c68-df4b-d38c6660ef44" executionId="005c75c5-b19c-4e97-af7f-1094c45c8c42" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f27ddaf-8b7f-80f9-5a78-52c23c70fedc" executionId="22c42328-c484-4ceb-bcad-b82f62ffa8a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e53b4acb-f3a5-2e5d-b15a-150c899b80a2" executionId="ee6151ad-645e-47db-9995-9fd0c469a3f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9448fea-ada2-56e2-e89e-35b686c77092" executionId="8f3e5763-bb6d-41a8-894b-b2a909b654aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9ba37b8e-fc28-7a2c-1725-bf191b181914" executionId="42fb3132-ddcf-4587-9f1c-ec46dbb139d6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="105" executed="105" passed="105" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:01.33]   Discovering: NetworkDeviceTracker.Tests&#xD;
+[xUnit.net 00:00:01.63]   Discovered:  NetworkDeviceTracker.Tests&#xD;
+[xUnit.net 00:00:01.64]   Starting:    NetworkDeviceTracker.Tests&#xD;
+[xUnit.net 00:00:02.17]   Finished:    NetworkDeviceTracker.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

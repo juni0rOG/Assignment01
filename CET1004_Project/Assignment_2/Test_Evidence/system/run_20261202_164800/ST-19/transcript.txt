@@ -1,0 +1,99 @@
+﻿Test        : ST-19 - Search by name, by partial IP, with no match and with blank text
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-19\data"
+Exit code   : 0
+Duration    : 187 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-19\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 4
+
+SEARCH DEVICES
+====================
+Enter part of a device name or IP address: gate
+ID        Name                            IP Address       Status     
+----------------------------------------------------------------------
+11111111  Gateway-01                      10.0.0.1         online
+----------------------------------------------------------------------
+1 device(s) found.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 4
+
+SEARCH DEVICES
+====================
+Enter part of a device name or IP address: 10.0.0.
+ID        Name                            IP Address       Status     
+----------------------------------------------------------------------
+11111111  Gateway-01                      10.0.0.1         online
+22222222  Switch-02                       10.0.0.2         offline
+33333333  Printer-03                      10.0.0.3         maintenance
+----------------------------------------------------------------------
+3 device(s) found.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 4
+
+SEARCH DEVICES
+====================
+Enter part of a device name or IP address: zzz
+[!] No devices match 'zzz'.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 4
+
+SEARCH DEVICES
+====================
+Enter part of a device name or IP address: 
+[!] No search text was entered.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

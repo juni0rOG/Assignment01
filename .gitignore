@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+.vs/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Office lock files and Windows clutter
+~$*
+Thumbs.db
+desktop.ini
+
+# Local backup of the solution's original .git folder (its history is already in this repo)
+_backup_nested_git/

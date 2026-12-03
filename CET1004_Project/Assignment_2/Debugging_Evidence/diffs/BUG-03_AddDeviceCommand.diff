@@ -1,0 +1,51 @@
+diff --git a/NetworkDeviceTracker/Commands/AddDeviceCommand.cs b/NetworkDeviceTracker/Commands/AddDeviceCommand.cs
+index 2c7af7f..054d0cc 100644
+--- a/NetworkDeviceTracker/Commands/AddDeviceCommand.cs
++++ b/NetworkDeviceTracker/Commands/AddDeviceCommand.cs
+@@ -11,6 +11,8 @@ namespace NetworkDeviceTracker.Commands;
+ /// </summary>
+ public sealed class AddDeviceCommand : MenuCommand
+ {
++    private const string CancelledMessage = "Adding the device was cancelled. Nothing was saved.";
++
+     /// <summary>Creates the command.</summary>
+     public AddDeviceCommand(DeviceManager manager, ConsoleUI ui)
+         : base(manager, ui)
+@@ -24,22 +26,24 @@ public sealed class AddDeviceCommand : MenuCommand
+     public override void Execute()
+     {
+         Ui.WriteHeading(Title);
+-        WarnAboutSkippedRecords();
+ 
++        // Generating the ID is the first read of devices.txt, so the warning about unreadable lines
++        // must come after it (see BUG-03 in the development log).
+         string id = Manager.GenerateNewDeviceId();
++        WarnAboutSkippedRecords();
+         Ui.WriteLine($"New device ID: {id}");
+ 
+         string? name = PromptForName();
+         if (name is null)
+         {
+-            Ui.WriteWarning("Adding the device was cancelled. Nothing was saved.");
++            Ui.WriteWarning(CancelledMessage);
+             return;
+         }
+ 
+         Ipv4Address? address = PromptForIpAddress();
+         if (address is null)
+         {
+-            Ui.WriteWarning("Adding the device was cancelled. Nothing was saved.");
++            Ui.WriteWarning(CancelledMessage);
+             return;
+         }
+ 
+@@ -95,8 +99,7 @@ public sealed class AddDeviceCommand : MenuCommand
+ 
+             if (Manager.IsIpAddressInUse(address, out Device? owner) && owner is not null)
+             {
+-                Ui.WriteError($"The IP address {address} is already used by device {owner.Id} ({owner.Name}). " +
+-                    "Please enter a different address.");
++                Ui.WriteError(DeviceManager.DescribeIpConflict(address, owner) + " Please enter a different address.");
+                 continue;
+             }
+ 

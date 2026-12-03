@@ -1,0 +1,5 @@
+# ID|Name|IPAddress|Status  (one device per line)
+11111111|Gateway-01|10.0.0.1|maintenance
+22222222|Switch-02|10.0.0.2|offline
+33333333|Printer-03|10.0.0.3|maintenance
+43681254|Router-99|10.0.0.99|online

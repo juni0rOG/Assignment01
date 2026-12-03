@@ -1,0 +1,42 @@
+﻿Test        : ST-05 - Add: duplicate IP is rejected naming the owner, then the user cancels at the IP prompt
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_171242\ST-05\data"
+Exit code   : 0
+Duration    : 101 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_171242\ST-05\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 1
+
+ADD A NEW DEVICE
+====================
+New device ID: 90921766
+Enter the device name, e.g. Router-01 (leave blank to cancel): PC-03
+Enter the IP address, e.g. 192.168.1.10 (leave blank to cancel): 10.0.0.1
+[X] The IP address 10.0.0.1 is already used by device 11111111 (Gateway-01). Please enter a different address.
+Enter the IP address, e.g. 192.168.1.10 (leave blank to cancel): 
+[!] Adding the device was cancelled. Nothing was saved.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

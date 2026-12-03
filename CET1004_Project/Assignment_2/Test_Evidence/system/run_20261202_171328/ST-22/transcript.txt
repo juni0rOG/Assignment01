@@ -1,0 +1,7 @@
+﻿Test        : ST-22 - Start-up with --data-dir but no folder: a clear error and exit code 1
+Arguments   : --data-dir
+Exit code   : 1
+Duration    : 102 ms
+----------------------------------------------------------------------
+[X] The application could not start: --data-dir must be followed by a folder path.
+

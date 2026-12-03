@@ -1,0 +1,55 @@
+diff --git a/NetworkDeviceTracker/Persistence/TextFileDeviceRepository.cs b/NetworkDeviceTracker/Persistence/TextFileDeviceRepository.cs
+index 10a85ab..16366c8 100644
+--- a/NetworkDeviceTracker/Persistence/TextFileDeviceRepository.cs
++++ b/NetworkDeviceTracker/Persistence/TextFileDeviceRepository.cs
+@@ -134,18 +134,20 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
+ 
+             File.WriteAllLines(tempPath, lines);
+ 
+-            if (_skippedLines.Count > 0)
+-            {
+-                File.AppendAllLines(RejectedLinesPath, _skippedLines);
+-                _skippedLines.Clear();
+-            }
+-
+             if (File.Exists(_filePath))
+             {
+-                File.Copy(_filePath, BackupPath, overwrite: true);
++                CopyToBackup();
+             }
+ 
+             File.Move(tempPath, _filePath, overwrite: true);
++
++            // Only after devices.txt has been replaced successfully are the unreadable lines moved
++            // to the rejected file; if the save fails they stay in devices.txt and in the pending list.
++            if (_skippedLines.Count > 0)
++            {
++                File.AppendAllLines(RejectedLinesPath, _skippedLines);
++                _skippedLines.Clear();
++            }
+         }
+         catch (IOException ex)
+         {
+@@ -161,6 +163,22 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
+         }
+     }
+ 
++    /// <summary>
++    /// Copies the current devices file to devices.bak. File.Copy also copies file attributes, so
++    /// the backup is explicitly made writable before and after copying; otherwise a read-only
++    /// devices.txt would leave a read-only backup that blocks every later save.
++    /// </summary>
++    private void CopyToBackup()
++    {
++        if (File.Exists(BackupPath))
++        {
++            File.SetAttributes(BackupPath, FileAttributes.Normal);
++        }
++
++        File.Copy(_filePath, BackupPath, overwrite: true);
++        File.SetAttributes(BackupPath, FileAttributes.Normal);
++    }
++
+     private static string DescribeSkippedLine(int index, string line, string reason)
+     {
+         string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);

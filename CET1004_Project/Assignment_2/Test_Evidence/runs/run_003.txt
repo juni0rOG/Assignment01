@@ -1,0 +1,204 @@
+﻿Test cycle : 3
+Timestamp  : 2026-12-02 16:39:22
+Commit     : 2e233f7
+SDK        : 8.0.428
+Note       : Cycle: new repository error-recovery tests IT-REP-13/14 against unchanged SaveAll
+Exit code  : 1
+----------------------------------------------------------------------
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  NetworkDeviceTracker -> D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker\bin\Debug\net8.0\NetworkDeviceTracker.dll
+  NetworkDeviceTracker.Tests -> D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll
+Test run for D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.14]   Discovering: NetworkDeviceTracker.Tests
+[xUnit.net 00:00:00.25]   Discovered:  NetworkDeviceTracker.Tests
+[xUnit.net 00:00:00.26]   Starting:    NetworkDeviceTracker.Tests
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678|Router|10.0.0.1|online|extra") [5 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "192.168.1.1.1") [5 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "") [5 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_SurroundingSpaces_AreIgnoredForLength [5 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "1.2.3.4.") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "on line") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "10") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "7") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: ".1.2.3") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "online, offline") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "192.168.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: null) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678|Router|10.0.0|online") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678||10.0.0.1|online") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "1..2.3") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678|Router|10.0.0.1|broken") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "1234|Router|10.0.0.1|online") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678|Router|10.0.0.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_AddressAbove128_SortsAfterLowerAddress [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "abc") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "192.168.a.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "1.2.3.┘ñ") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "192.168. 1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "192.168.+1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "192,168,1,1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "256.1.1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "999.1.1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "1.1.1.1000") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "-1.1.1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "1.1.1.256") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Offline, text: "offline") [4 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "1234567A", expected: False) [4 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Maintenance, text: "maintenance") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Online, text: "online") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "┘í┘ó┘ú┘ñ┘Ñ┘ª┘º┘¿", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "99999999", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "1234 678", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "123456789", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "12345678", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: null, expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "1234567", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "10000000", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Router-01", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "0.0.0.0", expected: 0) [3 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "   ", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "255.255.255.255", expected: 4294967295) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "R", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "0.0.0.1", expected: 1) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "192.168.1.10", expected: 3232235786) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Router#1", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "0.0.1.0", expected: 256) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "ABCDEFGHIJABCDEFGHIJABCDEFGHIJ", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "ABCDEFGHIJABCDEFGHIJABCDEFGHIJK", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Router|01", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Core_Switch.2 Floor", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_RoundTrip_ReturnsEquivalentDevice [5 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: null, expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Caf├⌐", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: "   ") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.ToFileRecord_UsesPipeSeparatedFormat [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: null) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: "") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "4", expectedOk: False, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.ChangeStatus_SameStatus_ReturnsFalse [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "2", expectedOk: True, expectedStatus: Offline) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "1", expectedOk: True, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "online", expectedOk: False, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "0", expectedOk: False, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "", expectedOk: False, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: " 3 ", expectedOk: True, expectedStatus: Maintenance) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.ChangeStatus_DifferentStatus_UpdatesAndReturnsTrue [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: "123456789") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: "") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: "1234567A") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: "1234567") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_ValidValues_DefaultsStatusToOnline [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidName_Throws(badName: "") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "-1", expectedOk: False, expectedChoice: 0) [2 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidName_Throws(badName: "Bad|Name") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_StatusInAnyCase_IsAccepted [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: null, expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "abc", expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "99999999999", expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "6", expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: " 3 ", expectedOk: True, expectedChoice: 3) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "5", expectedOk: True, expectedChoice: 5) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "", expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "0", expectedOk: True, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.Equals_SameAddressDifferentWhitespace_AreEqual [5 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: "10.0.0.1", expected: "10.0.0.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: "  172.16.5.4  ", expected: "172.16.5.4") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: "192.168.1.10", expected: "192.168.1.10") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: "1.2.3.00") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: "010.0.0.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: "192.168.01.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: "255.255.255.255") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: "0.255.0.255") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: "0.0.0.0") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.Summary_NoDevices_AllCountsAndPercentagesAreZero [10 ms]
+[xUnit.net 00:00:00.50]       Assert.Null() Failure: Value is not null
+[xUnit.net 00:00:00.50]     NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain [FAIL]
+[xUnit.net 00:00:00.50]       Expected: null
+[xUnit.net 00:00:00.50]       Actual:   NetworkDeviceTracker.Persistence.DataStoreException: Could not save the devices file 'C:\Users\junio\AppData\Local\Temp\NetworkDeviceTracker.Tests\693936a7fbcd4ffbb396edd6d7262969\devices.txt' - it may be read-only or in use.
+[xUnit.net 00:00:00.50]        ---> System.UnauthorizedAccessException: Access to the path 'C:\Users\junio\AppData\Local\Temp\NetworkDeviceTracker.Tests\693936a7fbcd4ffbb396edd6d7262969\devices.bak' is denied.
+[xUnit.net 00:00:00.50]          at System.IO.FileSystem.CopyFile(String sourceFullPath, String destFullPath, Boolean overwrite)
+[xUnit.net 00:00:00.50]          at NetworkDeviceTracker.Persistence.TextFileDeviceRepository.SaveAll(IEnumerable`1 devices) in D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker\Persistence\TextFileDeviceRepository.cs:line 145
+[xUnit.net 00:00:00.50]          --- End of inner exception stack trace ---
+[xUnit.net 00:00:00.50]          at NetworkDeviceTracker.Persistence.TextFileDeviceRepository.SaveAll(IEnumerable`1 devices) in D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker\Persistence\TextFileDeviceRepository.cs:line 156
+[xUnit.net 00:00:00.50]          at NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.<>c__DisplayClass18_0.<SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain>b__1() in D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\Integration\TextFileDeviceRepositoryTests.cs:line 234
+[xUnit.net 00:00:00.50]          at Xunit.Record.Exception(Action testCode) in /_/src/xunit.core/Record.cs:line 25
+[xUnit.net 00:00:00.50]       Stack Trace:
+[xUnit.net 00:00:00.50]         D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\Integration\TextFileDeviceRepositoryTests.cs(237,0): at NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain()
+[xUnit.net 00:00:00.50]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:00:00.50]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.50]       Output:
+[xUnit.net 00:00:00.50]         Retry error: Could not save the devices file 'C:\Users\junio\AppData\Local\Temp\NetworkDeviceTracker.Tests\693936a7fbcd4ffbb396edd6d7262969\devices.txt' - it may be read-only or in use.
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.ToDisplayText_OneOfEach_ShowsOneDecimalPlaceInvariantCulture [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.Summary_MixedDevices_CalculatesCountsAndPercentages [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.ActivityLogTests.Record_WritesTimestampedLineInExpectedFormat [158 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.ActivityLogTests.ReadRecent_NoLogFile_ReturnsEmptyList [5 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.ActivityLogTests.Record_LogFileReadOnly_ReturnsFalseInsteadOfThrowing [4 ms]
+  Failed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain [173 ms]
+  Error Message:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   NetworkDeviceTracker.Persistence.DataStoreException: Could not save the devices file 'C:\Users\junio\AppData\Local\Temp\NetworkDeviceTracker.Tests\693936a7fbcd4ffbb396edd6d7262969\devices.txt' - it may be read-only or in use.
+ ---> System.UnauthorizedAccessException: Access to the path 'C:\Users\junio\AppData\Local\Temp\NetworkDeviceTracker.Tests\693936a7fbcd4ffbb396edd6d7262969\devices.bak' is denied.
+   at System.IO.FileSystem.CopyFile(String sourceFullPath, String destFullPath, Boolean overwrite)
+   at NetworkDeviceTracker.Persistence.TextFileDeviceRepository.SaveAll(IEnumerable`1 devices) in D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker\Persistence\TextFileDeviceRepository.cs:line 145
+   --- End of inner exception stack trace ---
+   at NetworkDeviceTracker.Persistence.TextFileDeviceRepository.SaveAll(IEnumerable`1 devices) in D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker\Persistence\TextFileDeviceRepository.cs:line 156
+   at NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.<>c__DisplayClass18_0.<SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain>b__1() in D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\Integration\TextFileDeviceRepositoryTests.cs:line 234
+   at Xunit.Record.Exception(Action testCode) in /_/src/xunit.core/Record.cs:line 25
+  Stack Trace:
+     at NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain() in D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\Integration\TextFileDeviceRepositoryTests.cs:line 237
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Standard Output Messages:
+ Retry error: Could not save the devices file 'C:\Users\junio\AppData\Local\Temp\NetworkDeviceTracker.Tests\693936a7fbcd4ffbb396edd6d7262969\devices.txt' - it may be read-only or in use.
+
+
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_Succeeds_LeavesNoTemporaryFile [5 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.LoadAll_DuplicateIdOrIpInFile_KeepsFirstAndSkipsDuplicates [23 ms]
+[xUnit.net 00:00:00.60]     NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_FailsWhileBadLinesPending_DoesNotWriteRejectedFile [FAIL]
+[xUnit.net 00:00:00.60]       Assert.False() Failure
+[xUnit.net 00:00:00.60]       Expected: False
+[xUnit.net 00:00:00.60]       Actual:   True
+[xUnit.net 00:00:00.60]       Stack Trace:
+[xUnit.net 00:00:00.60]         D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\Integration\TextFileDeviceRepositoryTests.cs(258,0): at NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_FailsWhileBadLinesPending_DoesNotWriteRejectedFile()
+[xUnit.net 00:00:00.60]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:00:00.60]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed NetworkDeviceTracker.Tests.Integration.ActivityLogTests.ReadRecent_ReturnsLastEntriesOldestFirst [33 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.LoadAll_BlankLinesAndCommentLines_AreIgnoredNotCountedAsErrors [6 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_ThenLoadAllWithNewInstance_ReturnsSameDevices [5 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.LoadAll_FileStartingWithUtf8Bom_ReadsFirstRecord [4 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.LoadAll_MalformedLines_AreSkippedAndCounted [5 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.ActivityLogTests.Record_CalledTwice_AppendsRatherThanOverwrites [29 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_AfterLoadingBadLines_MovesThemToRejectedFile [33 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_ReadOnlyFile_ThrowsDataStoreExceptionAndLeavesFileUnchanged [8 ms]
+  Failed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_FailsWhileBadLinesPending_DoesNotWriteRejectedFile [10 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_FailsWhileBadLinesPending_DoesNotWriteRejectedFile() in D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\Integration\TextFileDeviceRepositoryTests.cs:line 258
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.64]   Finished:    NetworkDeviceTracker.Tests
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_WritesHeaderThenOneLinePerDevice [4 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.LoadAll_FileMissing_ReturnsEmptyListWithoutCreatingFile [1 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_ExistingFile_KeepsPreviousVersionAsBackup [19 ms]
+  Passed NetworkDeviceTracker.Tests.Integration.TextFileDeviceRepositoryTests.SaveAll_FolderMissing_CreatesFolderAndFile [5 ms]
+Results File: d:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\runs\run_003.trx
+
+Test Run Failed.
+Total tests: 124
+     Passed: 122
+     Failed: 2
+ Total time: 1.4980 Seconds

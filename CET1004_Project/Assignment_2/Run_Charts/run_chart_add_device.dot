@@ -1,0 +1,47 @@
+digraph Add {
+  label=<<B>Run chart: 1 Add a new device (9 paths)</B>>;
+
+  graph [fontname="Arial", fontsize=17, nodesep=0.2, ranksep=0.22, pad=0.15, labelloc=t];
+  node  [fontname="Arial", fontsize=16, style="filled", fillcolor="#FFFFFF", color="#1F3A5F", penwidth=1.2, margin="0.10,0.05"];
+  edge  [fontname="Arial", fontsize=14, color="#333333", arrowsize=0.7];
+  s [shape=oval, fillcolor="#D9E2F3", label="Option 1"];
+  gen [shape=box, label="Generate unique ID;\nwarn about damaged lines"];
+  nb [shape=diamond, fillcolor="#FFF2CC", label="Name\nblank?", margin="0.03,0.02"];
+  nv [shape=diamond, fillcolor="#FFF2CC", label="Name\nvalid?", margin="0.03,0.02"];
+  ib [shape=diamond, fillcolor="#FFF2CC", label="IP\nblank?", margin="0.03,0.02"];
+  iv [shape=diamond, fillcolor="#FFF2CC", label="IP format\nvalid?", margin="0.03,0.02"];
+  iu [shape=diamond, fillcolor="#FFF2CC", label="IP already\nused?", margin="0.03,0.02"];
+  rc [shape=diamond, fillcolor="#FFF2CC", label="Manager\nre-checks\npass?", margin="0.03,0.02"];
+  sv [shape=diamond, fillcolor="#FFF2CC", label="Save\nsucceeds?", margin="0.03,0.02"];
+  lg [shape=diamond, fillcolor="#FFF2CC", label="Log entry\nwritten?", margin="0.03,0.02"];
+  P_ADD_1 [shape=box, style="rounded,filled", fillcolor="#E2EFDA", label=<<B>P-ADD-1</B><BR/>Valid name and unused IP: saved as online, logged, confirmation<BR/><FONT POINT-SIZE='13'>Tests: ST-01, ST-21, ST-23, UT-MGR-02, IT-MGR-01, IT-MGR-04</FONT>>];
+  P_ADD_2 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-ADD-2</B><BR/>Invalid name: error, asked again<BR/><FONT POINT-SIZE='13'>Tests: ST-03, UT-VAL-02, UT-MGR-05</FONT>>];
+  P_ADD_3 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-ADD-3</B><BR/>Invalid IP format: error, asked again<BR/><FONT POINT-SIZE='13'>Tests: ST-04, UT-IP-03..07, UT-MGR-05</FONT>>];
+  P_ADD_4 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-ADD-4</B><BR/>IP already used: error naming the device, asked again<BR/><FONT POINT-SIZE='13'>Tests: ST-05, UT-MGR-03, UT-MGR-04, IT-MGR-06</FONT>>];
+  P_ADD_5 [shape=box, style="rounded,filled", fillcolor="#EDEDED", label=<<B>P-ADD-5</B><BR/>Blank name: cancelled, nothing saved<BR/><FONT POINT-SIZE='13'>Tests: ST-06</FONT>>];
+  P_ADD_6 [shape=box, style="rounded,filled", fillcolor="#EDEDED", label=<<B>P-ADD-6</B><BR/>Blank IP: cancelled, nothing saved<BR/><FONT POINT-SIZE='13'>Tests: ST-05</FONT>>];
+  P_ADD_7 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-ADD-7</B><BR/>Save fails (read-only devices.txt): error, nothing saved<BR/><FONT POINT-SIZE='13'>Tests: ST-26, IT-REP-09</FONT>>];
+  P_ADD_8 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-ADD-8</B><BR/>DeviceManager re-check rejects (file changed by another program): error, nothing saved<BR/><FONT POINT-SIZE='13'>Tests: UT-MGR-03, UT-MGR-06 (manager level only)</FONT>>];
+  P_ADD_9 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-ADD-9</B><BR/>Saved, but the activity log cannot be written: confirmation + warning<BR/><FONT POINT-SIZE='13'>Tests: ST-27, IT-MGR-07</FONT>>];
+
+  s -> gen -> nb;
+  nb -> P_ADD_5 [label=" yes"];
+  nb -> nv [label=" no"];
+  nv -> P_ADD_2 [label=" no"];
+  P_ADD_2 -> nb [style=dashed, label=" ask again", constraint=false];
+  nv -> ib [label=" yes"];
+  ib -> P_ADD_6 [label=" yes"];
+  ib -> iv [label=" no"];
+  iv -> P_ADD_3 [label=" no"];
+  P_ADD_3 -> ib [style=dashed, label=" ask again", constraint=false];
+  iv -> iu [label=" yes"];
+  iu -> P_ADD_4 [label=" yes"];
+  P_ADD_4 -> ib [style=dashed, label=" ask again", constraint=false];
+  iu -> rc [label=" no"];
+  rc -> P_ADD_8 [label=" no"];
+  rc -> sv [label=" yes"];
+  sv -> P_ADD_7 [label=" no"];
+  sv -> lg [label=" yes"];
+  lg -> P_ADD_9 [label=" no"];
+  lg -> P_ADD_1 [label=" yes"];
+}

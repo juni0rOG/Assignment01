@@ -1,0 +1,83 @@
+﻿Test        : ST-21 - Boundary values accepted: 30-character name, 255.255.255.255 and 0.0.0.0; view sorts numerically by IP
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164831\ST-21\data"
+Exit code   : 0
+Duration    : 197 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164831\ST-21\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 1
+
+ADD A NEW DEVICE
+====================
+New device ID: 67971991
+Enter the device name, e.g. Router-01 (leave blank to cancel): ABCDEFGHIJABCDEFGHIJABCDEFGHIJ
+Enter the IP address, e.g. 192.168.1.10 (leave blank to cancel): 255.255.255.255
+[OK] Device 67971991 'ABCDEFGHIJABCDEFGHIJABCDEFGHIJ' (255.255.255.255) was added with status online.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 1
+
+ADD A NEW DEVICE
+====================
+New device ID: 80022869
+Enter the device name, e.g. Router-01 (leave blank to cancel): Zero-Host
+Enter the IP address, e.g. 192.168.1.10 (leave blank to cancel): 0.0.0.0
+[OK] Device 80022869 'Zero-Host' (0.0.0.0) was added with status online.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 3
+
+VIEW ALL DEVICES
+====================
+ID        Name                            IP Address       Status     
+----------------------------------------------------------------------
+80022869  Zero-Host                       0.0.0.0          online
+11111111  Gateway-01                      10.0.0.1         online
+22222222  Switch-02                       10.0.0.2         offline
+33333333  Printer-03                      10.0.0.3         maintenance
+67971991  ABCDEFGHIJABCDEFGHIJABCDEFGHIJ  255.255.255.255  online
+----------------------------------------------------------------------
+Total: 5 | online: 3 (60.0%) | offline: 1 (20.0%) | maintenance: 1 (20.0%)
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

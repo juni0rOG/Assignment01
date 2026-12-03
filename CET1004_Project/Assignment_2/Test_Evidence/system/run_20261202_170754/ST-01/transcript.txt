@@ -1,0 +1,83 @@
+﻿Test        : ST-01 - Brief narrative: add a device, update a device's status, view all, quit
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_170754\ST-01\data"
+Exit code   : 0
+Duration    : 256 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_170754\ST-01\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 1
+
+ADD A NEW DEVICE
+====================
+New device ID: 71861833
+Enter the device name, e.g. Router-01 (leave blank to cancel): Router-99
+Enter the IP address, e.g. 192.168.1.10 (leave blank to cancel): 10.0.0.99
+[OK] Device 71861833 'Router-99' (10.0.0.99) was added with status online.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 2
+
+UPDATE A DEVICE'S STATUS
+========================
+Enter the 8-digit device ID: 11111111
+Device found: 11111111 Gateway-01 (10.0.0.1) - online
+New status:  1 = online   2 = offline   3 = maintenance
+Enter 1, 2 or 3 (leave blank to cancel): 3
+[OK] Device 11111111 (Gateway-01) status changed: online -> maintenance.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 3
+
+VIEW ALL DEVICES
+====================
+ID        Name                            IP Address       Status     
+----------------------------------------------------------------------
+11111111  Gateway-01                      10.0.0.1         maintenance
+22222222  Switch-02                       10.0.0.2         offline
+33333333  Printer-03                      10.0.0.3         maintenance
+71861833  Router-99                       10.0.0.99        online
+----------------------------------------------------------------------
+Total: 4 | online: 1 (25.0%) | offline: 1 (25.0%) | maintenance: 2 (50.0%)
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

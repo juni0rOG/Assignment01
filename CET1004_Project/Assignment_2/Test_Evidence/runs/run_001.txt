@@ -1,0 +1,133 @@
+﻿Test cycle : 1
+Timestamp  : 2026-12-02 16:36:12
+Commit     : 1ecacad
+SDK        : 8.0.428
+Note       : Cycle: first run of models + validation unit tests
+Exit code  : 0
+----------------------------------------------------------------------
+  Determining projects to restore...
+  Restored D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker\NetworkDeviceTracker.csproj (in 275 ms).
+  Restored D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\NetworkDeviceTracker.Tests.csproj (in 7.36 sec).
+  NetworkDeviceTracker -> D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker\bin\Debug\net8.0\NetworkDeviceTracker.dll
+  NetworkDeviceTracker.Tests -> D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll
+Test run for D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker.Tests\bin\Debug\net8.0\NetworkDeviceTracker.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:01.33]   Discovering: NetworkDeviceTracker.Tests
+[xUnit.net 00:00:01.63]   Discovered:  NetworkDeviceTracker.Tests
+[xUnit.net 00:00:01.64]   Starting:    NetworkDeviceTracker.Tests
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "192.168.1.1.1") [406 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "") [406 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678|Router|10.0.0.1|online|extra") [406 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_SurroundingSpaces_AreIgnoredForLength [406 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "on line") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "1.2.3.4.") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "7") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "10") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "online, offline") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: ".1.2.3") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: null) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "192.168.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.TryParseStoredText_UnknownText_ReturnsFalse(text: "1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678|Router|10.0.0|online") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678||10.0.0.1|online") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_WrongNumberOfParts_IsRejected(input: "1..2.3") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678|Router|10.0.0.1|broken") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "1234|Router|10.0.0.1|online") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_MalformedLine_ReturnsFalse(line: "12345678|Router|10.0.0.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_AddressAbove128_SortsAfterLowerAddress [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "abc") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "192.168.a.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "1.2.3.┘ñ") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "192.168. 1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "192.168.+1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_NonDigitCharacters_AreRejected(input: "192,168,1,1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "256.1.1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "999.1.1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "1.1.1.1000") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "-1.1.1.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetOutOfRange_IsRejected(input: "1.1.1.256") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "1234567A", expected: False) [4 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "┘í┘ó┘ú┘ñ┘Ñ┘ª┘º┘¿", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "99999999", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "1234 678", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "123456789", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "12345678", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: null, expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Offline, text: "offline") [4 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "1234567", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceId_ChecksExactlyEightAsciiDigits(id: "10000000", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Router-01", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Maintenance, text: "maintenance") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.StatusText_RoundTrips(status: Online, text: "online") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "0.0.0.0", expected: 0) [3 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "255.255.255.255", expected: 4294967295) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "0.0.0.1", expected: 1) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "192.168.1.10", expected: 3232235786) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.ToUInt32_CalculatesNumericValue(input: "0.0.1.0", expected: 256) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: "   ") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: null) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_EmptyInput_IsRejected(input: "") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "   ", expected: False) [3 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_RoundTrip_ReturnsEquivalentDevice [8 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "R", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Router#1", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "ABCDEFGHIJABCDEFGHIJABCDEFGHIJ", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "ABCDEFGHIJABCDEFGHIJABCDEFGHIJK", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.ToFileRecord_UsesPipeSeparatedFormat [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Router|01", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Core_Switch.2 Floor", expected: True) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: null, expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.IsValidDeviceName_EnforcesLengthAndCharacters(name: "Caf├⌐", expected: False) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.ChangeStatus_SameStatus_ReturnsFalse [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "4", expectedOk: False, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.ChangeStatus_DifferentStatus_UpdatesAndReturnsTrue [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "2", expectedOk: True, expectedStatus: Offline) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "1", expectedOk: True, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "online", expectedOk: False, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "0", expectedOk: False, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: "", expectedOk: False, expectedStatus: Online) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseStatusChoice_AcceptsOneToThree(input: " 3 ", expectedOk: True, expectedStatus: Maintenance) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: "123456789") [1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: "") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: "1234567A") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidId_Throws(badId: "1234567") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "-1", expectedOk: False, expectedChoice: 0) [1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_ValidValues_DefaultsStatusToOnline [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: null, expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "abc", expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidName_Throws(badName: "") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "99999999999", expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "6", expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: " 3 ", expectedOk: True, expectedChoice: 3) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "5", expectedOk: True, expectedChoice: 5) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "", expectedOk: False, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.Constructor_InvalidName_Throws(badName: "Bad|Name") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.InputValidatorTests.TryParseMenuChoice_AcceptsOnlyNumbersInRange(input: "0", expectedOk: True, expectedChoice: 0) [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.DeviceTests.TryParseRecord_StatusInAnyCase_IsAccepted [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.Equals_SameAddressDifferentWhitespace_AreEqual [5 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: "10.0.0.1", expected: "10.0.0.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: "  172.16.5.4  ", expected: "172.16.5.4") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_ValidAddress_ReturnsTrueAndNormalisedText(input: "192.168.1.10", expected: "192.168.1.10") [< 1 ms]
+[xUnit.net 00:00:02.17]   Finished:    NetworkDeviceTracker.Tests
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: "1.2.3.00") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: "010.0.0.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_LeadingZeros_AreRejected(input: "192.168.01.1") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: "255.255.255.255") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: "0.255.0.255") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.Ipv4AddressTests.TryParse_OctetBoundaryValues_AreAccepted(input: "0.0.0.0") [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.Summary_NoDevices_AllCountsAndPercentagesAreZero [11 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.ToDisplayText_OneOfEach_ShowsOneDecimalPlaceInvariantCulture [< 1 ms]
+  Passed NetworkDeviceTracker.Tests.Unit.StatusSummaryTests.Summary_MixedDevices_CalculatesCountsAndPercentages [< 1 ms]
+Results File: d:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\runs\run_001.trx
+
+Test Run Successful.
+Total tests: 105
+     Passed: 105
+ Total time: 6.8097 Seconds

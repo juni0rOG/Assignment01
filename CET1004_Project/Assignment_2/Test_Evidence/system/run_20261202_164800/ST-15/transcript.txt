@@ -1,0 +1,86 @@
+﻿Test        : ST-15 - Menu: out-of-range, negative, text, blank and decimal choices are rejected
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-15\data"
+Exit code   : 0
+Duration    : 111 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-15\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 6
+[X] '6' is not a valid option. Please enter a number from 0 to 5.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): -1
+[X] '-1' is not a valid option. Please enter a number from 0 to 5.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): abc
+[X] 'abc' is not a valid option. Please enter a number from 0 to 5.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 
+[X] '' is not a valid option. Please enter a number from 0 to 5.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 1.5
+[X] '1.5' is not a valid option. Please enter a number from 0 to 5.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

@@ -1,0 +1,4 @@
+# ID|Name|IPAddress|Status  (one device per line)
+11111111|Gateway-01|10.0.0.1|online
+22222222|Switch-02|10.0.0.2|offline
+68375293|PC-05|10.0.0.60|online

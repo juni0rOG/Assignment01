@@ -1,0 +1,2071 @@
+[
+  {
+    "name": "AddDeviceCommand",
+    "fullName": "NetworkDeviceTracker.Commands.AddDeviceCommand",
+    "namespace": "NetworkDeviceTracker.Commands",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": "MenuCommand",
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "CancelledMessage",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "Adding the device was cancelled. Nothing was saved."
+      }
+    ],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Title",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": true
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "AddDeviceCommand",
+        "parameters": [
+          "manager: DeviceManager",
+          "ui: ConsoleUI"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Execute",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "PromptForName",
+        "parameters": [],
+        "returnType": "string?",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "PromptForIpAddress",
+        "parameters": [],
+        "returnType": "Ipv4Address?",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "MenuCommand",
+    "fullName": "NetworkDeviceTracker.Commands.MenuCommand",
+    "namespace": "NetworkDeviceTracker.Commands",
+    "kind": "abstract class",
+    "isSealed": false,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Title",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": true,
+        "isOverride": false
+      },
+      {
+        "visibility": "#",
+        "name": "Manager",
+        "type": "DeviceManager",
+        "getter": "#",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      },
+      {
+        "visibility": "#",
+        "name": "Ui",
+        "type": "ConsoleUI",
+        "getter": "#",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "#",
+        "name": "MenuCommand",
+        "parameters": [
+          "manager: DeviceManager",
+          "ui: ConsoleUI"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Execute",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": true,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "#",
+        "name": "WarnAboutSkippedRecords",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "SearchDevicesCommand",
+    "fullName": "NetworkDeviceTracker.Commands.SearchDevicesCommand",
+    "namespace": "NetworkDeviceTracker.Commands",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": "MenuCommand",
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Title",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": true
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "SearchDevicesCommand",
+        "parameters": [
+          "manager: DeviceManager",
+          "ui: ConsoleUI"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Execute",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "UpdateStatusCommand",
+    "fullName": "NetworkDeviceTracker.Commands.UpdateStatusCommand",
+    "namespace": "NetworkDeviceTracker.Commands",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": "MenuCommand",
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "CancelledMessage",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "The update was cancelled. Nothing was changed."
+      }
+    ],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Title",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": true
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "UpdateStatusCommand",
+        "parameters": [
+          "manager: DeviceManager",
+          "ui: ConsoleUI"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Execute",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "PromptForStatus",
+        "parameters": [],
+        "returnType": "DeviceStatus?",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "ViewActivityLogCommand",
+    "fullName": "NetworkDeviceTracker.Commands.ViewActivityLogCommand",
+    "namespace": "NetworkDeviceTracker.Commands",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": "MenuCommand",
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "\u002B",
+        "name": "EntriesToShow",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "15"
+      }
+    ],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Title",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": true
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "ViewActivityLogCommand",
+        "parameters": [
+          "manager: DeviceManager",
+          "ui: ConsoleUI"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Execute",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "ViewDevicesCommand",
+    "fullName": "NetworkDeviceTracker.Commands.ViewDevicesCommand",
+    "namespace": "NetworkDeviceTracker.Commands",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": "MenuCommand",
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Title",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": true
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "ViewDevicesCommand",
+        "parameters": [
+          "manager: DeviceManager",
+          "ui: ConsoleUI"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Execute",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "Device",
+    "fullName": "NetworkDeviceTracker.Models.Device",
+    "namespace": "NetworkDeviceTracker.Models",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "\u002B",
+        "name": "FieldSeparator",
+        "type": "char",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "|"
+      },
+      {
+        "visibility": "-",
+        "name": "FieldCount",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "4"
+      }
+    ],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Id",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Name",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "IpAddress",
+        "type": "Ipv4Address",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Status",
+        "type": "DeviceStatus",
+        "getter": "\u002B",
+        "setter": "-",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "Device",
+        "parameters": [
+          "id: string",
+          "name: string",
+          "ipAddress: Ipv4Address",
+          "status: DeviceStatus = DeviceStatus.Online"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ChangeStatus",
+        "parameters": [
+          "newStatus: DeviceStatus"
+        ],
+        "returnType": "bool",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ToFileRecord",
+        "parameters": [],
+        "returnType": "string",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "TryParseRecord",
+        "parameters": [
+          "line: string?",
+          "out device: Device?"
+        ],
+        "returnType": "bool",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ToString",
+        "parameters": [],
+        "returnType": "string",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "DeviceStatus",
+    "fullName": "NetworkDeviceTracker.Models.DeviceStatus",
+    "namespace": "NetworkDeviceTracker.Models",
+    "kind": "enum",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [
+      "Online",
+      "Offline",
+      "Maintenance"
+    ],
+    "fields": [],
+    "properties": [],
+    "methods": []
+  },
+  {
+    "name": "DeviceStatusExtensions",
+    "fullName": "NetworkDeviceTracker.Models.DeviceStatusExtensions",
+    "namespace": "NetworkDeviceTracker.Models",
+    "kind": "static class",
+    "isSealed": false,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "ToDisplayText",
+        "parameters": [
+          "status: DeviceStatus"
+        ],
+        "returnType": "string",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "TryParseStoredText",
+        "parameters": [
+          "text: string?",
+          "out status: DeviceStatus"
+        ],
+        "returnType": "bool",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "Ipv4Address",
+    "fullName": "NetworkDeviceTracker.Models.Ipv4Address",
+    "namespace": "NetworkDeviceTracker.Models",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "_octets",
+        "type": "byte[]",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "\u002B",
+        "name": "OctetCount",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "4"
+      },
+      {
+        "visibility": "-",
+        "name": "MaxOctetValue",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "255"
+      },
+      {
+        "visibility": "-",
+        "name": "MaxOctetDigits",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "3"
+      }
+    ],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "-",
+        "name": "Ipv4Address",
+        "parameters": [
+          "octets: byte[]"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "TryParse",
+        "parameters": [
+          "text: string?",
+          "out address: Ipv4Address?",
+          "out error: string"
+        ],
+        "returnType": "bool",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ToUInt32",
+        "parameters": [],
+        "returnType": "uint",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ToString",
+        "parameters": [],
+        "returnType": "string",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Equals",
+        "parameters": [
+          "obj: object?"
+        ],
+        "returnType": "bool",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "GetHashCode",
+        "parameters": [],
+        "returnType": "int",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": true,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "ContainsOnlyAsciiDigits",
+        "parameters": [
+          "text: string"
+        ],
+        "returnType": "bool",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "OperationResult",
+    "fullName": "NetworkDeviceTracker.Models.OperationResult",
+    "namespace": "NetworkDeviceTracker.Models",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Success",
+        "type": "bool",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Message",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Device",
+        "type": "Device?",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "-",
+        "name": "OperationResult",
+        "parameters": [
+          "success: bool",
+          "message: string",
+          "device: Device?"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Ok",
+        "parameters": [
+          "message: string",
+          "device: Device? = null"
+        ],
+        "returnType": "OperationResult",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Fail",
+        "parameters": [
+          "message: string",
+          "device: Device? = null"
+        ],
+        "returnType": "OperationResult",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "StatusSummary",
+    "fullName": "NetworkDeviceTracker.Models.StatusSummary",
+    "namespace": "NetworkDeviceTracker.Models",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "_counts",
+        "type": "Dictionary\u003CDeviceStatus, int\u003E",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      }
+    ],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "Total",
+        "type": "int",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "StatusSummary",
+        "parameters": [
+          "devices: IEnumerable\u003CDevice\u003E"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "GetCount",
+        "parameters": [
+          "status: DeviceStatus"
+        ],
+        "returnType": "int",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "GetPercentage",
+        "parameters": [
+          "status: DeviceStatus"
+        ],
+        "returnType": "double",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ToDisplayText",
+        "parameters": [],
+        "returnType": "string",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "ActivityLog",
+    "fullName": "NetworkDeviceTracker.Persistence.ActivityLog",
+    "namespace": "NetworkDeviceTracker.Persistence",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "_filePath",
+        "type": "string",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "\u002B",
+        "name": "TimestampFormat",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "yyyy-MM-dd HH:mm:ss"
+      },
+      {
+        "visibility": "\u002B",
+        "name": "AddAction",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "ADD"
+      },
+      {
+        "visibility": "\u002B",
+        "name": "UpdateAction",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "UPDATE"
+      },
+      {
+        "visibility": "-",
+        "name": "ActionColumnWidth",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "6"
+      }
+    ],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "ActivityLog",
+        "parameters": [
+          "filePath: string"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Record",
+        "parameters": [
+          "action: string",
+          "deviceId: string",
+          "details: string"
+        ],
+        "returnType": "bool",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ReadRecent",
+        "parameters": [
+          "count: int"
+        ],
+        "returnType": "IReadOnlyList\u003Cstring\u003E",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "DataStoreException",
+    "fullName": "NetworkDeviceTracker.Persistence.DataStoreException",
+    "namespace": "NetworkDeviceTracker.Persistence",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": "Exception",
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "DataStoreException",
+        "parameters": [
+          "message: string"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "DataStoreException",
+        "parameters": [
+          "message: string",
+          "innerException: Exception"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      }
+    ]
+  },
+  {
+    "name": "IDeviceRepository",
+    "fullName": "NetworkDeviceTracker.Persistence.IDeviceRepository",
+    "namespace": "NetworkDeviceTracker.Persistence",
+    "kind": "interface",
+    "isSealed": false,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "LastSkippedLineCount",
+        "type": "int",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": true,
+        "isOverride": false
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "LoadAll",
+        "parameters": [],
+        "returnType": "IReadOnlyList\u003CDevice\u003E",
+        "isStatic": false,
+        "isAbstract": true,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "SaveAll",
+        "parameters": [
+          "devices: IEnumerable\u003CDevice\u003E"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": true,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "TextFileDeviceRepository",
+    "fullName": "NetworkDeviceTracker.Persistence.TextFileDeviceRepository",
+    "namespace": "NetworkDeviceTracker.Persistence",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [
+      "IDeviceRepository"
+    ],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "_filePath",
+        "type": "string",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "-",
+        "name": "_skippedLines",
+        "type": "List\u003Cstring\u003E",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "\u002B",
+        "name": "HeaderLine",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "# ID|Name|IPAddress|Status  (one device per line)"
+      }
+    ],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "BackupPath",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "RejectedLinesPath",
+        "type": "string",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "LastSkippedLineCount",
+        "type": "int",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "TextFileDeviceRepository",
+        "parameters": [
+          "filePath: string"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "LoadAll",
+        "parameters": [],
+        "returnType": "IReadOnlyList\u003CDevice\u003E",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "SaveAll",
+        "parameters": [
+          "devices: IEnumerable\u003CDevice\u003E"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "CopyToBackup",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "DescribeSkippedLine",
+        "parameters": [
+          "index: int",
+          "line: string",
+          "reason: string"
+        ],
+        "returnType": "string",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "DeleteQuietly",
+        "parameters": [
+          "path: string"
+        ],
+        "returnType": "void",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "Program",
+    "fullName": "NetworkDeviceTracker.Program",
+    "namespace": "NetworkDeviceTracker",
+    "kind": "static class",
+    "isSealed": false,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "\u002B",
+        "name": "DataFolderName",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "Data"
+      },
+      {
+        "visibility": "\u002B",
+        "name": "DevicesFileName",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "devices.txt"
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ActivityLogFileName",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "activity_log.txt"
+      },
+      {
+        "visibility": "-",
+        "name": "ProjectFileName",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "NetworkDeviceTracker.csproj"
+      },
+      {
+        "visibility": "-",
+        "name": "DataDirectoryOption",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "--data-dir"
+      }
+    ],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "Main",
+        "parameters": [
+          "args: string[]"
+        ],
+        "returnType": "int",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ResolveDataDirectory",
+        "parameters": [
+          "args: string[]"
+        ],
+        "returnType": "string",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "DeviceIdGenerator",
+    "fullName": "NetworkDeviceTracker.Services.DeviceIdGenerator",
+    "namespace": "NetworkDeviceTracker.Services",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "_random",
+        "type": "Random",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "\u002B",
+        "name": "MinimumId",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "10000000"
+      },
+      {
+        "visibility": "\u002B",
+        "name": "MaximumIdExclusive",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "100000000"
+      },
+      {
+        "visibility": "\u002B",
+        "name": "MaxAttempts",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "1000"
+      }
+    ],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "DeviceIdGenerator",
+        "parameters": [
+          "random: Random"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "GenerateUniqueId",
+        "parameters": [
+          "existingIds: ICollection\u003Cstring\u003E"
+        ],
+        "returnType": "string",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "DeviceManager",
+    "fullName": "NetworkDeviceTracker.Services.DeviceManager",
+    "namespace": "NetworkDeviceTracker.Services",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "_repository",
+        "type": "IDeviceRepository",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "-",
+        "name": "_idGenerator",
+        "type": "DeviceIdGenerator",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "-",
+        "name": "_activityLog",
+        "type": "ActivityLog?",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      }
+    ],
+    "properties": [
+      {
+        "visibility": "\u002B",
+        "name": "LastSkippedRecordCount",
+        "type": "int",
+        "getter": "\u002B",
+        "setter": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isOverride": false
+      }
+    ],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "DeviceManager",
+        "parameters": [
+          "repository: IDeviceRepository",
+          "idGenerator: DeviceIdGenerator",
+          "activityLog: ActivityLog? = null"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "DescribeIpConflict",
+        "parameters": [
+          "address: Ipv4Address",
+          "owner: Device"
+        ],
+        "returnType": "string",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "GenerateNewDeviceId",
+        "parameters": [],
+        "returnType": "string",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "IsIpAddressInUse",
+        "parameters": [
+          "address: Ipv4Address",
+          "out owner: Device?"
+        ],
+        "returnType": "bool",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "AddDevice",
+        "parameters": [
+          "id: string",
+          "name: string",
+          "ipText: string"
+        ],
+        "returnType": "OperationResult",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "UpdateDeviceStatus",
+        "parameters": [
+          "id: string",
+          "newStatus: DeviceStatus"
+        ],
+        "returnType": "OperationResult",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "FindById",
+        "parameters": [
+          "id: string"
+        ],
+        "returnType": "Device?",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "GetAllDevices",
+        "parameters": [],
+        "returnType": "IReadOnlyList\u003CDevice\u003E",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "SearchDevices",
+        "parameters": [
+          "searchText: string"
+        ],
+        "returnType": "IReadOnlyList\u003CDevice\u003E",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "GetRecentActivity",
+        "parameters": [
+          "count: int"
+        ],
+        "returnType": "IReadOnlyList\u003Cstring\u003E",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "FindById",
+        "parameters": [
+          "devices: IEnumerable\u003CDevice\u003E",
+          "id: string"
+        ],
+        "returnType": "Device?",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "FindByIpAddress",
+        "parameters": [
+          "devices: IEnumerable\u003CDevice\u003E",
+          "address: Ipv4Address"
+        ],
+        "returnType": "Device?",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "LogChange",
+        "parameters": [
+          "action: string",
+          "deviceId: string",
+          "details: string"
+        ],
+        "returnType": "string",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "ConsoleUI",
+    "fullName": "NetworkDeviceTracker.UI.ConsoleUI",
+    "namespace": "NetworkDeviceTracker.UI",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "IdWidth",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "8"
+      },
+      {
+        "visibility": "-",
+        "name": "NameWidth",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "30"
+      },
+      {
+        "visibility": "-",
+        "name": "IpWidth",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "15"
+      },
+      {
+        "visibility": "-",
+        "name": "StatusWidth",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "11"
+      },
+      {
+        "visibility": "-",
+        "name": "ColumnGap",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "2"
+      },
+      {
+        "visibility": "-",
+        "name": "RuleWidth",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "70"
+      },
+      {
+        "visibility": "-",
+        "name": "MinHeadingUnderline",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "20"
+      }
+    ],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "ConsoleUI",
+        "parameters": [],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "WriteLine",
+        "parameters": [
+          "text: string = \u0022\u0022"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "WriteHeading",
+        "parameters": [
+          "title: string"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "WriteRule",
+        "parameters": [
+          "character: char = \u0027-\u0027"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "WriteSuccess",
+        "parameters": [
+          "message: string"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "WriteWarning",
+        "parameters": [
+          "message: string"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "WriteError",
+        "parameters": [
+          "message: string"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "ReadLine",
+        "parameters": [
+          "prompt: string"
+        ],
+        "returnType": "string",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "WriteDeviceTable",
+        "parameters": [
+          "devices: IReadOnlyList\u003CDevice\u003E"
+        ],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "GetStatusColour",
+        "parameters": [
+          "status: DeviceStatus"
+        ],
+        "returnType": "ConsoleColor",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "WriteInColour",
+        "parameters": [
+          "text: string",
+          "colour: ConsoleColor"
+        ],
+        "returnType": "void",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "InputClosedException",
+    "fullName": "NetworkDeviceTracker.UI.InputClosedException",
+    "namespace": "NetworkDeviceTracker.UI",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": "Exception",
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "InputClosedException",
+        "parameters": [
+          "message: string"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      }
+    ]
+  },
+  {
+    "name": "MainMenu",
+    "fullName": "NetworkDeviceTracker.UI.MainMenu",
+    "namespace": "NetworkDeviceTracker.UI",
+    "kind": "class",
+    "isSealed": true,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "-",
+        "name": "_ui",
+        "type": "ConsoleUI",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "-",
+        "name": "_commands",
+        "type": "MenuCommand[]",
+        "isStatic": false,
+        "isConst": false,
+        "isReadOnly": true,
+        "value": null
+      },
+      {
+        "visibility": "\u002B",
+        "name": "QuitOption",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "0"
+      }
+    ],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "MainMenu",
+        "parameters": [
+          "ui: ConsoleUI",
+          "commands: MenuCommand[]"
+        ],
+        "returnType": "",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": true
+      },
+      {
+        "visibility": "\u002B",
+        "name": "Run",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "-",
+        "name": "ShowMenu",
+        "parameters": [],
+        "returnType": "void",
+        "isStatic": false,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  },
+  {
+    "name": "InputValidator",
+    "fullName": "NetworkDeviceTracker.Validation.InputValidator",
+    "namespace": "NetworkDeviceTracker.Validation",
+    "kind": "static class",
+    "isSealed": false,
+    "baseType": null,
+    "interfaces": [],
+    "enumValues": [],
+    "fields": [
+      {
+        "visibility": "\u002B",
+        "name": "DeviceIdLength",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "8"
+      },
+      {
+        "visibility": "\u002B",
+        "name": "MaxDeviceNameLength",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "30"
+      },
+      {
+        "visibility": "\u002B",
+        "name": "DeviceIdFormatMessage",
+        "type": "string",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "A device ID must be exactly 8 digits"
+      },
+      {
+        "visibility": "-",
+        "name": "MaxMenuInputLength",
+        "type": "int",
+        "isStatic": true,
+        "isConst": true,
+        "isReadOnly": false,
+        "value": "3"
+      }
+    ],
+    "properties": [],
+    "methods": [
+      {
+        "visibility": "\u002B",
+        "name": "IsValidDeviceId",
+        "parameters": [
+          "id: string?"
+        ],
+        "returnType": "bool",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "IsValidDeviceName",
+        "parameters": [
+          "name: string?",
+          "out error: string"
+        ],
+        "returnType": "bool",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "TryParseMenuChoice",
+        "parameters": [
+          "input: string?",
+          "minimum: int",
+          "maximum: int",
+          "out choice: int"
+        ],
+        "returnType": "bool",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      },
+      {
+        "visibility": "\u002B",
+        "name": "TryParseStatusChoice",
+        "parameters": [
+          "input: string?",
+          "out status: DeviceStatus"
+        ],
+        "returnType": "bool",
+        "isStatic": true,
+        "isAbstract": false,
+        "isVirtual": false,
+        "isOverride": false,
+        "isConstructor": false
+      }
+    ]
+  }
+]

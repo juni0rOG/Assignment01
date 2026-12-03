@@ -1,0 +1,194 @@
+diff --git a/NetworkDeviceTracker.Tests/Integration/TextFileDeviceRepositoryTests.cs b/NetworkDeviceTracker.Tests/Integration/TextFileDeviceRepositoryTests.cs
+index 1f5a962..150df34 100644
+--- a/NetworkDeviceTracker.Tests/Integration/TextFileDeviceRepositoryTests.cs
++++ b/NetworkDeviceTracker.Tests/Integration/TextFileDeviceRepositoryTests.cs
+@@ -30,8 +30,7 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
+ 
+     private static Device MakeDevice(string id, string name, string ip, DeviceStatus status = DeviceStatus.Online)
+     {
+-        Ipv4Address.TryParse(ip, out Ipv4Address? address, out _);
+-        return new Device(id, name, address!, status);
++        return TestData.MakeDevice(id, name, ip, status);
+     }
+ 
+     [Fact]
+@@ -218,6 +217,26 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
+         Assert.False(File.Exists(DevicesPath + ".tmp"));
+     }
+ 
++    [Fact]
++    [Trait("TestId", "IT-REP-12")]
++    public void LoadAll_BlankLinesAndCommentLines_AreIgnoredNotCountedAsErrors()
++    {
++        File.WriteAllLines(DevicesPath, new[]
++        {
++            "# ID|Name|IPAddress|Status",
++            "",
++            "12345678|Router-01|10.0.0.1|online",
++            "   ",
++            "# another comment",
++        });
++        var repository = new TextFileDeviceRepository(DevicesPath);
++
++        IReadOnlyList<Device> devices = repository.LoadAll();
++
++        Assert.Single(devices);
++        Assert.Equal(0, repository.LastSkippedLineCount);
++    }
++
+     [Fact]
+     [Trait("TestId", "IT-REP-13")]
+     public void SaveAll_AfterReadOnlyFailure_SucceedsOnceFileIsWritableAgain()
+@@ -254,8 +273,11 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
+         Assert.Throws<DataStoreException>(() => repository.SaveAll(devices));
+ 
+         // The save failed, so devices.txt still contains the bad line; it must not also have been
+-        // copied to the rejected file (otherwise it would be copied again on every retry).
+-        Assert.False(File.Exists(_temp.PathOf("devices_rejected.txt")));
++        // copied to the rejected file (otherwise it would be copied again on every retry). Since the
++        // BUG-04 fix the rejected file is opened before devices.txt is replaced, so it may exist but
++        // must not contain the line.
++        string rejectedPath = _temp.PathOf("devices_rejected.txt");
++        Assert.True(!File.Exists(rejectedPath) || !File.ReadAllText(rejectedPath).Contains("rubbish"));
+         Assert.Equal(1, repository.LastSkippedLineCount);
+     }
+ 
+@@ -281,24 +303,4 @@ public sealed class TextFileDeviceRepositoryTests : IDisposable
+         Assert.Equal(before, File.ReadAllText(DevicesPath));
+         Assert.Equal(1, repository.LastSkippedLineCount);
+     }
+-
+-    [Fact]
+-    [Trait("TestId", "IT-REP-12")]
+-    public void LoadAll_BlankLinesAndCommentLines_AreIgnoredNotCountedAsErrors()
+-    {
+-        File.WriteAllLines(DevicesPath, new[]
+-        {
+-            "# ID|Name|IPAddress|Status",
+-            "",
+-            "12345678|Router-01|10.0.0.1|online",
+-            "   ",
+-            "# another comment",
+-        });
+-        var repository = new TextFileDeviceRepository(DevicesPath);
+-
+-        IReadOnlyList<Device> devices = repository.LoadAll();
+-
+-        Assert.Single(devices);
+-        Assert.Equal(0, repository.LastSkippedLineCount);
+-    }
+ }
+diff --git a/NetworkDeviceTracker/Persistence/TextFileDeviceRepository.cs b/NetworkDeviceTracker/Persistence/TextFileDeviceRepository.cs
+index 16366c8..606f23c 100644
+--- a/NetworkDeviceTracker/Persistence/TextFileDeviceRepository.cs
++++ b/NetworkDeviceTracker/Persistence/TextFileDeviceRepository.cs
+@@ -14,8 +14,9 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
+ 
+     private readonly string _filePath;
+ 
+-    // Raw text of lines that could not be read by the last LoadAll, kept so they can be moved to
+-    // devices_rejected.txt on the next save instead of being silently lost.
++    // Lines that could not be read by the last LoadAll, each described with a timestamp, its line
++    // number and the reason. They wait here until the next successful save moves them to
++    // devices_rejected.txt, so damaged data is never silently thrown away.
+     private readonly List<string> _skippedLines = new List<string>();
+ 
+     /// <summary>
+@@ -32,23 +33,23 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
+         _filePath = Path.GetFullPath(filePath);
+     }
+ 
+-    /// <summary>The full path of the devices file.</summary>
+-    public string FilePath => _filePath;
+-
+     /// <summary>The backup copy of the previous version, written before every save.</summary>
+     public string BackupPath => Path.ChangeExtension(_filePath, ".bak");
+ 
+     /// <summary>Where unreadable lines are moved to when the file is next saved.</summary>
+     public string RejectedLinesPath =>
+-        Path.Combine(Path.GetDirectoryName(_filePath) ?? string.Empty, Path.GetFileNameWithoutExtension(_filePath) + "_rejected.txt");
++        Path.Combine(
++            Path.GetDirectoryName(_filePath) ?? string.Empty,
++            Path.GetFileNameWithoutExtension(_filePath) + "_rejected.txt");
+ 
+     /// <inheritdoc />
+     public int LastSkippedLineCount => _skippedLines.Count;
+ 
+     /// <summary>
+     /// Reads every valid device from the file. A missing file is treated as an empty list.
+-    /// Blank lines and lines starting with '#' are ignored. Invalid lines and lines that repeat an
+-    /// existing ID or IP address are skipped and counted in <see cref="LastSkippedLineCount"/>.
++    /// Blank lines and lines starting with '#' are ignored (they are not kept when the file is next
++    /// saved, but the previous version remains in devices.bak). Invalid lines and lines that repeat
++    /// an existing ID or IP address are skipped and counted in <see cref="LastSkippedLineCount"/>.
+     /// </summary>
+     /// <exception cref="DataStoreException">The file exists but cannot be read.</exception>
+     public IReadOnlyList<Device> LoadAll()
+@@ -134,19 +135,28 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
+ 
+             File.WriteAllLines(tempPath, lines);
+ 
+-            if (File.Exists(_filePath))
+-            {
+-                CopyToBackup();
+-            }
+-
+-            File.Move(tempPath, _filePath, overwrite: true);
+-
+-            // Only after devices.txt has been replaced successfully are the unreadable lines moved
+-            // to the rejected file; if the save fails they stay in devices.txt and in the pending list.
+-            if (_skippedLines.Count > 0)
++            // The rejected-lines file is opened BEFORE devices.txt is replaced: if it cannot be
++            // opened (read-only or locked) the save stops here and devices.txt is left untouched.
++            // The lines are only written AFTER the replacement succeeds, so a failed save never
++            // copies them twice.
++            using (StreamWriter? rejectedWriter = _skippedLines.Count > 0 ? File.AppendText(RejectedLinesPath) : null)
+             {
+-                File.AppendAllLines(RejectedLinesPath, _skippedLines);
+-                _skippedLines.Clear();
++                if (File.Exists(_filePath))
++                {
++                    CopyToBackup();
++                }
++
++                File.Move(tempPath, _filePath, overwrite: true);
++
++                if (rejectedWriter is not null)
++                {
++                    foreach (string skippedLine in _skippedLines)
++                    {
++                        rejectedWriter.WriteLine(skippedLine);
++                    }
++
++                    _skippedLines.Clear();
++                }
+             }
+         }
+         catch (IOException ex)
+@@ -155,7 +165,8 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
+         }
+         catch (UnauthorizedAccessException ex)
+         {
+-            throw new DataStoreException($"Could not save the devices file '{_filePath}' - it may be read-only or in use.", ex);
++            throw new DataStoreException(
++                $"Could not save the devices file '{_filePath}' - it may be read-only or in use.", ex);
+         }
+         finally
+         {
+@@ -181,7 +192,7 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
+ 
+     private static string DescribeSkippedLine(int index, string line, string reason)
+     {
+-        string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
++        string timestamp = DateTime.Now.ToString(ActivityLog.TimestampFormat, CultureInfo.InvariantCulture);
+         return $"{timestamp} | line {index + 1} | {reason} | {line}";
+     }
+ 
+@@ -200,6 +211,7 @@ public sealed class TextFileDeviceRepository : IDeviceRepository
+         }
+         catch (UnauthorizedAccessException)
+         {
++            // Same reason as above: a leftover temporary file does no harm.
+         }
+     }
+ }

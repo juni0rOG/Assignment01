@@ -1,0 +1,26 @@
+digraph SearchLog {
+  label=<<B>Run charts: 4 Search (3 paths) and 5 Activity log (2 paths)</B>>;
+
+  graph [fontname="Arial", fontsize=17, nodesep=0.2, ranksep=0.22, pad=0.15, labelloc=t];
+  node  [fontname="Arial", fontsize=16, style="filled", fillcolor="#FFFFFF", color="#1F3A5F", penwidth=1.2, margin="0.10,0.05"];
+  edge  [fontname="Arial", fontsize=14, color="#333333", arrowsize=0.7];
+  q [shape=oval, fillcolor="#D9E2F3", label="Option 4"];
+  tb [shape=diamond, fillcolor="#FFF2CC", label="Text\nblank?", margin="0.03,0.02"];
+  m [shape=diamond, fillcolor="#FFF2CC", label="Any\nmatches?", margin="0.03,0.02"];
+  l [shape=oval, fillcolor="#D9E2F3", label="Option 5"];
+  le [shape=diamond, fillcolor="#FFF2CC", label="Any log\nentries?", margin="0.03,0.02"];
+  P_SRCH_1 [shape=box, style="rounded,filled", fillcolor="#E2EFDA", label=<<B>P-SRCH-1</B><BR/>Matches found: table + count<BR/><FONT POINT-SIZE='13'>Tests: ST-19, UT-MGR-12</FONT>>];
+  P_SRCH_2 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-SRCH-2</B><BR/>No match: warning<BR/><FONT POINT-SIZE='13'>Tests: ST-19, UT-MGR-12</FONT>>];
+  P_SRCH_3 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-SRCH-3</B><BR/>Blank search text: warning<BR/><FONT POINT-SIZE='13'>Tests: ST-19</FONT>>];
+  P_LOG_1 [shape=box, style="rounded,filled", fillcolor="#E2EFDA", label=<<B>P-LOG-1</B><BR/>Entries exist: the most recent (up to 15) shown, oldest first<BR/><FONT POINT-SIZE='13'>Tests: ST-20, ST-28, IT-LOG-03</FONT>>];
+  P_LOG_2 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-LOG-2</B><BR/>Log empty or missing: 'The activity log is empty'<BR/><FONT POINT-SIZE='13'>Tests: ST-20, IT-LOG-04</FONT>>];
+
+  q -> tb;
+  tb -> P_SRCH_3 [label=" yes"];
+  tb -> m [label=" no"];
+  m -> P_SRCH_2 [label=" no"];
+  m -> P_SRCH_1 [label=" yes"];
+  l -> le;
+  le -> P_LOG_2 [label=" no"];
+  le -> P_LOG_1 [label=" yes"];
+}

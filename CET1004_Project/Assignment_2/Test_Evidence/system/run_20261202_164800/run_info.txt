@@ -1,0 +1,8 @@
+﻿System test run : 20261202_164800
+Date            : 2026-12-02 16:48:01
+OS              : Microsoft Windows NT 10.0.26300.0
+.NET SDK        : 8.0.428
+Git commit      : d57c41d
+Program         : D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_1\Source_Code\NetworkDeviceTracker\NetworkDeviceTracker\bin\Release\net8.0\NetworkDeviceTracker.dll
+Program SHA-256 : 6291D6F261BFB5414AEC72A90CCAA2B596D5F5888D195201C4258790C99140E5
+Timeout         : 10 s per test

@@ -1,0 +1,43 @@
+﻿Test        : ST-24 - Redirected input that starts with a UTF-8 byte order mark is still read correctly
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261203_091709\ST-24\data"
+Exit code   : 0
+Duration    : 1087 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261203_091709\ST-24\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 3
+
+VIEW ALL DEVICES
+====================
+ID        Name                            IP Address       Status
+----------------------------------------------------------------------
+11111111  Gateway-01                      10.0.0.1         online
+22222222  Switch-02                       10.0.0.2         offline
+33333333  Printer-03                      10.0.0.3         maintenance
+----------------------------------------------------------------------
+Total: 3 | online: 1 (33.3%) | offline: 1 (33.3%) | maintenance: 1 (33.3%)
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

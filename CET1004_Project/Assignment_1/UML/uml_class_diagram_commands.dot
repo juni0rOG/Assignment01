@@ -1,0 +1,31 @@
+digraph uml_class_diagram_commands {
+  graph [fontname="Arial", fontsize=12, rankdir=TB, nodesep=0.45, ranksep=0.7, pad=0.3, labelloc=t, label=<<B>UML class diagram (4 of 4): menu command hierarchy (inheritance and polymorphism)</B>>];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [fontname="Arial", fontsize=8, color="#1F3A5F", arrowsize=0.8, labeldistance=1.6];
+  "MenuCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#FCE4D6"><FONT POINT-SIZE="8">&laquo;abstract&raquo;</FONT><BR/><B><I>MenuCommand</I></B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><I>+ Title: string {get} {abstract}</I><BR/># Manager: DeviceManager {get}<BR/># Ui: ConsoleUI {get}</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"># MenuCommand(manager: DeviceManager, ui: ConsoleUI)<BR/><I>+ Execute(): void {abstract}</I><BR/># WarnAboutSkippedRecords(): void</TD></TR></TABLE>>];
+  "AddDeviceCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>AddDeviceCommand</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>- CancelledMessage: string {const}</U><BR/>+ Title: string {get} {override}</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ AddDeviceCommand(manager: DeviceManager, ui: ConsoleUI)<BR/>+ Execute(): void {override}<BR/>- PromptForName(): string?<BR/>- PromptForIpAddress(): Ipv4Address?</TD></TR></TABLE>>];
+  "UpdateStatusCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>UpdateStatusCommand</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>- CancelledMessage: string {const}</U><BR/>+ Title: string {get} {override}</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ UpdateStatusCommand(manager: DeviceManager, ui: ConsoleUI)<BR/>+ Execute(): void {override}<BR/>- PromptForStatus(): DeviceStatus?</TD></TR></TABLE>>];
+  "ViewDevicesCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>ViewDevicesCommand</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Title: string {get} {override}</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ ViewDevicesCommand(manager: DeviceManager, ui: ConsoleUI)<BR/>+ Execute(): void {override}</TD></TR></TABLE>>];
+  "SearchDevicesCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>SearchDevicesCommand</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ Title: string {get} {override}</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ SearchDevicesCommand(manager: DeviceManager, ui: ConsoleUI)<BR/>+ Execute(): void {override}</TD></TR></TABLE>>];
+  "ViewActivityLogCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>ViewActivityLogCommand</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>+ EntriesToShow: int = 15 {const}</U><BR/>+ Title: string {get} {override}</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ ViewActivityLogCommand(manager: DeviceManager, ui: ConsoleUI)<BR/>+ Execute(): void {override}</TD></TR></TABLE>>];
+  "DeviceManager" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>DeviceManager</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR></TABLE>>];
+  "ConsoleUI" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>ConsoleUI</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR></TABLE>>];
+  "StatusSummary" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>StatusSummary</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR></TABLE>>];
+  "InputValidator" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><FONT POINT-SIZE="8">&laquo;static&raquo;</FONT><BR/><B>InputValidator</B></TD></TR></TABLE>>];
+  "Ipv4Address" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#D9E2F3"><B>Ipv4Address</B><BR/><FONT POINT-SIZE="7">{leaf}</FONT></TD></TR></TABLE>>];
+  "MenuCommand" -> "AddDeviceCommand" [dir=back, arrowtail=empty, style=solid];
+  "MenuCommand" -> "UpdateStatusCommand" [dir=back, arrowtail=empty, style=solid];
+  "MenuCommand" -> "ViewDevicesCommand" [dir=back, arrowtail=empty, style=solid];
+  "MenuCommand" -> "SearchDevicesCommand" [dir=back, arrowtail=empty, style=solid];
+  "MenuCommand" -> "ViewActivityLogCommand" [dir=back, arrowtail=empty, style=solid];
+  "MenuCommand" -> "DeviceManager" [arrowhead=vee, label=<<FONT POINT-SIZE="8">Manager</FONT>>, taillabel="0..*", headlabel="1"];
+  "MenuCommand" -> "ConsoleUI" [arrowhead=vee, label=<<FONT POINT-SIZE="8">Ui</FONT>>, taillabel="0..*", headlabel="1"];
+  "DeviceManager" -> "InputValidator" [arrowhead=vee, style=dashed, color="#666666", fontcolor="#555555", label=<<FONT POINT-SIZE="8">&laquo;uses&raquo;</FONT>>];
+  "ViewDevicesCommand" -> "StatusSummary" [arrowhead=vee, style=dashed, color="#666666", fontcolor="#555555", label=<<FONT POINT-SIZE="8">&laquo;creates&raquo;</FONT>>];
+  "DeviceManager" -> "Ipv4Address" [arrowhead=vee, style=dashed, color="#666666", fontcolor="#555555", label=<<FONT POINT-SIZE="8">&laquo;uses&raquo;</FONT>>];
+  "AddDeviceCommand" -> "InputValidator" [arrowhead=vee, style=dashed, color="#666666", fontcolor="#555555", label=<<FONT POINT-SIZE="8">&laquo;uses&raquo;</FONT>>];
+  "AddDeviceCommand" -> "Ipv4Address" [arrowhead=vee, style=dashed, color="#666666", fontcolor="#555555", label=<<FONT POINT-SIZE="8">&laquo;uses&raquo;</FONT>>];
+  "UpdateStatusCommand" -> "InputValidator" [arrowhead=vee, style=dashed, color="#666666", fontcolor="#555555", label=<<FONT POINT-SIZE="8">&laquo;uses&raquo;</FONT>>];
+  "AddDeviceCommand" -> "SearchDevicesCommand" [style=invis];
+  "UpdateStatusCommand" -> "ViewActivityLogCommand" [style=invis];
+}

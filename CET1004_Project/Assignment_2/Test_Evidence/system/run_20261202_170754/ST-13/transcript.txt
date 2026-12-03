@@ -1,0 +1,43 @@
+﻿Test        : ST-13 - View: a damaged line is skipped with a warning and the valid devices are still shown
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_170754\ST-13\data"
+Exit code   : 0
+Duration    : 153 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_170754\ST-13\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 3
+
+VIEW ALL DEVICES
+====================
+[!] 1 line(s) in devices.txt could not be read and were ignored. They will be moved to devices_rejected.txt the next time the file is saved.
+ID        Name                            IP Address       Status     
+----------------------------------------------------------------------
+11111111  Gateway-01                      10.0.0.1         online
+22222222  Switch-02                       10.0.0.2         offline
+----------------------------------------------------------------------
+Total: 2 | online: 1 (50.0%) | offline: 1 (50.0%) | maintenance: 0 (0.0%)
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

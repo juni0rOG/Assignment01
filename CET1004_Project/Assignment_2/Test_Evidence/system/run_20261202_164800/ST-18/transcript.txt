@@ -1,0 +1,42 @@
+﻿Test        : ST-18 - devices.txt is read-only during an update: an error is shown, data is unchanged and the menu continues
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-18\data"
+Exit code   : 0
+Duration    : 157 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-18\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 2
+
+UPDATE A DEVICE'S STATUS
+========================
+Enter the 8-digit device ID: 11111111
+Device found: 11111111 Gateway-01 (10.0.0.1) - online
+New status:  1 = online   2 = offline   3 = maintenance
+Enter 1, 2 or 3 (leave blank to cancel): 3
+[X] Could not save the devices file 'D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-18\data\devices.txt' - it may be read-only or in use.
+The operation was not completed. Please check the data file and try again.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

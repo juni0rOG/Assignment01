@@ -1,0 +1,24 @@
+digraph ViewPersist {
+  label=<<B>Run charts: 3 View all devices (3 paths) and persistence (1 path)</B>>;
+
+  graph [fontname="Arial", fontsize=17, nodesep=0.2, ranksep=0.22, pad=0.15, labelloc=t];
+  node  [fontname="Arial", fontsize=16, style="filled", fillcolor="#FFFFFF", color="#1F3A5F", penwidth=1.2, margin="0.10,0.05"];
+  edge  [fontname="Arial", fontsize=14, color="#333333", arrowsize=0.7];
+  v [shape=oval, fillcolor="#D9E2F3", label="Option 3"];
+  bad [shape=diamond, fillcolor="#FFF2CC", label="Damaged\nlines?", margin="0.03,0.02"];
+  any [shape=diamond, fillcolor="#FFF2CC", label="Any\ndevices?", margin="0.03,0.02"];
+  r [shape=oval, fillcolor="#D9E2F3", label="Restart program"];
+  rl [shape=box, label="Every operation reloads\ndevices.txt"];
+  P_VIEW_1 [shape=box, style="rounded,filled", fillcolor="#E2EFDA", label=<<B>P-VIEW-1</B><BR/>Devices stored: table sorted by IP + status summary<BR/><FONT POINT-SIZE='13'>Tests: ST-01, ST-02, ST-21, UT-MGR-11, UT-SUM-02</FONT>>];
+  P_VIEW_2 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-VIEW-2</B><BR/>No devices / no file: 'No devices recorded yet'<BR/><FONT POINT-SIZE='13'>Tests: ST-12, UT-SUM-01, IT-REP-01</FONT>>];
+  P_VIEW_3 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-VIEW-3</B><BR/>Damaged lines: warning, valid devices still shown<BR/><FONT POINT-SIZE='13'>Tests: ST-13, ST-14, ST-23, IT-REP-05, IT-REP-06</FONT>>];
+  P_PER_1 [shape=box, style="rounded,filled", fillcolor="#E2EFDA", label=<<B>P-PER-1</B><BR/>Program restarted: all saved data is read back<BR/><FONT POINT-SIZE='13'>Tests: ST-02, IT-MGR-01, IT-REP-02</FONT>>];
+
+  v -> bad;
+  bad -> P_VIEW_3 [label=" yes"];
+  bad -> any [label=" no"];
+  P_VIEW_3 -> any [style=dashed, label=" then"];
+  any -> P_VIEW_2 [label=" no"];
+  any -> P_VIEW_1 [label=" yes"];
+  r -> rl -> P_PER_1;
+}

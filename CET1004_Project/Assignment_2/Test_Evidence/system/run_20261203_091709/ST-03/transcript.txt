@@ -1,0 +1,44 @@
+﻿Test        : ST-03 - Add: name containing '|' then a 31-character name are rejected, then a valid name is accepted
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261203_091709\ST-03\data"
+Exit code   : 0
+Duration    : 310 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261203_091709\ST-03\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 1
+
+ADD A NEW DEVICE
+====================
+New device ID: 52774345
+Enter the device name, e.g. Router-01 (leave blank to cancel): Bad|Name
+[X] The device name contains '|'. Use only letters, digits, spaces, '-', '_' or '.'.
+Enter the device name, e.g. Router-01 (leave blank to cancel): ABCDEFGHIJABCDEFGHIJABCDEFGHIJK
+[X] The device name must be 30 characters or fewer (you entered 31).
+Enter the device name, e.g. Router-01 (leave blank to cancel): PC-01
+Enter the IP address, e.g. 192.168.1.10 (leave blank to cancel): 10.0.0.50
+[OK] Device 52774345 'PC-01' (10.0.0.50) was added with status online.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

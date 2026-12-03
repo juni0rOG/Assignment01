@@ -1,0 +1,44 @@
+digraph Update {
+  label=<<B>Run chart: 2 Update a device's status (9 paths)</B>>;
+
+  graph [fontname="Arial", fontsize=17, nodesep=0.2, ranksep=0.22, pad=0.15, labelloc=t];
+  node  [fontname="Arial", fontsize=16, style="filled", fillcolor="#FFFFFF", color="#1F3A5F", penwidth=1.2, margin="0.10,0.05"];
+  edge  [fontname="Arial", fontsize=14, color="#333333", arrowsize=0.7];
+  s [shape=oval, fillcolor="#D9E2F3", label="Option 2"];
+  idb [shape=diamond, fillcolor="#FFF2CC", label="ID\nblank?", margin="0.03,0.02"];
+  idf [shape=diamond, fillcolor="#FFF2CC", label="Exactly\n8 digits?", margin="0.03,0.02"];
+  found [shape=diamond, fillcolor="#FFF2CC", label="Device\nfound?", margin="0.03,0.02"];
+  sb [shape=diamond, fillcolor="#FFF2CC", label="Status\nblank?", margin="0.03,0.02"];
+  sv [shape=diamond, fillcolor="#FFF2CC", label="Choice\n1, 2 or 3?", margin="0.03,0.02"];
+  same [shape=diamond, fillcolor="#FFF2CC", label="Same as\ncurrent?", margin="0.03,0.02"];
+  save [shape=diamond, fillcolor="#FFF2CC", label="Save\nsucceeds?", margin="0.03,0.02"];
+  lg [shape=diamond, fillcolor="#FFF2CC", label="Log entry\nwritten?", margin="0.03,0.02"];
+  P_UPD_1 [shape=box, style="rounded,filled", fillcolor="#E2EFDA", label=<<B>P-UPD-1</B><BR/>Found, new status chosen: record rewritten in place, logged, confirmation<BR/><FONT POINT-SIZE='13'>Tests: ST-01, ST-09, ST-14, UT-MGR-07, IT-MGR-02</FONT>>];
+  P_UPD_2 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-UPD-2</B><BR/>ID not exactly 8 digits: error, back to menu<BR/><FONT POINT-SIZE='13'>Tests: ST-07, UT-VAL-01, UT-MGR-10</FONT>>];
+  P_UPD_3 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-UPD-3</B><BR/>ID not found: 'was not found', back to menu<BR/><FONT POINT-SIZE='13'>Tests: ST-08, UT-MGR-08</FONT>>];
+  P_UPD_4 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-UPD-4</B><BR/>Status choice not 1-3: error, asked again<BR/><FONT POINT-SIZE='13'>Tests: ST-09, UT-VAL-05</FONT>>];
+  P_UPD_5 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-UPD-5</B><BR/>Same status as now: 'No change was made'<BR/><FONT POINT-SIZE='13'>Tests: ST-10, UT-MGR-09, UT-DEV-05</FONT>>];
+  P_UPD_6 [shape=box, style="rounded,filled", fillcolor="#EDEDED", label=<<B>P-UPD-6</B><BR/>Blank status: cancelled, nothing changed<BR/><FONT POINT-SIZE='13'>Tests: ST-11</FONT>>];
+  P_UPD_7 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-UPD-7</B><BR/>Save fails (read-only file): error, data unchanged<BR/><FONT POINT-SIZE='13'>Tests: ST-18, IT-MGR-05</FONT>>];
+  P_UPD_8 [shape=box, style="rounded,filled", fillcolor="#EDEDED", label=<<B>P-UPD-8</B><BR/>Blank ID: cancelled, nothing changed<BR/><FONT POINT-SIZE='13'>Tests: ST-25</FONT>>];
+  P_UPD_9 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-UPD-9</B><BR/>Saved, but the activity log cannot be written: confirmation + warning<BR/><FONT POINT-SIZE='13'>Tests: IT-MGR-07</FONT>>];
+
+  s -> idb;
+  idb -> P_UPD_8 [label=" yes"];
+  idb -> idf [label=" no"];
+  idf -> P_UPD_2 [label=" no"];
+  idf -> found [label=" yes"];
+  found -> P_UPD_3 [label=" no"];
+  found -> sb [label=" yes"];
+  sb -> P_UPD_6 [label=" yes"];
+  sb -> sv [label=" no"];
+  sv -> P_UPD_4 [label=" no"];
+  P_UPD_4 -> sb [style=dashed, label=" ask again", constraint=false];
+  sv -> same [label=" yes"];
+  same -> P_UPD_5 [label=" yes"];
+  same -> save [label=" no"];
+  save -> P_UPD_7 [label=" no"];
+  save -> lg [label=" yes"];
+  lg -> P_UPD_9 [label=" no"];
+  lg -> P_UPD_1 [label=" yes"];
+}

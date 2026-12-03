@@ -1,0 +1,55 @@
+﻿Test        : ST-07 - Update: 7-digit ID and non-numeric ID are rejected and the user is returned to the menu
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-07\data"
+Exit code   : 0
+Duration    : 111 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164800\ST-07\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 2
+
+UPDATE A DEVICE'S STATUS
+========================
+Enter the 8-digit device ID: 1234567
+[X] A device ID must be exactly 8 digits, e.g. 12345678. Returning to the menu.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 2
+
+UPDATE A DEVICE'S STATUS
+========================
+Enter the 8-digit device ID: abcdefgh
+[X] A device ID must be exactly 8 digits, e.g. 12345678. Returning to the menu.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

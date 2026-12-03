@@ -1,0 +1,42 @@
+﻿Test        : ST-14 - Saving after loading a damaged line moves it to devices_rejected.txt and keeps a backup
+Arguments   : --data-dir "D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164831\ST-14\data"
+Exit code   : 0
+Duration    : 198 ms
+----------------------------------------------------------------------
+Network Device Tracker
+Data folder: D:\Assignment\shawsat\Programing\CET1004_Project\Assignment_2\Test_Evidence\system\run_20261202_164831\ST-14\data
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 2
+
+UPDATE A DEVICE'S STATUS
+========================
+Enter the 8-digit device ID: 22222222
+[!] 1 line(s) in devices.txt could not be read and were ignored. They will be moved to devices_rejected.txt the next time the file is saved.
+Device found: 22222222 Switch-02 (10.0.0.2) - offline
+New status:  1 = online   2 = offline   3 = maintenance
+Enter 1, 2 or 3 (leave blank to cancel): 1
+[OK] Device 22222222 (Switch-02) status changed: offline -> online.
+
+======================================================================
+   NETWORK DEVICE TRACKER - MAIN MENU
+======================================================================
+  1. Add a new device
+  2. Update a device's status
+  3. View all devices
+  4. Search devices (extra)
+  5. View activity log (extra)
+  0. Quit
+----------------------------------------------------------------------
+Enter your choice (0-5): 0
+Goodbye!
+

@@ -1,0 +1,43 @@
+digraph Menu {
+  label=<<B>Run chart: start-up and main menu (8 paths)</B>>;
+
+  graph [fontname="Arial", fontsize=17, nodesep=0.2, ranksep=0.22, pad=0.15, labelloc=t];
+  node  [fontname="Arial", fontsize=16, style="filled", fillcolor="#FFFFFF", color="#1F3A5F", penwidth=1.2, margin="0.10,0.05"];
+  edge  [fontname="Arial", fontsize=14, color="#333333", arrowsize=0.7];
+  s [shape=oval, fillcolor="#D9E2F3", label="Program starts"];
+  args [shape=diamond, fillcolor="#FFF2CC", label="Command-line\noptions valid?", margin="0.03,0.02"];
+  menu [shape=box, label="Show menu, read choice"];
+  eof [shape=diamond, fillcolor="#FFF2CC", label="Input\nended?", margin="0.03,0.02"];
+  num [shape=diamond, fillcolor="#FFF2CC", label="Whole\nnumber?", margin="0.03,0.02"];
+  range [shape=diamond, fillcolor="#FFF2CC", label="In range\n0-5?", margin="0.03,0.02"];
+  zero [shape=diamond, fillcolor="#FFF2CC", label="Choice\n= 0?", margin="0.03,0.02"];
+  run [shape=box, label="Run commands[choice-1]"];
+  err [shape=diamond, fillcolor="#FFF2CC", label="File error\nraised?", margin="0.03,0.02"];
+  other [shape=diamond, fillcolor="#FFF2CC", label="Other error\nraised?", margin="0.03,0.02"];
+  P_START_1 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-START-1</B><BR/>Unknown or incomplete command-line option: error, exit code 1<BR/><FONT POINT-SIZE='13'>Tests: ST-22, UT-PRG-02, UT-PRG-04</FONT>>];
+  P_MENU_1 [shape=box, style="rounded,filled", fillcolor="#E2EFDA", label=<<B>P-MENU-1</B><BR/>Valid option 1-5: run the feature, then show the menu again<BR/><FONT POINT-SIZE='13'>Tests: ST-01, ST-24</FONT>>];
+  P_MENU_2 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-MENU-2</B><BR/>Whole number outside 0-5: error, menu again<BR/><FONT POINT-SIZE='13'>Tests: ST-15, UT-VAL-04</FONT>>];
+  P_MENU_3 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-MENU-3</B><BR/>Not a whole number (text, blank, decimal): error, menu again<BR/><FONT POINT-SIZE='13'>Tests: ST-15, UT-VAL-04</FONT>>];
+  P_MENU_4 [shape=box, style="rounded,filled", fillcolor="#E2EFDA", label=<<B>P-MENU-4</B><BR/>0 = Quit: 'Goodbye!', exit code 0<BR/><FONT POINT-SIZE='13'>Tests: ST-01, ST-15</FONT>>];
+  P_MENU_5 [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label=<<B>P-MENU-5</B><BR/>Input ends: warning, 'Goodbye!', exit code 0<BR/><FONT POINT-SIZE='13'>Tests: ST-16, ST-17</FONT>>];
+  P_MENU_6 [shape=box, style="rounded,filled", fillcolor="#FBE3E3", label=<<B>P-MENU-6</B><BR/>File error inside an option: error message, menu again<BR/><FONT POINT-SIZE='13'>Tests: ST-18, ST-26, IT-MGR-05, IT-REP-09</FONT>>];
+  P_MENU_7 [shape=box, style="rounded,filled", fillcolor="#FFFFFF", label=<<B>P-MENU-7</B><BR/>Unexpected error inside an option: message, menu again (defensive catch-all)<BR/><FONT POINT-SIZE='13'>Tests: None: no test can trigger it without changing the code</FONT>>];
+
+  s -> args;
+  args -> P_START_1 [label=" no"];
+  args -> menu [label=" yes"];
+  menu -> eof;
+  eof -> P_MENU_5 [label=" yes"];
+  eof -> num [label=" no"];
+  num -> P_MENU_3 [label=" no"];
+  num -> range [label=" yes"];
+  range -> P_MENU_2 [label=" no"];
+  range -> zero [label=" yes"];
+  zero -> P_MENU_4 [label=" yes"];
+  zero -> run [label=" no"];
+  run -> err;
+  err -> P_MENU_6 [label=" yes"];
+  err -> other [label=" no"];
+  other -> P_MENU_7 [label=" yes"];
+  other -> P_MENU_1 [label=" no"];
+}
